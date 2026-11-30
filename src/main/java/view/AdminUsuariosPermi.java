@@ -34,7 +34,7 @@ public class AdminUsuariosPermi extends JPanel {
 
 	public AdminUsuariosPermi() {
 		setPreferredSize(new Dimension(1280, 720));
-		setBackground(corDeFundo); //
+		setBackground(corDeFundo); 
 		setBorder(new EmptyBorder(10, 10, 10, 10));
 		setLayout(null);
 
@@ -45,7 +45,7 @@ public class AdminUsuariosPermi extends JPanel {
 		panel.setLayout(null);
 
 		JPanel panel_1 = new JPanel(new BorderLayout(0, 0));
-		panel_1.setBounds(0, 0, 1030, 31);
+		panel_1.setBounds(10, 0, 1020, 31);
 		panel.add(panel_1);
 
 		JPanel panelEsquerda = new JPanel(new FlowLayout(FlowLayout.LEFT, 5, 5));
@@ -116,7 +116,7 @@ public class AdminUsuariosPermi extends JPanel {
 			}
 		});
 		JScrollPane scrollPaneTabela = new JScrollPane(tableUsuarios);
-		scrollPaneTabela.setBounds(0, 31, 1030, 620);
+		scrollPaneTabela.setBounds(10, 31, 1020, 620);
 		scrollPaneTabela.getViewport().setBackground(Color.WHITE);
 		panel.add(scrollPaneTabela);
 
@@ -127,6 +127,10 @@ public class AdminUsuariosPermi extends JPanel {
 		adminRegistrarChavesPanel.setBounds(0, 0, 1030, 652);
 		panel.add(adminRegistrarChavesPanel);
 		
+		CadastroViaturaPanel cadastroViaturaPanel = new CadastroViaturaPanel();
+		cadastroViaturaPanel.setBounds(0, 0, 1030, 651);
+		panel.add(cadastroViaturaPanel);
+		
 		JPanel panel_2 = new JPanel();
 		panel_2.setBounds(10, 58, 220, 652);
 		add(panel_2);
@@ -136,29 +140,45 @@ public class AdminUsuariosPermi extends JPanel {
 		lblNewLabel.setBounds(10, 5, 200, 13);
 		panel_2.add(lblNewLabel);
 		
-		JButton btnNewButton_6 = new JButton("Usuários e permissões");
-		btnNewButton_6.addActionListener(new ActionListener() {
+		JButton Button_usuariosPermissoes = new JButton("Usuários e permissões");
+		Button_usuariosPermissoes.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				adminRegistrarChavesPanel.setVisible(false);
-				panel_1.setVisible(true);
-				scrollPaneTabela.setVisible(true);
+		        cadastroViaturaPanel.setVisible(false);
+		        panel_1.setVisible(true);
+		        scrollPaneTabela.setVisible(true);
+		        panel.revalidate();
+		        panel.repaint();
 			}
 		});
-		btnNewButton_6.setBounds(10, 28, 200, 20);
-		panel_2.add(btnNewButton_6);
+		Button_usuariosPermissoes.setBounds(10, 28, 200, 20);
+		panel_2.add(Button_usuariosPermissoes);
 		
 		JButton btnNewButton_7 = new JButton("Cadastro de Chaves");
 		btnNewButton_7.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				panel_1.setVisible(false);
-				scrollPaneTabela.setVisible(false);
-				adminRegistrarChavesPanel.setVisible(true);
+		        scrollPaneTabela.setVisible(false);
+		        cadastroViaturaPanel.setVisible(false);
+		        adminRegistrarChavesPanel.setVisible(true);
+		        panel.revalidate();
+		        panel.repaint();
 			}
 		});
 		btnNewButton_7.setBounds(10, 58, 200, 20);
 		panel_2.add(btnNewButton_7);
 		
 		JButton btnNewButton_8 = new JButton("Cadastro de Viaturas");
+		btnNewButton_8.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				panel_1.setVisible(false);
+		        scrollPaneTabela.setVisible(false);
+		        adminRegistrarChavesPanel.setVisible(false);
+		        cadastroViaturaPanel.setVisible(true);
+		        panel.revalidate();
+		        panel.repaint();
+			}
+		});
 		btnNewButton_8.setBounds(10, 88, 200, 20);
 		panel_2.add(btnNewButton_8);
 		
@@ -181,7 +201,10 @@ public class AdminUsuariosPermi extends JPanel {
 			tableUsuarios.getColumnModel().getColumn(i).setHeaderRenderer(cabecalho);
 		}
 		
-
+		adminRegistrarChavesPanel.setVisible(false);
+		cadastroViaturaPanel.setVisible(false);
+		panel_1.setVisible(true);
+		scrollPaneTabela.setVisible(true);
 	}
 	
 	private class IconeColchete implements Icon {

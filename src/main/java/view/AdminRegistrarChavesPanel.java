@@ -11,6 +11,7 @@ import java.awt.event.ActionEvent;
 import javax.swing.JComboBox;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
+import java.awt.Font;
 
 public class AdminRegistrarChavesPanel extends JPanel {
 
@@ -26,11 +27,12 @@ public class AdminRegistrarChavesPanel extends JPanel {
 		setLayout(null);
 		
 		JLabel lblTitulo = new JLabel("Cadastrar Nova Chave");
-		lblTitulo.setBounds(28, 11, 132, 14);
+		lblTitulo.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblTitulo.setBounds(10, 11, 188, 14);
 		add(lblTitulo);
 		
 		JLabel lblIdentificacao = new JLabel("Identificação:");
-		lblIdentificacao.setBounds(28, 36, 77, 14);
+		lblIdentificacao.setBounds(10, 36, 77, 14);
 		add(lblIdentificacao);
 		
 		campoIdentificacao = new JTextField();
@@ -39,12 +41,12 @@ public class AdminRegistrarChavesPanel extends JPanel {
 				lblTitulo.getText();
 			}
 		});
-		campoIdentificacao.setBounds(109, 33, 107, 20);
+		campoIdentificacao.setBounds(91, 33, 107, 20);
 		add(campoIdentificacao);
 		campoIdentificacao.setColumns(10);
 		
 		JLabel JLabelNomeChave = new JLabel("Nome da Chave:");
-		JLabelNomeChave.setBounds(238, 36, 97, 14);
+		JLabelNomeChave.setBounds(218, 36, 97, 14);
 		add(JLabelNomeChave);
 		
 		campoNomeChave = new JTextField();
@@ -55,11 +57,11 @@ public class AdminRegistrarChavesPanel extends JPanel {
 		});
 		campoNomeChave.setToolTipText("");
 		campoNomeChave.setColumns(10);
-		campoNomeChave.setBounds(345, 33, 115, 20);
+		campoNomeChave.setBounds(325, 33, 115, 20);
 		add(campoNomeChave);
 		
 		JScrollPane scrollPane = new JScrollPane();
-		scrollPane.setBounds(28, 125, 891, 293);
+		scrollPane.setBounds(10, 125, 1003, 454);
 		add(scrollPane);
 		
 		table = new JTable();
@@ -85,7 +87,7 @@ public class AdminRegistrarChavesPanel extends JPanel {
 		table.getColumnModel().getColumn(2).setMinWidth(20);
 		
 		JLabel JLabelSetor_1 = new JLabel("Setor:");
-		JLabelSetor_1.setBounds(497, 36, 51, 14);
+		JLabelSetor_1.setBounds(480, 36, 51, 14);
 		add(JLabelSetor_1);
 		
 		JLabel JLabelStatusNoSistema = new JLabel("Status:");
@@ -99,7 +101,7 @@ public class AdminRegistrarChavesPanel extends JPanel {
 		
 		JComboBox<String> comboBoxSetor = new JComboBox<>();
 		comboBoxSetor.setModel(new DefaultComboBoxModel<>(new String[] {"Engenharia", "Tecnologia", "Monitoramento", "Estoque", "Sala de Reuniões", "Auditorio", "Gabinete"}));
-		comboBoxSetor.setBounds(547, 32, 115, 22);
+		comboBoxSetor.setBounds(541, 32, 115, 22);
 		add(comboBoxSetor);
 		
 		
@@ -122,7 +124,7 @@ public class AdminRegistrarChavesPanel extends JPanel {
 				modelo.addRow(dados);
 			}
 		});
-		btnSalvarRegistro.setBounds(28, 78, 121, 23);
+		btnSalvarRegistro.setBounds(10, 78, 121, 23);
 		add(btnSalvarRegistro);
 	}
 }

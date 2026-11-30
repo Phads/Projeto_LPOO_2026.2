@@ -11,6 +11,7 @@ import javax.swing.JScrollPane;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 import javax.swing.table.DefaultTableModel;
+import java.awt.Font;
 
 public class ManutencaoViaturasPanel extends JPanel {
 
@@ -26,51 +27,56 @@ public class ManutencaoViaturasPanel extends JPanel {
 		setLayout(null);
 		
 		JLabel lblNewLabel = new JLabel("Registrar Viatura em Manutenção");
-		lblNewLabel.setBounds(10, 10, 170, 21);
+		lblNewLabel.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblNewLabel.setBounds(10, 11, 217, 21);
 		add(lblNewLabel);
 		
 		JLabel lblNewLabel_1 = new JLabel("Viatuaras:");
-		lblNewLabel_1.setBounds(10, 45, 60, 12);
+		lblNewLabel_1.setBounds(10, 46, 67, 12);
 		add(lblNewLabel_1);
 		
 		JComboBox<String> comboBox = new JComboBox<>();
 		comboBox.setModel(new DefaultComboBoxModel<>(new String[] {"Viaturas cadastradas"}));
-		comboBox.setBounds(66, 41, 161, 20);
+		comboBox.setBounds(76, 43, 161, 20);
 		add(comboBox);
 		
 		JComboBox<String> comboBox_2 = new JComboBox<>();
 		comboBox_2.setModel(new DefaultComboBoxModel<>(new String[] {"Preventiva", "Corretiva", "Sinistro", "Reparo"}));
-		comboBox_2.setBounds(282, 41, 119, 20);
+		comboBox_2.setBounds(303, 42, 119, 20);
 		add(comboBox_2);
 		
 		JLabel lblNewLabel_1_1 = new JLabel("Tipo:");	
-		lblNewLabel_1_1.setBounds(237, 45, 35, 12);
+		lblNewLabel_1_1.setBounds(272, 46, 46, 12);
 		add(lblNewLabel_1_1);
 		
 		JLabel lblNewLabel_2 = new JLabel("Oficinal / Locadora:");
-		lblNewLabel_2.setBounds(411, 45, 110, 12);
+		lblNewLabel_2.setBounds(443, 46, 119, 12);
 		add(lblNewLabel_2);
 		
 		textField = new JTextField();
-		textField.setBounds(531, 42, 145, 18);
+		textField.setBounds(562, 43, 145, 19);
 		add(textField);
 		textField.setColumns(10);
 		
 		textField_1 = new JTextField();
-		textField_1.setBounds(782, 42, 197, 18);
+		textField_1.setBounds(836, 43, 243, 19);
 		add(textField_1);
 		textField_1.setColumns(10);
 		
 		JButton btnNewButton = new JButton("Enviar p/ Manutenção");
-		btnNewButton.setBounds(1002, 41, 149, 20);
+		btnNewButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+			}
+		});
+		btnNewButton.setBounds(1110, 42, 160, 20);
 		add(btnNewButton);
 		
-		JLabel lblNewLabel_3 = new JLabel("Motivo / Serviço");
-		lblNewLabel_3.setBounds(686, 45, 99, 12);
+		JLabel lblNewLabel_3 = new JLabel("Motivo / Serviço:");
+		lblNewLabel_3.setBounds(731, 46, 105, 12);
 		add(lblNewLabel_3);
 		
 		JScrollPane scrollPane = new JScrollPane();
-		scrollPane.setBounds(10, 119, 969, 488);
+		scrollPane.setBounds(10, 119, 1260, 460);
 		add(scrollPane);
 		
 		table = new JTable();
@@ -88,7 +94,7 @@ public class ManutencaoViaturasPanel extends JPanel {
 			public void actionPerformed(ActionEvent e) {
 			}
 		});
-		btnNewButton_2.setBounds(10, 78, 149, 20);
+		btnNewButton_2.setBounds(10, 78, 160, 20);
 		add(btnNewButton_2);
 		
 		JButton btnNewButton_2_1 = new JButton("Gerar Relatório");
@@ -96,7 +102,7 @@ public class ManutencaoViaturasPanel extends JPanel {
 			public void actionPerformed(ActionEvent e) {
 			}
 		});
-		btnNewButton_2_1.setBounds(169, 78, 128, 20);
+		btnNewButton_2_1.setBounds(187, 78, 128, 20);
 		add(btnNewButton_2_1);
 		
 		

@@ -8,6 +8,7 @@ import java.awt.event.ActionEvent;
 import javax.swing.JTextField;
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
+import java.awt.Font;
 
 public class LoginPanel extends JPanel {
 
@@ -22,24 +23,27 @@ public class LoginPanel extends JPanel {
 		setLayout(null);
 		
 		JLabel lblNewLabel = new JLabel("Usuário");
-		lblNewLabel.setBounds(339, 210, 46, 14);
+		lblNewLabel.setFont(new Font("Tahoma", Font.PLAIN, 12));
+		lblNewLabel.setBounds(502, 214, 46, 14);
 		add(lblNewLabel);
 		
 		txtOpa = new JTextField();
-		txtOpa.setBounds(339, 228, 265, 20);
+		txtOpa.setBounds(502, 232, 265, 29);
 		add(txtOpa);
 		txtOpa.setColumns(10);
 		
 		JLabel lblNewLabel_1 = new JLabel("Senha");
-		lblNewLabel_1.setBounds(339, 259, 46, 14);
+		lblNewLabel_1.setFont(new Font("Tahoma", Font.PLAIN, 12));
+		lblNewLabel_1.setBounds(502, 269, 46, 14);
 		add(lblNewLabel_1);
 		
 		textField = new JTextField();
-		textField.setBounds(339, 280, 265, 20);
+		textField.setBounds(502, 284, 265, 29);
 		add(textField);
 		textField.setColumns(10);
 		
 		JButton btnNewButton = new JButton("Entrar");
+		btnNewButton.setFont(new Font("Tahoma", Font.BOLD, 12));
 		btnNewButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				java.awt.Container painelPrincipal = getParent();
@@ -49,17 +53,19 @@ public class LoginPanel extends JPanel {
 			}
 		});
 		
-		btnNewButton.setBounds(432, 337, 89, 23);
+		btnNewButton.setBounds(581, 352, 111, 29);
 		add(btnNewButton);
 		
 		JLabel lblNewLabel_2 = new JLabel("SEPDEC Gestão Logistica");
+		lblNewLabel_2.setFont(new Font("Tahoma", Font.BOLD, 17));
 		lblNewLabel_2.setHorizontalAlignment(SwingConstants.CENTER);
-		lblNewLabel_2.setBounds(390, 135, 173, 14);
+		lblNewLabel_2.setBounds(502, 133, 271, 20);
 		add(lblNewLabel_2);
 		
 		JLabel lblNewLabel_3 = new JLabel("Login");
+		lblNewLabel_3.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		lblNewLabel_3.setHorizontalAlignment(SwingConstants.CENTER);
-		lblNewLabel_3.setBounds(453, 160, 46, 14);
+		lblNewLabel_3.setBounds(502, 164, 266, 20);
 		add(lblNewLabel_3);
 
 	}
