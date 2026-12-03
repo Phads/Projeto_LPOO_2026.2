@@ -1,13 +1,20 @@
 package view;
 
 import javax.swing.JPanel;
+
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
 import java.awt.CardLayout;
 import java.awt.event.ActionEvent;
 import javax.swing.JTextField;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
+
+import controller.UsuarioController;
+import model.Usuario;
+import exception.UsuarioException;
+
 import java.awt.Font;
 
 public class LoginPanel extends JPanel {
@@ -15,6 +22,7 @@ public class LoginPanel extends JPanel {
 	private static final long serialVersionUID = 1L;
 	private JTextField textField;
 	private JTextField txtOpa;
+	private UsuarioController usuarioController = new UsuarioController();
 
 	/**
 	 * Create the panel.
@@ -46,11 +54,18 @@ public class LoginPanel extends JPanel {
 		btnNewButton.setFont(new Font("Tahoma", Font.BOLD, 12));
 		btnNewButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				java.awt.Container painelPrincipal = getParent();
-				
-				CardLayout proximaTela = (CardLayout) painelPrincipal.getLayout();
-				proximaTela.show(painelPrincipal, "telaAdminRegistrarChaves");
-			}
+				try {
+                    String login = txtOpa.getText();
+                    String senha = textField.getText();
+                    Usuario usuario = usuarioController.login(login, senha);
+                    JOptionPane.showMessageDialog(null,"Bem-vindo(a), " + usuario.getNome() + "!");
+                    java.awt.Container painelPrincipal = getParent();
+                    CardLayout proximaTela = (CardLayout) painelPrincipal.getLayout();
+   proximaTela.show(painelPrincipal,"telaAdminRegistrarChaves");
+                } catch (UsuarioException exception) {
+                    JOptionPane.showMessageDialog(null,exception.getMessage(),"Erro no login",JOptionPane.ERROR_MESSAGE);
+                }
+            }		
 		});
 		
 		btnNewButton.setBounds(581, 352, 111, 29);

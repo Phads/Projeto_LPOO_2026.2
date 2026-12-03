@@ -107,7 +107,7 @@ CREATE TABLE `usuarios` (
   `Login` varchar(45) NOT NULL,
   `Senha` varchar(45) NOT NULL,
   `Role` varchar(45) NOT NULL,
-  `Patente` varchar(45) NOT NULL,
+  `Status` varchar(45) NOT NULL,
   PRIMARY KEY (`idUsuario`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='\n';
 /*!40101 SET character_set_client = @saved_cs_client */;

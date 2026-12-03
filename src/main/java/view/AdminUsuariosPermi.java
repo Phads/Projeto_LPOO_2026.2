@@ -17,6 +17,7 @@ import javax.swing.BorderFactory;
 import javax.swing.Icon;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
+import java.util.List;
 import java.awt.event.ActionEvent;
 import javax.swing.JTable;
 import javax.swing.JLabel;
@@ -24,11 +25,17 @@ import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
+import controller.UsuarioController;
+import exception.UsuarioException;
+import model.Usuario;
+
 
 public class AdminUsuariosPermi extends JPanel {
 
 	private static final long serialVersionUID = 1L;
 	private JTable tableUsuarios;
+	private UsuarioController usuarioController = new UsuarioController();
+	private DefaultTableModel modeloUsuarios;
 
 	private Color corDeFundo = new Color(236, 233, 216);
 
@@ -53,8 +60,10 @@ public class AdminUsuariosPermi extends JPanel {
 		button.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				FormCadastrarNovoUsuarioDialog dialogCadastrarUsuario = new FormCadastrarNovoUsuarioDialog();
-				dialogCadastrarUsuario.setLocationRelativeTo(null);
+				dialogCadastrarUsuario.setModal(true);
+				dialogCadastrarUsuario.setLocationRelativeTo(AdminUsuariosPermi.this);
 				dialogCadastrarUsuario.setVisible(true);
+				listarUsuarios();
 			}
 		});
 		panelEsquerda.add(button);
@@ -100,26 +109,21 @@ public class AdminUsuariosPermi extends JPanel {
 		panel_1.add(panelDireita, BorderLayout.EAST);
 
 		String[] colunas = { "Nome do Servidor", "Login", "Perfil de Acesso", "Status" };
-		Object[][] dados = { { "Ana (Gestora)", "ana.gestor", "Admin", "Ativo" },
-				{ "Marcos Silva", "marcos.mot", "Motorista", "Ativo" },
-				{ "Fernanda (Recepção)", "fernanda.rec", "Recepcionista", "Ativo" },
-				{ "Carlos (Geral)", "carlos.ger", "Servidor Geral", "Ativo" }
+	   
+		modeloUsuarios = new DefaultTableModel(colunas, 0) {
+		    private static final long serialVersionUID = 1L;
 
+		    @Override
+		    public boolean isCellEditable(int linha, int coluna) {
+		        return false;
+		    }
 		};
-
-		tableUsuarios = new JTable(new DefaultTableModel(dados, colunas) { 
-			private static final long serialVersionUID = 1L;
-
-			@Override
-			public boolean isCellEditable(int linha, int coluna) {
-				return false; 
-			}
-		});
+		tableUsuarios = new JTable(modeloUsuarios);
 		JScrollPane scrollPaneTabela = new JScrollPane(tableUsuarios);
 		scrollPaneTabela.setBounds(10, 31, 1020, 620);
 		scrollPaneTabela.getViewport().setBackground(Color.WHITE);
 		panel.add(scrollPaneTabela);
-
+		listarUsuarios();
 		tableUsuarios.setRowHeight(30);
 		tableUsuarios.setShowGrid(false);
 		
@@ -206,7 +210,25 @@ public class AdminUsuariosPermi extends JPanel {
 		panel_1.setVisible(true);
 		scrollPaneTabela.setVisible(true);
 	}
+
 	
+	private void listarUsuarios() {
+	    try {
+	        modeloUsuarios.setRowCount(0);
+	        List<Usuario> usuarios = usuarioController.listarTodos();
+	        for (Usuario usuario : usuarios) {
+	            Object[] linha = {
+	                usuario.getNome(),
+	                usuario.getLogin(),
+	                usuario.getRole(),
+	                usuario.getStatus()
+	            };
+              modeloUsuarios.addRow(linha);
+	        }
+	    } catch (UsuarioException e) {
+	        JOptionPane.showMessageDialog(this,"Erro ao listar usuários: " + e.getMessage(),"Erro",JOptionPane.ERROR_MESSAGE);
+	    }
+	}
 	private class IconeColchete implements Icon {
 		private String texto;
 		

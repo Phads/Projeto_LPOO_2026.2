@@ -1,23 +1,29 @@
 package model;
 
 public class Usuario {
-	private int id_usuario;
+	private int idUsuario;
 	private String nome;
 	private String login;
 	private String senha;
 	private String role;
-	private String patente;
+	private String status;
 	
-  public Usuario(String nome, String login, String senha, String role, String patente) {
+  public Usuario(String nome, String login, String senha, String role, String status) {
 	        this.nome = nome;
 	        this.login = login;
 	        this.senha = senha;
 	        this.role = role;
-	        this.patente = patente;
+	        this.status = status;
 	    }
-      public int getId() {
-	        return id_usuario;
+  public Usuario() {
+  };
+  
+      public int getIdUsuario() {
+	        return idUsuario;
 	   }
+      public void setIdUsuario(int idUsuario) {
+	        this.idUsuario = idUsuario;
+	    }
 
        public String getNome() {
 	        return nome;
@@ -51,12 +57,13 @@ public class Usuario {
 	        this.role = role;
 	    }
 
-	    public String getPatente() {
-	        return patente;
+	    public String getStatus() {
+	        return status;
 	    }
 
-	    public void setPatente(String patente) {
-	        this.patente = patente;
+	    public void setStatus(String status) {
+	        this.status = status;
 	    }
+		
 
 }
