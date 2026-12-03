@@ -215,13 +215,17 @@ public void excluirUsuario(int id) {
 
 private Usuario mapearUsuario(ResultSet resultado) throws Exception {
 
-    return new Usuario(
+	  Usuario usuario = new  Usuario(
+        
         resultado.getString("Nome"),
         resultado.getString("Login"),
         resultado.getString("Senha"),
         resultado.getString("Role"),
         resultado.getString("Status")
   );
+    usuario.setIdUsuario(resultado.getInt("idUsuario"));
+
+    return usuario;
 }
 }
 	

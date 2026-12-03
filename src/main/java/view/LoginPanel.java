@@ -61,7 +61,7 @@ public class LoginPanel extends JPanel {
                     JOptionPane.showMessageDialog(null,"Bem-vindo(a), " + usuario.getNome() + "!");
                     java.awt.Container painelPrincipal = getParent();
                     CardLayout proximaTela = (CardLayout) painelPrincipal.getLayout();
-   proximaTela.show(painelPrincipal,"telaAdminRegistrarChaves");
+   proximaTela.show(painelPrincipal,"name_visaoGeralPanel");
                 } catch (UsuarioException exception) {
                     JOptionPane.showMessageDialog(null,exception.getMessage(),"Erro no login",JOptionPane.ERROR_MESSAGE);
                 }

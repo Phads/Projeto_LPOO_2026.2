@@ -58,7 +58,7 @@ public class AdminUsuariosPermi extends JPanel {
 		JPanel panelEsquerda = new JPanel(new FlowLayout(FlowLayout.LEFT, 5, 5));
 		JButton button = new JButton("Novo Usuário");
 		button.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent arg0) {
+	public void actionPerformed(ActionEvent arg0) {
 				FormCadastrarNovoUsuarioDialog dialogCadastrarUsuario = new FormCadastrarNovoUsuarioDialog();
 				dialogCadastrarUsuario.setModal(true);
 				dialogCadastrarUsuario.setLocationRelativeTo(AdminUsuariosPermi.this);
@@ -69,10 +69,26 @@ public class AdminUsuariosPermi extends JPanel {
 		panelEsquerda.add(button);
 		JButton button_1 = new JButton("Editar");
 		button_1.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent arg0) {
-				FormEditarUsuarioDialog dialogEditarUsuario = new FormEditarUsuarioDialog();
-				dialogEditarUsuario.setLocationRelativeTo(null);
-				dialogEditarUsuario.setVisible(true);
+	public void actionPerformed(ActionEvent arg0) {
+				int linha = tableUsuarios.getSelectedRow();
+		        if (linha == -1) {
+           JOptionPane.showMessageDialog(AdminUsuariosPermi.this,"Selecione um usuário para editar.","Mensagem do Sistema",JOptionPane.INFORMATION_MESSAGE);
+		            return;
+		        }
+		        try {
+		            int linhaModelo = tableUsuarios.convertRowIndexToModel(linha);
+		            int idUsuario = (int) modeloUsuarios.getValueAt(linhaModelo, 0);
+		            Usuario usuario = usuarioController.buscarPorId(idUsuario);
+		            if (usuario == null) {
+		                JOptionPane.showMessageDialog(AdminUsuariosPermi.this, "Usuário não encontrado." );
+		                return;
+		            }
+		        FormEditarUsuarioDialog dialogEditarUsuario =new FormEditarUsuarioDialog(usuario);
+		            dialogEditarUsuario.setLocationRelativeTo(AdminUsuariosPermi.this);
+		            dialogEditarUsuario.setVisible(true);
+		            listarUsuarios();
+		        } catch (UsuarioException e) {JOptionPane.showMessageDialog(AdminUsuariosPermi.this, e.getMessage(),"Erro",JOptionPane.ERROR_MESSAGE);
+		        }				
 			}
 		});
 		panelEsquerda.add(button_1);
@@ -82,22 +98,26 @@ public class AdminUsuariosPermi extends JPanel {
 		btnExcluir.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				int linha = tableUsuarios.getSelectedRow();
+		        if (linha == -1) {
+		        JOptionPane.showMessageDialog( AdminUsuariosPermi.this,"Por favor, selecione um usuário na tabela para excluir.","Mensagem do Sistema",JOptionPane.INFORMATION_MESSAGE);
+		            return;
+		        }
+		        try {
+		            int linhaModelo = tableUsuarios.convertRowIndexToModel(linha);
+		            int idUsuario = (int) modeloUsuarios.getValueAt(linhaModelo, 0);
+		            ConfirmarExclusao dialogo = new ConfirmarExclusao();
+		            dialogo.setLocationRelativeTo(AdminUsuariosPermi.this);
+		            dialogo.setVisible(true);
+		            if (dialogo.isConfirmado()) {
+		                usuarioController.excluirUsuario(idUsuario);
+		                listarUsuarios();
+		           JOptionPane.showMessageDialog( AdminUsuariosPermi.this,"Usuário excluído com sucesso!","Mensagem do Sistema",JOptionPane.INFORMATION_MESSAGE
+		                );
+		            }
 
-				if (linha == -1) {
-					JOptionPane.showMessageDialog(AdminUsuariosPermi.this,
-							"Por favor, selecione um registro na tabela para excluir.", "Mensagem do Sistema",
-							JOptionPane.INFORMATION_MESSAGE);
-					return;
-				}
-
-				ConfirmarExclusao dialogo = new ConfirmarExclusao();
-				dialogo.setLocationRelativeTo(AdminUsuariosPermi.this);
-				dialogo.setVisible(true);
-
-				if (dialogo.isConfirmado()) {
-					((DefaultTableModel) tableUsuarios.getModel()).removeRow(linha);
-
-				}
+		        } catch (UsuarioException ex) {
+		         JOptionPane.showMessageDialog(AdminUsuariosPermi.this,"Erro ao excluir usuário: " + ex.getMessage(),"Erro",JOptionPane.ERROR_MESSAGE);
+		        }				
 			}
 		});
 		panel_1.add(panelEsquerda, BorderLayout.WEST);
@@ -108,7 +128,7 @@ public class AdminUsuariosPermi extends JPanel {
 		panelDireita.add(new JButton("Gerar PDF"), "name_12094181666200");
 		panel_1.add(panelDireita, BorderLayout.EAST);
 
-		String[] colunas = { "Nome do Servidor", "Login", "Perfil de Acesso", "Status" };
+		String[] colunas = { "ID", "Nome do Servidor", "Login", "Perfil de Acesso", "Status" };
 	   
 		modeloUsuarios = new DefaultTableModel(colunas, 0) {
 		    private static final long serialVersionUID = 1L;
@@ -126,6 +146,9 @@ public class AdminUsuariosPermi extends JPanel {
 		listarUsuarios();
 		tableUsuarios.setRowHeight(30);
 		tableUsuarios.setShowGrid(false);
+		tableUsuarios.getColumnModel().getColumn(0).setMinWidth(0);
+		tableUsuarios.getColumnModel().getColumn(0).setMaxWidth(0);
+		tableUsuarios.getColumnModel().getColumn(0).setWidth(0);
 		
 		AdminRegistrarChavesPanel adminRegistrarChavesPanel = new AdminRegistrarChavesPanel();
 		adminRegistrarChavesPanel.setBounds(0, 0, 1030, 652);
@@ -218,6 +241,7 @@ public class AdminUsuariosPermi extends JPanel {
 	        List<Usuario> usuarios = usuarioController.listarTodos();
 	        for (Usuario usuario : usuarios) {
 	            Object[] linha = {
+	                usuario.getIdUsuario(),	
 	                usuario.getNome(),
 	                usuario.getLogin(),
 	                usuario.getRole(),
