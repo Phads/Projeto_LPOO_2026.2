@@ -27,6 +27,7 @@ DROP TABLE IF EXISTS `chaves`;
 CREATE TABLE `chaves` (
   `idChaves` int NOT NULL AUTO_INCREMENT,
   `Sala` varchar(45) NOT NULL,
+  `Setor` varchar(45) NOT NULL,
   `Status` varchar(45) NOT NULL,
   PRIMARY KEY (`idChaves`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
@@ -64,7 +65,6 @@ CREATE TABLE `solicitacao_chave` (
   `idChaves` int NOT NULL,
   `idUsuario` int NOT NULL,
   `Hora_retirada` datetime NOT NULL,
-  `Hora_devolucao` datetime DEFAULT NULL,
   PRIMARY KEY (`idSolicitacao_chave`),
   KEY `idChaves_idx` (`idChaves`),
   KEY `idUsuario_idx` (`idUsuario`),

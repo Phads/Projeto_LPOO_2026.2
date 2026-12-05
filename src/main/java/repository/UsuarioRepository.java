@@ -114,8 +114,7 @@ public Usuario buscarPorLogin(String login) {
                  conn.close();
              }
         } catch (SQLException exception) {
-            throw new UsuarioException(
-                "Erro ao fechar conexão com o banco de dados.");
+            throw new UsuarioException( "Erro ao fechar conexão com o banco de dados.");
         }
     }
 }
@@ -135,9 +134,8 @@ public List<Usuario> listarTodos() {
         }
         return usuarios;
    } catch (Exception exception) {
-        throw new UsuarioException(
-            "Erro ao listar usuários, tente mais tarde.");
-    } finally {
+        throw new UsuarioException("Erro ao listar usuários, tente mais tarde.");} 
+  finally {
         try {
         	if (resultado != null) {
                 resultado.close();
@@ -149,8 +147,7 @@ public List<Usuario> listarTodos() {
                  conn.close();
              }
         } catch (SQLException exception) {
-            throw new UsuarioException(
-                "Erro ao fechar conexão com o banco de dados.");
+            throw new UsuarioException("Erro ao fechar conexão com o banco de dados.");
         }
     }
 }
@@ -170,8 +167,7 @@ public void atualizarUsuario(Usuario usuario) {
         stmt.executeUpdate();
 
     } catch (Exception exception) {
-        throw new UsuarioException(
-            "Erro ao atualizar usuário, tente mais tarde.");
+        throw new UsuarioException("Erro ao atualizar usuário, tente mais tarde.");
     } finally {
         try {
   		   if (stmt != null) {
@@ -181,8 +177,7 @@ public void atualizarUsuario(Usuario usuario) {
                  conn.close();
              }
         } catch (SQLException exception) {
-            throw new UsuarioException(
-                "Erro ao fechar conexão com o banco de dados.");
+            throw new UsuarioException("Erro ao fechar conexão com o banco de dados.");
         }
     }
 }
@@ -207,8 +202,7 @@ public void excluirUsuario(int id) {
                  conn.close();
              }
         } catch (SQLException exception) {
-            throw new UsuarioException(
-                "Erro ao fechar conexão com o banco de dados.");
+            throw new UsuarioException("Erro ao fechar conexão com o banco de dados.");
         }
     }
 }

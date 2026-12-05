@@ -2,11 +2,18 @@ package view;
 
 import javax.swing.JPanel;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
+
+import controller.ChaveController;
+import exception.ChaveException;
+import model.Chave;
+
 import javax.swing.JScrollPane;
 import java.awt.event.ActionListener;
+import java.util.List;
 import java.awt.event.ActionEvent;
 import javax.swing.JComboBox;
 import javax.swing.DefaultComboBoxModel;
@@ -16,14 +23,19 @@ import java.awt.Font;
 public class AdminRegistrarChavesPanel extends JPanel {
 
 	private static final long serialVersionUID = 1L;
-	private JTextField campoIdentificacao;
 	private JTextField campoNomeChave;
 	private JTable table;
+    private ChaveController controller;
+    private DefaultTableModel modelo;
+    private JComboBox<String> comboBoxStatusChaves;
+    private JComboBox<String> comboBoxSetor;
 
 	/**
 	 * Create the panel.
 	 */
 	public AdminRegistrarChavesPanel() {
+		
+		controller = new ChaveController();
 		setLayout(null);
 		
 		JLabel lblTitulo = new JLabel("Cadastrar Nova Chave");
@@ -31,19 +43,6 @@ public class AdminRegistrarChavesPanel extends JPanel {
 		lblTitulo.setBounds(10, 11, 188, 14);
 		add(lblTitulo);
 		
-		JLabel lblIdentificacao = new JLabel("Identificação:");
-		lblIdentificacao.setBounds(10, 36, 77, 14);
-		add(lblIdentificacao);
-		
-		campoIdentificacao = new JTextField();
-		campoIdentificacao.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				lblTitulo.getText();
-			}
-		});
-		campoIdentificacao.setBounds(91, 33, 107, 20);
-		add(campoIdentificacao);
-		campoIdentificacao.setColumns(10);
 		
 		JLabel JLabelNomeChave = new JLabel("Nome da Chave:");
 		JLabelNomeChave.setBounds(218, 36, 97, 14);
@@ -66,25 +65,26 @@ public class AdminRegistrarChavesPanel extends JPanel {
 		
 		table = new JTable();
 		scrollPane.setViewportView(table);
-		table.setModel(new DefaultTableModel(
-			new Object[][] {
-			},
-			new String[] {
-					 "ID", "Nome Chave", "Setor" ,"Status no sistema"
-			}
-		) {
-			/**
-			 * 
-			 */
-			private static final long serialVersionUID = 1L;
-			boolean[] columnEditables = new boolean[] {
-				false, false, false
-			};
-			public boolean isCellEditable(int row, int column) {
-				return columnEditables[column];
-			}
-		});
-		table.getColumnModel().getColumn(2).setMinWidth(20);
+		 modelo = new DefaultTableModel(
+		            new Object[][] {},
+		            new String[] {
+		                "ID",
+		                "Nome Chave",
+		                "Setor",
+		                "Status no sistema"
+		            }
+		        ) {
+		            private static final long serialVersionUID = 1L;
+		            @Override
+		            public boolean isCellEditable(int row, int column) {
+		                return false;
+		            }
+		        };
+		        table.setModel(modelo);
+		        table.getColumnModel().getColumn(0).setMinWidth(0);
+		        table.getColumnModel().getColumn(0).setMaxWidth(0);
+		        table.getColumnModel().getColumn(0).setWidth(0);
+		        table.getColumnModel().getColumn(0).setPreferredWidth(0);
 		
 		JLabel JLabelSetor_1 = new JLabel("Setor:");
 		JLabelSetor_1.setBounds(480, 36, 51, 14);
@@ -94,37 +94,88 @@ public class AdminRegistrarChavesPanel extends JPanel {
 		JLabelStatusNoSistema.setBounds(677, 36, 51, 14);
 		add(JLabelStatusNoSistema);
 		
-		JComboBox<String> comboBoxStatusChaves = new JComboBox<>();
-		comboBoxStatusChaves.setModel(new DefaultComboBoxModel<>(new String[] {"Ativo", "Inativo", "Perdido"}));
+	     comboBoxStatusChaves = new JComboBox<>();
+		comboBoxStatusChaves.setModel(new DefaultComboBoxModel<>(new String[] {"Disponivel", "Ocupado", "Inativo", "Perdido"}));
 		comboBoxStatusChaves.setBounds(724, 32, 113, 22);
 		add(comboBoxStatusChaves);
 		
-		JComboBox<String> comboBoxSetor = new JComboBox<>();
+		comboBoxSetor = new JComboBox<>();
 		comboBoxSetor.setModel(new DefaultComboBoxModel<>(new String[] {"Engenharia", "Tecnologia", "Monitoramento", "Estoque", "Sala de Reuniões", "Auditorio", "Gabinete"}));
 		comboBoxSetor.setBounds(541, 32, 115, 22);
 		add(comboBoxSetor);
 		
-		
 		JButton btnEditarChave = new JButton("Editar Chave");
 		btnEditarChave.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				FormEditarInfoChavesDialog dialogEditarChave = new FormEditarInfoChavesDialog();
-				dialogEditarChave.setLocationRelativeTo(null);
-				dialogEditarChave.setVisible(true);
-			}
+		    public void actionPerformed(ActionEvent e) {
+		        int linhaSelecionada = table.getSelectedRow();
+		        if (linhaSelecionada == -1) {
+		            JOptionPane.showMessageDialog(null,"Selecione uma chave para editar.");
+		            return;
+		        }
+		        int idChave = Integer.parseInt(
+		            table.getValueAt(linhaSelecionada, 0).toString()
+		        );
+		        try {
+		            Chave chaveSelecionada = controller.buscarPorId(idChave);
+		            if (chaveSelecionada != null) {
+		                FormEditarInfoChavesDialog dialog = new FormEditarInfoChavesDialog(chaveSelecionada, controller);
+		                dialog.setVisible(true);
+		                carregarChaves();
+		            }
+		        } catch (Exception ex) {
+		            JOptionPane.showMessageDialog(null,"Erro ao buscar chave: " + ex.getMessage());
+		        }
+		    }
 		});
+		
 		btnEditarChave.setBounds(159, 78, 110, 23);
 		add(btnEditarChave);
 		
 		JButton btnSalvarRegistro = new JButton("Salvar Registro");
-		btnSalvarRegistro.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				DefaultTableModel modelo = (DefaultTableModel) table.getModel();
-				Object[] dados = {campoIdentificacao.getText(), campoNomeChave.getText(),  comboBoxSetor.getSelectedItem().toString(), comboBoxStatusChaves.getSelectedItem().toString()};
-				modelo.addRow(dados);
-			}
-		});
-		btnSalvarRegistro.setBounds(10, 78, 121, 23);
+		 btnSalvarRegistro.addActionListener(e -> cadastrarChave());
+		 btnSalvarRegistro.setBounds(10, 78, 121, 23);
 		add(btnSalvarRegistro);
+		carregarChaves();
 	}
+	 private void cadastrarChave() {
+	        try {
+	            String sala = campoNomeChave.getText().trim();
+	            String setor = comboBoxSetor.getSelectedItem().toString();
+	            String status = comboBoxStatusChaves.getSelectedItem().toString();
+	            if (sala.isEmpty()) {
+	                JOptionPane.showMessageDialog(this,"Informe o nome da chave!");
+	                return;
+	            }
+	            Chave chave = new Chave(sala, status);
+	            chave.setSetor(setor);
+	            controller.cadastrarChave(chave);
+	            JOptionPane.showMessageDialog( this,"Chave cadastrada com sucesso!");
+	            limparCampos();
+	            carregarChaves();
+	        } catch (ChaveException e) {
+	            JOptionPane.showMessageDialog(this,e.getMessage(),"Erro",JOptionPane.ERROR_MESSAGE);
+	        }
+	    }
+	 public void carregarChaves() {
+	        try {
+	            List<Chave> chaves = controller.listarTodas();
+	            modelo.setRowCount(0);
+	            for (Chave chave : chaves) {
+	                Object[] dados = {
+	                    chave.getId(),
+	                    chave.getSala(),
+	                    chave.getSetor(),
+	                    chave.getStatus()
+	                };
+	                modelo.addRow(dados);
+	            }
+	        } catch (ChaveException e) {
+	            JOptionPane.showMessageDialog(this,e.getMessage(), "Erro ao carregar chaves",JOptionPane.ERROR_MESSAGE);
+	        }
+	    }  
+	 private void limparCampos() {
+	        campoNomeChave.setText("");
+	        comboBoxSetor.setSelectedIndex(0);
+	        comboBoxStatusChaves.setSelectedItem("Disponivel");
+	    }
 }

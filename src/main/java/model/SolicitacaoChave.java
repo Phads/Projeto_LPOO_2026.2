@@ -7,17 +7,19 @@ public class SolicitacaoChave {
 	private Usuario usuario;
 	private Chave chave;
 	private LocalDateTime horaRetirada;
-	private LocalDateTime horaEntrega;
+	
 
-	public SolicitacaoChave(Usuario usuario, Chave chave, LocalDateTime horaRetirada, LocalDateTime horaEntrega) {
+	public SolicitacaoChave(Usuario usuario, Chave chave, LocalDateTime horaRetirada) {
 		this.usuario = usuario;
 		this.chave = chave;
 		this.horaRetirada = horaRetirada;
-		this.horaEntrega = horaEntrega;
 	}
 
 	public int getId() {
 		return id_solicitacaoChave;
+	}
+	public void setId(int id_solicitacaoChave) {
+	    this.id_solicitacaoChave = id_solicitacaoChave;
 	}
 
 	public Usuario getUsuario() {
@@ -44,12 +46,13 @@ public class SolicitacaoChave {
 		this.horaRetirada = horaRetirada;
 	}
 	
-	public LocalDateTime getHoraEntrega() {
-		return horaEntrega;
-	}
-
-	public void setHoraEntrega(LocalDateTime horaEntrega) {
-		this.horaEntrega = horaEntrega;
+	
+	
+	public String getResponsavelExibicao() {
+	  if (chave != null && "Perdida".equalsIgnoreCase(chave.getStatus())) {
+	        return "Extraviado";
+	    }
+	    return usuario != null ? usuario.getNome() : "";
 	}
 
 }
