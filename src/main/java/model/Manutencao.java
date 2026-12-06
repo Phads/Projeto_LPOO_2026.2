@@ -1,34 +1,64 @@
 package model;
 
+import java.time.LocalDateTime;
+
 public class Manutencao {
-	private int id_manutencao;
+	private int idManutencao;
+	private int fkViatura;
 	private Viatura viatura;
 	private String descricao;
-	private String data;
+	private LocalDateTime dataEntrada;
+	private LocalDateTime dataConclusao;
+	private String status;
+	private String oficina;
+	private String tipo;
 	
+	public String getTipo() {
+		return tipo;
+	}
+
+	public void setTipo(String tipo) {
+		this.tipo = tipo;
+	}
+
 	public Manutencao() {
 		
 	}
 	
-	public Manutencao(Viatura viatura, String descricao, String data) {
+	public Manutencao(Viatura viatura, String tipo, String oficina, String descricao, LocalDateTime dataEntrada, String status) {
 		this.viatura = viatura;
+		this.tipo = tipo;
+		this.oficina = oficina;
 		this.descricao = descricao;
-		this.data = data;
+		this.dataEntrada = dataEntrada;
+		this.status = status;
 	}
 	
-	public Manutencao(int id_manutencao, Viatura viatura, String descricao, String data) {
-		this.id_manutencao = id_manutencao;
+	public Manutencao(int id_manutencao, Viatura viatura, String tipo, String oficina, String descricao, LocalDateTime dataEntrada, LocalDateTime dataConclusao, String status) {
+		this.idManutencao = id_manutencao;
 		this.viatura = viatura;
+		this.tipo = tipo;
+		this.oficina = oficina;
 		this.descricao = descricao;
-		this.data = data;
+		this.dataEntrada = dataEntrada;
+		this.dataConclusao = dataConclusao;
+		this.status = status;
 	}
 
-	public int getId_manutencao() {
-		return id_manutencao;
+	public int getIdManutencao() {
+		return idManutencao;
 	}
 
-	public void setId_manutencao(int id_manutencao) {
-		this.id_manutencao = id_manutencao;
+	public void setIdManutencao(int idManutencao) {
+		this.idManutencao = idManutencao;
+	}
+
+	public int getFkViatura() {
+		return fkViatura;
+	}
+
+	public void setFkViatura(int fkViatura) {
+		this.fkViatura = fkViatura;
 	}
 
 	public Viatura getViatura() {
@@ -47,13 +77,39 @@ public class Manutencao {
 		this.descricao = descricao;
 	}
 
-	public String getData() {
-		return data;
+	public LocalDateTime getDataEntrada() {
+		return dataEntrada;
 	}
 
-	public void setData(String data) {
-		this.data = data;
+	public void setDataEntrada(LocalDateTime dataEntrada) {
+		this.dataEntrada = dataEntrada;
 	}
+
+	public LocalDateTime getDataConclusao() {
+		return dataConclusao;
+	}
+
+	public void setDataConclusao(LocalDateTime dataConclusao) {
+		this.dataConclusao = dataConclusao;
+	}
+
+	public String getStatus() {
+		return status;
+	}
+
+	public void setStatus(String status) {
+		this.status = status;
+	}
+
+	public String getOficina() {
+		return oficina;
+	}
+
+	public void setOficina(String oficina) {
+		this.oficina = oficina;
+	}
+
+	
 	
 	
 }
