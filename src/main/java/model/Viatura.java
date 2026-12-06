@@ -11,9 +11,13 @@ public class Viatura {
 	   this.placa = placa;
 	   this.status = status;
 	}	
-   public int getId() {
+   public int getId_viatura() {
        return id_viatura;
    }
+   
+   public void setId(int id_viatura) {
+	    this.id_viatura = id_viatura;
+	}
    
    public String getVeiculo() {
        return veiculo;
