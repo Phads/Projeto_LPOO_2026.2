@@ -5,28 +5,45 @@ import java.awt.Color;
 import java.awt.Font;
 
 import javax.swing.JPanel;
+import javax.swing.AbstractCellEditor;
 import javax.swing.GroupLayout;
 import javax.swing.GroupLayout.Alignment;
 import javax.swing.JButton;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
+import javax.swing.RowFilter;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableCellEditor;
+import javax.swing.table.TableCellRenderer;
+import javax.swing.table.TableColumn;
+import javax.swing.table.TableRowSorter;
+
+import controller.ChaveController;
+import controller.SolicitacaoChaveController;
+import model.Chave;
+import model.SolicitacaoChave;
+import model.Usuario;
+
 import javax.swing.border.LineBorder;
-import javax.swing.UIManager;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+
 import java.awt.SystemColor;
-import javax.swing.JMenuBar;
-import javax.swing.JMenu;
-import javax.swing.JMenuItem;
-import javax.swing.SwingConstants;
-import javax.swing.JCheckBoxMenuItem;
+
+
 import java.awt.event.ActionListener;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.awt.event.ActionEvent;
-import javax.swing.JPopupMenu;
+
 import java.awt.Component;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import java.awt.Dimension;
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.regex.Pattern;
+
 import javax.swing.JOptionPane;
 
 public class MenuChavesPanel extends JPanel {
@@ -35,77 +52,23 @@ public class MenuChavesPanel extends JPanel {
 
     private JTable table;
     private JTextField txtBuscar;
+    private Usuario usuarioLogado;
+    private SolicitacaoChaveController solicitacaoController;
+    private ChaveController chaveController;
+    private DefaultTableModel modelo;
+    private TableRowSorter<DefaultTableModel> sorter;
 
-    public MenuChavesPanel() {
+    public MenuChavesPanel(Usuario usuarioLogado) {
+    	
+    	 this.usuarioLogado = usuarioLogado;
+    	 this.solicitacaoController = new SolicitacaoChaveController();
+    	 this.chaveController = new ChaveController();
 
         setBackground(new Color(227, 227, 227));
         
 
         JButton btnReportar = new JButton("Reportar Perda / Recuperar");
-        btnReportar.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-
-                int linhaSelecionada = table.getSelectedRow();
-
-                if (linhaSelecionada == -1) {
-                    JOptionPane.showMessageDialog(
-                        MenuChavesPanel.this,
-                        "Selecione uma chave na tabela.",
-                        "Mensagem do Sistema",
-                        JOptionPane.WARNING_MESSAGE
-                    );
-                    return;
-                }
-
-                String nomeSala = table.getValueAt(linhaSelecionada, 0).toString();
-                String status = table.getValueAt(linhaSelecionada, 1).toString();
-
-                if (status.equals("Perdida")) {
-
-                    int opcao = JOptionPane.showConfirmDialog(
-                        MenuChavesPanel.this,
-                        "Deseja recuperar a chave da \"" + nomeSala + "\"?",
-                        "Recuperar Chave",
-                        JOptionPane.YES_NO_OPTION,
-                        JOptionPane.QUESTION_MESSAGE
-                    );
-
-                    if (opcao == JOptionPane.YES_OPTION) {
-
-                        table.setValueAt("Disponível", linhaSelecionada, 1);
-
-                        JOptionPane.showMessageDialog(
-                            MenuChavesPanel.this,
-                            "A chave da \"" + nomeSala + "\" foi RECUPERADA no sistema.",
-                            "Mensagem do Sistema",
-                            JOptionPane.INFORMATION_MESSAGE
-                        );
-                    }
-
-                } else {
-
-                    int opcao = JOptionPane.showConfirmDialog(
-                        MenuChavesPanel.this,
-                        "Deseja marcar a chave da \"" + nomeSala + "\" como perdida?",
-                        "Reportar Perda",
-                        JOptionPane.YES_NO_OPTION,
-                        JOptionPane.WARNING_MESSAGE
-                    );
-
-                    if (opcao == JOptionPane.YES_OPTION) {
-
-                        table.setValueAt("Perdida", linhaSelecionada, 1);
-
-                        JOptionPane.showMessageDialog(
-                            MenuChavesPanel.this,
-                            "A chave da \"" + nomeSala + "\" foi marcada como PERDIDA no sistema.",
-                            "Mensagem do Sistema",
-                            JOptionPane.INFORMATION_MESSAGE
-                        );
-                    }
-                }
-            }
-        });
+        btnReportar.addActionListener(e -> reportarOuRecuperarChave());
         btnReportar.setFont(new Font("Arial", Font.PLAIN, 14));
 
         JButton btnPDF = new JButton("Gerar PDF");
@@ -113,9 +76,38 @@ public class MenuChavesPanel extends JPanel {
 
         txtBuscar = new JTextField();
         txtBuscar.setForeground(new Color(128, 128, 128));
-        txtBuscar.setFont(new Font("Arial", Font.PLAIN, 14));
         txtBuscar.setText(" Buscar sala...");
+        txtBuscar.addFocusListener(new java.awt.event.FocusAdapter() {
+            @Override
+            public void focusGained(java.awt.event.FocusEvent e) {
+                if (txtBuscar.getText().equals("Buscar sala...")) {
+                    txtBuscar.setText("");
+                    txtBuscar.setForeground(Color.BLACK);
+                }
+            }
+            @Override
+            public void focusLost(java.awt.event.FocusEvent e) {
+                if (txtBuscar.getText().trim().isEmpty()) {
+                    txtBuscar.setText("Buscar sala...");
+                    txtBuscar.setForeground(new Color(128, 128, 128));
+                }
+            }
+        });
         txtBuscar.setBorder(new LineBorder(new Color(190, 185, 165)));
+        txtBuscar.getDocument().addDocumentListener(new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                filtrarTabela();
+            }
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                filtrarTabela();
+            }
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                filtrarTabela();
+            }
+        });
 
         JScrollPane scrollPane = new JScrollPane();
 
@@ -123,22 +115,44 @@ public class MenuChavesPanel extends JPanel {
         table.setForeground(new Color(0, 0, 0));
         table.setBackground(SystemColor.control);
 
-        table.setModel(new DefaultTableModel(
-            new Object[][] {
-                {"Sala 101 - Administrativo", "Disponível", "-", "-", "Pegar"},
-                {"Sala 102 - Reunião", "Disponível", "-", "-", "Pegar"},
-                {"Sala 204 - TI", "Emprestada", "Ana (Admin)", "10:30", "Devolver"},
-                {"Almoxarifado", "Disponível", "-", "-", "Pegar"}
-            },
-            new String[] {
-                "Sala / Bloco",
-                "Status",
-                "Responsável Atual",
-                "Hora Retirada",
-                "Ação"
-            }
-        ));
-
+        modelo = new DefaultTableModel(
+        	    null,
+        	    new String[] {
+        	        "ID Chave",
+        	        "ID Solicitação",
+        	        "Sala / Bloco",
+        	        "Status",
+        	        "Responsável Atual",
+        	        "ID Responsável",
+        	        "Hora Retirada",
+        	        "Ação"
+        	    }
+        	) {
+        	    /**
+				 * 
+				 */
+				private static final long serialVersionUID = 1L;
+				@Override
+        	    public boolean isCellEditable(int row, int column) {
+        	        return column == 7;
+        	    }
+        	};
+        	table.setModel(modelo);
+        	ocultarColuna(0);
+        	ocultarColuna(1);
+        	ocultarColuna(5);
+        	sorter = new TableRowSorter<>(modelo);
+        	table.setRowSorter(sorter);
+        	table.getColumnModel().getColumn(7)
+            .setCellRenderer(new BotaoRenderer());
+             table.getColumnModel().getColumn(7)
+            .setCellEditor(new BotaoEditor());
+            addComponentListener(new ComponentAdapter() {
+     		    @Override
+     		    public void componentShown(ComponentEvent e) {
+     		        carregarChaves();
+     		    }
+     		});
         table.setFont(new Font("Arial", Font.PLAIN, 15));
         table.setRowHeight(32);
         table.setGridColor(new Color(215, 215, 215));
@@ -150,12 +164,11 @@ public class MenuChavesPanel extends JPanel {
         table.getTableHeader().setPreferredSize(new java.awt.Dimension(0, 40));
         table.getTableHeader().setReorderingAllowed(false);
 
-        table.getColumnModel().getColumn(0).setPreferredWidth(285);
-        table.getColumnModel().getColumn(1).setPreferredWidth(175);
-        table.getColumnModel().getColumn(2).setPreferredWidth(210);
-        table.getColumnModel().getColumn(3).setPreferredWidth(160);
-        table.getColumnModel().getColumn(4).setPreferredWidth(100);
-
+        table.getColumnModel().getColumn(2).setPreferredWidth(285);
+       table.getColumnModel().getColumn(3).setPreferredWidth(175);
+       table.getColumnModel().getColumn(4).setPreferredWidth(210);
+       table.getColumnModel().getColumn(6).setPreferredWidth(160);
+       table.getColumnModel().getColumn(7).setPreferredWidth(120);
         scrollPane.setViewportView(table);
 
         GroupLayout gl_panel = new GroupLayout(this);
@@ -187,7 +200,207 @@ public class MenuChavesPanel extends JPanel {
         );
 
         setLayout(gl_panel);
+        
     }
 	
-	
+    private void pegarChave(int idChave) {
+        try {
+            Chave chave = chaveController.buscarPorId(idChave);
+            if (chave == null ||
+                !chave.getStatus().equals("Disponivel")) {
+                JOptionPane.showMessageDialog(this,"Esta chave não está mais disponível.");
+                carregarChaves();
+                return;
+            }
+            SolicitacaoChave solicitacao = new SolicitacaoChave( usuarioLogado,chave, LocalDateTime.now());
+            solicitacaoController.cadastrarSolicitacao(solicitacao);
+            JOptionPane.showMessageDialog(this,"Chave retirada com sucesso!");
+            carregarChaves();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this,e.getMessage(),"Erro ao retirar chave",JOptionPane.ERROR_MESSAGE);
+            carregarChaves();
+        }
+    }	
+    
+    private void devolverChave(int idSolicitacao) {
+        int opcao = JOptionPane.showConfirmDialog(this,"Deseja realmente devolver esta chave?","Confirmar Devolução",JOptionPane.YES_NO_OPTION);
+        if (opcao == JOptionPane.YES_OPTION) {
+            try {
+                solicitacaoController.finalizarSolicitacao(idSolicitacao, usuarioLogado.getIdUsuario());
+                JOptionPane.showMessageDialog(this,"Chave devolvida com sucesso!");
+                carregarChaves();
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(this,"Erro ao devolver chave: " + e.getMessage(),"Erro",JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }
+    private void ocultarColuna(int indice) {
+        TableColumn coluna = table.getColumnModel().getColumn(indice);
+        coluna.setMinWidth(0);
+        coluna.setMaxWidth(0);
+        coluna.setPreferredWidth(0);
+    }
+    
+    private void carregarChaves() {
+        try {
+            modelo.setRowCount(0);
+            List<SolicitacaoChave> lista =solicitacaoController.listarEstadoChaves();
+            DateTimeFormatter formatoHora = DateTimeFormatter.ofPattern("HH:mm");
+            for (SolicitacaoChave solicitacao : lista) {
+                Chave chave = solicitacao.getChave();
+                String status = chave.getStatus();
+                String responsavel = "-";
+                int idResponsavel = 0;
+                String hora = "-";
+                if ("Ocupada".equalsIgnoreCase(status)) {
+                    if (solicitacao.getUsuario() != null) {
+                        responsavel = solicitacao.getUsuario().getNome();
+                        idResponsavel = solicitacao.getUsuario().getIdUsuario();
+                    }
+                    if (solicitacao.getHoraRetirada() != null) {
+                        hora = solicitacao.getHoraRetirada().format(formatoHora);
+                    }
+                } else if ("Perdida".equalsIgnoreCase(status)) {
+                    responsavel = "Extraviada";
+                }
+                modelo.addRow(new Object[] {
+                    chave.getId(),
+                    solicitacao.getId(),
+                    chave.getSala(),
+                    status,
+                    responsavel,
+                    idResponsavel,
+                    hora,
+                    ""
+                });
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Erro ao carregar as chaves: " + e.getMessage(),"Erro",JOptionPane.ERROR_MESSAGE);
+        }
+    }
+   private JButton criarBotaoAcao(int linha) {
+        int linhaModelo = table.convertRowIndexToModel(linha);
+        String status = modelo.getValueAt(linhaModelo, 3).toString();
+        JButton botao = new JButton();
+        if ("Disponivel".equalsIgnoreCase(status)) {
+            botao.setText("Pegar");
+            botao.setEnabled(true);
+        } else if ("Ocupada".equalsIgnoreCase(status)) {
+            botao.setText("Devolver");
+            int idResponsavel = (int) modelo.getValueAt(linhaModelo, 5);
+            boolean podeDevolver =
+                    idResponsavel == usuarioLogado.getIdUsuario();
+            botao.setEnabled(podeDevolver);
+        } else {
+            botao.setText("Indisponível");
+            botao.setEnabled(false);
+        }
+        return botao;
+    }
+  
+  private class BotaoRenderer implements TableCellRenderer {
+	    @Override
+	    public Component getTableCellRendererComponent(
+	            JTable tabela,
+	            Object valor,
+	            boolean selecionado,
+	            boolean foco,
+	            int linha,
+	            int coluna) {
+	        JButton botao = criarBotaoAcao(linha);
+	        return botao;
+	    }
+	}
+   
+  private class BotaoEditor extends AbstractCellEditor implements TableCellEditor {
+	    private JButton botao;
+	    private int idChave;
+	    private int idSolicitacao;
+	    private String status;
+
+  public BotaoEditor() {
+   botao = new JButton();
+   botao.addActionListener(e -> {
+       fireEditingStopped();
+       if ("Disponivel".equalsIgnoreCase(status)) {
+          pegarChave(idChave);
+       } else if ("Ocupada".equalsIgnoreCase(status)) {
+           devolverChave(idSolicitacao);
+       }
+   });
+}  
+  public Component getTableCellEditorComponent(JTable tabela, Object valor,boolean selecionado,int linha,int coluna) {
+      int linhaModelo = tabela.convertRowIndexToModel(linha);
+      idChave = (int) modelo.getValueAt(linhaModelo, 0);
+      idSolicitacao = (int) modelo.getValueAt(linhaModelo, 1);
+      status = modelo.getValueAt(linhaModelo, 3).toString();
+      JButton botaoConfigurado = criarBotaoAcao(linha);
+      botao.setText(botaoConfigurado.getText());
+      botao.setEnabled(botaoConfigurado.isEnabled());
+      return botao;
+  }
+  public Object getCellEditorValue() {
+      return botao.getText();
+  }
+  }
+  
+  private void reportarOuRecuperarChave() {
+
+	    int linhaSelecionada = table.getSelectedRow();
+	    if (linhaSelecionada == -1) {
+	        JOptionPane.showMessageDialog(this,"Selecione uma chave na tabela.","Atenção",JOptionPane.WARNING_MESSAGE);
+	        return;
+	    }
+	    int linhaModelo = table.convertRowIndexToModel(linhaSelecionada);
+	    int idChave = Integer.parseInt(modelo.getValueAt(linhaModelo, 0).toString());
+
+	    String nomeSala = modelo.getValueAt(linhaModelo, 2).toString();
+	    String statusAtual = modelo.getValueAt(linhaModelo, 3).toString();
+	    String novoStatus;
+	    String mensagem;
+	    String titulo;
+
+	    if ("Perdida".equalsIgnoreCase(statusAtual)) {
+	        novoStatus = "Disponivel";
+	        titulo = "Recuperar Chave";
+	        mensagem = "Deseja confirmar a recuperação da chave \"" 
+	                   + nomeSala + "\"?";
+	    } else {
+	        novoStatus = "Perdida";
+	        titulo = "Reportar Perda";
+	        mensagem = "Deseja marcar a chave \"" 
+	                   + nomeSala + "\" como perdida?";
+	    }
+	    int opcao = JOptionPane.showConfirmDialog(this,mensagem,titulo,JOptionPane.YES_NO_OPTION,JOptionPane.QUESTION_MESSAGE);
+	    if (opcao != JOptionPane.YES_OPTION) {
+	        return;
+	    }
+	    try {
+	        chaveController.atualizarStatus(idChave, novoStatus);
+	     JOptionPane.showMessageDialog(this,novoStatus.equals("Perdida")? "Chave marcada como perdida!": "Chave recuperada com sucesso!","Sucesso", JOptionPane.INFORMATION_MESSAGE);
+	        carregarChaves();
+	    } catch (Exception e) {
+	        JOptionPane.showMessageDialog( this,"Erro ao atualizar status da chave: " + e.getMessage(),"Erro", JOptionPane.ERROR_MESSAGE
+	        );
+	    }
+	}
+  private void filtrarTabela() {
+	    String texto = txtBuscar.getText().trim();
+	    if (texto.isEmpty() || texto.equals("Buscar sala...")) {
+	        sorter.setRowFilter(null);
+	    } else {
+	        sorter.setRowFilter(
+	            RowFilter.regexFilter(
+	                "(?i)" + Pattern.quote(texto),
+	                2
+	            )
+	        );
+	    }
+	}
+  
+  
+  
 }
+
+
+

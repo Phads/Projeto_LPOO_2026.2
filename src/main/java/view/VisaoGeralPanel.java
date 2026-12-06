@@ -44,7 +44,7 @@ public class VisaoGeralPanel extends JPanel {
 		add(panel);
 		panel.setLayout(null);
 		
-		JLabel lblNewLabel = new JLabel("Chaves/Salas Ocupadas");
+		JLabel lblNewLabel = new JLabel("Salas Ocupadas");
 		lblNewLabel.setHorizontalAlignment(SwingConstants.CENTER);
 		lblNewLabel.setBounds(10, 11, 297, 21);
 		panel.add(lblNewLabel);
@@ -60,7 +60,7 @@ public class VisaoGeralPanel extends JPanel {
 		add(panel_1);
 		panel_1.setLayout(null);
 		
-		JLabel lblNewLabelStatusViaturas = new JLabel("Chaves/Salas Ocupadas");
+		JLabel lblNewLabelStatusViaturas = new JLabel("Viaturas em rota");
 		lblNewLabelStatusViaturas.setHorizontalAlignment(SwingConstants.CENTER);
 		lblNewLabelStatusViaturas.setBounds(10, 11, 339, 21);
 		panel_1.add(lblNewLabelStatusViaturas);
@@ -76,7 +76,7 @@ public class VisaoGeralPanel extends JPanel {
 		add(panel_2);
 		panel_2.setLayout(null);
 		
-		JLabel lblNewLabelStatusVisitantes = new JLabel("Chaves/Salas Ocupadas");
+		JLabel lblNewLabelStatusVisitantes = new JLabel("Pessoas no Prédio");
 		lblNewLabelStatusVisitantes.setHorizontalAlignment(SwingConstants.CENTER);
 		lblNewLabelStatusVisitantes.setBounds(10, 11, 306, 21);
 		panel_2.add(lblNewLabelStatusVisitantes);

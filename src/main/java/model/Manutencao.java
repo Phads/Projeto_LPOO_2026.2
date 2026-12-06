@@ -6,6 +6,16 @@ public class Manutencao {
 	private String descricao;
 	private String data;
 	
+	public Manutencao() {
+		
+	}
+	
+	public Manutencao(Viatura viatura, String descricao, String data) {
+		this.viatura = viatura;
+		this.descricao = descricao;
+		this.data = data;
+	}
+	
 	public Manutencao(int id_manutencao, Viatura viatura, String descricao, String data) {
 		this.id_manutencao = id_manutencao;
 		this.viatura = viatura;
@@ -13,11 +23,11 @@ public class Manutencao {
 		this.data = data;
 	}
 
-	public int getId_matutencao() {
+	public int getId_manutencao() {
 		return id_manutencao;
 	}
 
-	public void setId_matutencao(int id_manutencao) {
+	public void setId_manutencao(int id_manutencao) {
 		this.id_manutencao = id_manutencao;
 	}
 

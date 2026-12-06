@@ -1,5 +1,6 @@
 package exception;
 
+
 public class ViaturaException extends RuntimeException {
 	
 	private static final long serialVersionUID = 1L;

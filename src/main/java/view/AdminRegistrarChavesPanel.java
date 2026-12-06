@@ -13,6 +13,8 @@ import model.Chave;
 
 import javax.swing.JScrollPane;
 import java.awt.event.ActionListener;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.util.List;
 import java.awt.event.ActionEvent;
 import javax.swing.JComboBox;
@@ -135,7 +137,14 @@ public class AdminRegistrarChavesPanel extends JPanel {
 		 btnSalvarRegistro.addActionListener(e -> cadastrarChave());
 		 btnSalvarRegistro.setBounds(10, 78, 121, 23);
 		add(btnSalvarRegistro);
-		carregarChaves();
+		addComponentListener(new ComponentAdapter() {
+		    @Override
+		    public void componentShown(ComponentEvent e) {
+		        carregarChaves();
+		    }
+		});
+		
+		
 	}
 	 private void cadastrarChave() {
 	        try {
