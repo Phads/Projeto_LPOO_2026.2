@@ -9,9 +9,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import data.ConexaoBanco;
-import exception.ChaveException;
 import exception.ViaturaException;
-import model.Chave;
 import model.Viatura;
 
 public class ViaturaRepository {
@@ -137,12 +135,13 @@ public class ViaturaRepository {
 			stmt.setString(1, viatura.getVeiculo());
 			stmt.setString(2, viatura.getPlaca());
 			stmt.setString(3, viatura.getStatus());
+			stmt.setInt(4, viatura.getIdViatura());
 			int linhas = stmt.executeUpdate();
 			if (linhas == 0) {
-				throw new ChaveException("Viatura não encontrada!");
+				throw new ViaturaException("Viatura não encontrada!");
 			}
 		} catch (Exception e) {
-			throw new ChaveException("Erro ao atualizar viatura!");
+			throw new ViaturaException("Erro ao atualizar viatura!");
 		}finally {
 	    	try {
 	    		   if (stmt != null) {
@@ -152,13 +151,13 @@ public class ViaturaRepository {
 	                 conn.close();
 	             }
 	        } catch (SQLException exception) {
-	            throw new ChaveException("Erro ao fechar conexão com o banco de dados.");}
+	            throw new ViaturaException("Erro ao fechar conexão com o banco de dados.");}
 	    	}
 	}
 	
 	private Viatura mapearViatura(ResultSet resultado) throws SQLException {
 	    Viatura viatura = new Viatura();
-	    viatura.setIdViatura(resultado.getInt("idViaturas")); // Confira no Workbench o nome exato da PK (ex: idViaturas, id_viatura ou id)
+	    viatura.setIdViatura(resultado.getInt("idViatura"));
 	    viatura.setVeiculo(resultado.getString("Veiculo"));
 	    viatura.setPlaca(resultado.getString("Placa"));
 	    viatura.setStatus(resultado.getString("Status"));
