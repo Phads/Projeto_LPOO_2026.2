@@ -75,6 +75,7 @@ public class AppFrame extends JFrame {
 			public void actionPerformed(ActionEvent e) {
 		        if (usuarioLogado == null) {
 		            JOptionPane.showMessageDialog(AppFrame.this, "Faça login para acessar as chaves.");
+		            navWindow("name_loginPanel");
 		            return;
 		        }
 		        navWindow("name_menuChavesPanel");
