@@ -153,6 +153,24 @@ public void atualizarChave(Chave chave) {
     	
     }
  
+public void atualizarStatus(int idChave, String status) {
+
+    String sql = "UPDATE chaves SET Status = ? WHERE idChaves = ?";
+    try (Connection conn = ConexaoBanco.getConnection();
+         PreparedStatement stmt = conn.prepareStatement(sql)) {
+        stmt.setString(1, status);
+        stmt.setInt(2, idChave);
+        int linhas = stmt.executeUpdate();
+        if (linhas == 0) {
+            throw new ChaveException("Chave não encontrada!");
+        }
+    } catch (SQLException e) {
+        e.printStackTrace();
+        throw new ChaveException(
+            "Erro ao atualizar status da chave! ");
+    }
+}
+
 private Chave mapearChave(ResultSet resultado) throws SQLException {
     Chave chave = new Chave(resultado.getString("Sala"),resultado.getString("Status"));
     chave.setId(resultado.getInt("idChaves"));

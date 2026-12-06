@@ -50,6 +50,17 @@ public class ChaveController {
       }
       repository.atualizarChave(chave);
   }
+  
+  public void atualizarStatus(int idChave, String status) {
+	    if (idChave <= 0) {
+	        throw new ChaveException("ID da chave inválido!");
+	    }
+	    if (!"Perdida".equals(status) &&
+	        !"Disponivel".equals(status)) {
+	        throw new ChaveException("Status inválido!");
+	    }
+	    repository.atualizarStatus(idChave, status);
+	}
 
   private void validarChave(Chave chave) {
       if (chave == null) {
