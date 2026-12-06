@@ -6,6 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -149,20 +150,23 @@ public class SolicitacaochaveRepository {
     	   
        }
        
- public void finalizarSolicitacao(int id) {
+ public void finalizarSolicitacao(int id,int idUsuario) {
 	 Connection conn = null;
      PreparedStatement stmtChave = null;
      try {
     	 conn = ConexaoBanco.getConnection();
          conn.setAutoCommit(false); 
-         String sqlChave = "UPDATE chaves c "
-                 + "INNER JOIN solicitacao_chave s "
-                 + "ON c.idChaves = s.idChaves "
-                 + "SET c.Status = 'Disponivel' "
-                 + "WHERE s.idSolicitacao_chave = ? "
-                 + "AND c.Status = 'Ocupada'";
-             stmtChave = conn.prepareStatement(sqlChave);
+         String sql =
+                 "UPDATE chaves c " +
+                 "INNER JOIN solicitacao_chave s " +
+                 "ON c.idChaves = s.idChaves " +
+                 "SET c.Status = 'Disponivel' " +
+                 "WHERE s.idSolicitacao_chave = ? " +
+                 "AND s.idUsuario = ? " +
+                 "AND c.Status = 'Ocupada'";
+             stmtChave = conn.prepareStatement(sql);
              stmtChave.setInt(1, id);
+             stmtChave.setInt(2, idUsuario);
             int linhas =  stmtChave.executeUpdate();
             if (linhas == 0) {
                 throw new SolicitacaoChaveException("Solicitação não encontrada ou chave não está ocupada!");
@@ -228,16 +232,65 @@ public class SolicitacaochaveRepository {
 		 
 	 }
  
+ public List<SolicitacaoChave> listarEstadoChaves() {
+
+	    Connection conn = null;
+	    PreparedStatement stmt = null;
+	    ResultSet resultado = null;
+	    List<SolicitacaoChave> solicitacoes = new ArrayList<>();
+	    try {
+	        conn = ConexaoBanco.getConnection();
+	        String sql =
+	   "SELECT s.idSolicitacao_chave, s.Hora_retirada,u.idUsuario, u.Nome, u.Login, u.Senha, u.Role, u.Status,c.idChaves, c.Sala, c.Setor, c.Status AS statusChave FROM chaves c " +
+	            "LEFT JOIN ( " +
+	            "   SELECT sc.* " +
+	            "   FROM solicitacao_chave sc " +
+	            "   INNER JOIN ( " +
+	            "       SELECT idChaves, MAX(idSolicitacao_chave) AS ultima " +
+	            "       FROM solicitacao_chave " +
+	            "       GROUP BY idChaves " +
+	            "   ) ult ON sc.idSolicitacao_chave = ult.ultima " +
+	            ") s ON c.idChaves = s.idChaves " +
+	            "LEFT JOIN usuarios u ON s.idUsuario = u.idUsuario " +
+	            "ORDER BY c.Sala";
+	        stmt = conn.prepareStatement(sql);
+	        resultado = stmt.executeQuery();
+	        while (resultado.next()) {
+	            solicitacoes.add(mapearSolicitacao(resultado));
+	        }
+	        return solicitacoes;
+	    } catch (Exception e) {
+	        throw new SolicitacaoChaveException("Erro ao listar situação das chaves!" +e.getMessage());
+	    } finally {
+	        	 try {
+	        			if (resultado != null) {
+	        	            resultado.close();
+	        		        }
+	        			   if (stmt != null) {
+	        	            stmt.close();
+	        	        }
+	        			   if (conn != null) {
+	        	             conn.close();
+	        	         }
+	        	    } catch (SQLException exception) {
+	      	        throw new SolicitacaoChaveException("Erro ao fechar conexão com o banco de dados.");       
+	    }}
+	} 
+ 
  private SolicitacaoChave mapearSolicitacao(ResultSet resultado)
          throws SQLException {
-     Usuario usuario = new Usuario(
-         resultado.getString("Nome"),
-         resultado.getString("Login"),
-         resultado.getString("Senha"),
-         resultado.getString("Role"),
-         resultado.getString("statusUsuario")
-     );
-     usuario.setIdUsuario(resultado.getInt("idUsuario"));
+	 Usuario usuario = null;
+	 int idUsuario = resultado.getInt("idUsuario");
+	    if (!resultado.wasNull()) {
+	        usuario = new Usuario(
+	            resultado.getString("Nome"),
+	            resultado.getString("Login"),
+	            resultado.getString("Senha"),
+	            resultado.getString("Role"),
+	            resultado.getString("Status")
+	        );
+	        usuario.setIdUsuario(idUsuario);
+	    }
      Chave chave = new Chave(
          resultado.getString("Sala"),
          resultado.getString("statusChave")
@@ -245,7 +298,11 @@ public class SolicitacaochaveRepository {
      chave.setId(resultado.getInt("idChaves"));
      chave.setSetor(resultado.getString("Setor"));
      Timestamp retirada = resultado.getTimestamp("Hora_retirada");
-     SolicitacaoChave solicitacao = new SolicitacaoChave(usuario,chave,retirada.toLocalDateTime());
+     LocalDateTime horaRetirada = null;
+     if (retirada != null) {
+         horaRetirada = retirada.toLocalDateTime();
+     }
+     SolicitacaoChave solicitacao = new SolicitacaoChave(usuario,chave,horaRetirada);
      solicitacao.setId(resultado.getInt("idSolicitacao_chave"));
      return solicitacao;
  }

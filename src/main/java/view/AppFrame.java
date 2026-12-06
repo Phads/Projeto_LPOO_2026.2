@@ -4,17 +4,25 @@ import java.awt.EventQueue;
 import java.awt.CardLayout;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import javax.swing.JOptionPane;
 import javax.swing.border.EmptyBorder;
+
+import model.Usuario;
+
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 import java.awt.Cursor;
 
+
 public class AppFrame extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
+	private Usuario usuarioLogado;
+	private MenuChavesPanel menuChavesPanel;
+	
 
 	/**
 	 * Launch the application.
@@ -65,8 +73,12 @@ public class AppFrame extends JFrame {
 		mntmNewMenuItem_4.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		mntmNewMenuItem_4.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				navWindow("name_menuChavesPanel");
-			}
+		        if (usuarioLogado == null) {
+		            JOptionPane.showMessageDialog(AppFrame.this, "Faça login para acessar as chaves.");
+		            return;
+		        }
+		        navWindow("name_menuChavesPanel");
+		    }
 		});
 		menuBar.add(mntmNewMenuItem_4);
 		menuBar.add(mntmNewMenuItem_2);
@@ -102,15 +114,12 @@ public class AppFrame extends JFrame {
 		setContentPane(contentPane);
 		contentPane.setLayout(new CardLayout(0, 0));
 		
-		LoginPanel loginPanel = new LoginPanel();
+		LoginPanel loginPanel = new LoginPanel(this);
 		contentPane.add(loginPanel, "name_loginPanel");
 		loginPanel.setLayout(null);
 		
 		AdminRegistrarChavesPanel adminRegistrarChavesPanel = new AdminRegistrarChavesPanel();
 		contentPane.add(adminRegistrarChavesPanel, "name_adminRegistrarChaves");
-		
-		MenuChavesPanel menuChavesPanel = new MenuChavesPanel();
-		contentPane.add(menuChavesPanel, "name_menuChavesPanel");
 		
 		MenuViaturasPanel menuViaturasPanel = new MenuViaturasPanel();
 		contentPane.add(menuViaturasPanel, "name_menuVitaturasPanel");
@@ -133,6 +142,17 @@ public class AppFrame extends JFrame {
 	public void navWindow(String viewName) {
 	    CardLayout nav = (CardLayout) contentPane.getLayout();
 	    nav.show(contentPane, viewName);
+	}
+	
+	public void setUsuarioLogado(Usuario usuario) {
+	    this.usuarioLogado = usuario;
+	    if (menuChavesPanel != null) {
+	        contentPane.remove(menuChavesPanel);
+	    }
+	    menuChavesPanel = new MenuChavesPanel(usuario);
+	    contentPane.add(menuChavesPanel, "name_menuChavesPanel");
+	    contentPane.revalidate();
+	    contentPane.repaint();
 	}
 }
 

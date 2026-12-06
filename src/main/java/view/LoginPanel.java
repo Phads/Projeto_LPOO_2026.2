@@ -4,7 +4,6 @@ import javax.swing.JPanel;
 
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
-import java.awt.CardLayout;
 import java.awt.event.ActionEvent;
 import javax.swing.JTextField;
 import javax.swing.JLabel;
@@ -15,6 +14,7 @@ import controller.UsuarioController;
 import model.Usuario;
 import exception.UsuarioException;
 
+
 import java.awt.Font;
 
 public class LoginPanel extends JPanel {
@@ -23,13 +23,14 @@ public class LoginPanel extends JPanel {
 	private JTextField textField;
 	private JTextField txtOpa;
 	private UsuarioController usuarioController = new UsuarioController();
-
+	private AppFrame appFrame;
 	/**
 	 * Create the panel.
 	 */
-	public LoginPanel() {
+	
+	public LoginPanel(AppFrame appFrame) {
+		this.appFrame = appFrame;
 		setLayout(null);
-		
 		JLabel lblNewLabel = new JLabel("Usuário");
 		lblNewLabel.setFont(new Font("Tahoma", Font.PLAIN, 12));
 		lblNewLabel.setBounds(502, 214, 46, 14);
@@ -59,9 +60,8 @@ public class LoginPanel extends JPanel {
                     String senha = textField.getText();
                     Usuario usuario = usuarioController.login(login, senha);
                     JOptionPane.showMessageDialog(null,"Bem-vindo(a), " + usuario.getNome() + "!");
-                    java.awt.Container painelPrincipal = getParent();
-                    CardLayout proximaTela = (CardLayout) painelPrincipal.getLayout();
-   proximaTela.show(painelPrincipal,"name_visaoGeralPanel");
+                    appFrame.setUsuarioLogado(usuario);
+                    appFrame.navWindow("name_visaoGeralPanel");
                 } catch (UsuarioException exception) {
                     JOptionPane.showMessageDialog(null,exception.getMessage(),"Erro no login",JOptionPane.ERROR_MESSAGE);
                 }

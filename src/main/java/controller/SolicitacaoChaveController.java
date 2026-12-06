@@ -30,11 +30,14 @@ public class SolicitacaoChaveController {
 	        return repository.listartodas();
 	    }
 	 
-	 public void finalizarSolicitacao(int id) {
-	        if (id <= 0) {
-	            throw new SolicitacaoChaveException( "ID da solicitação inválido!");
-	        }
-	        repository.finalizarSolicitacao(id);
+	 public void finalizarSolicitacao(int id,int idUsuario) {
+		 if (id <= 0 || idUsuario <= 0) {
+		        throw new SolicitacaoChaveException(
+		            "ID da solicitação ou usuário inválido!"
+		        );
+		    }
+		    repository.finalizarSolicitacao(id, idUsuario);
+
 	    }
 	 
 	 public void marcarPerdida(int idSolicitacao) {
@@ -43,6 +46,10 @@ public class SolicitacaoChaveController {
 	        }
 	        repository.marcarPerdida(idSolicitacao);
 	    }
+	 
+	public List<SolicitacaoChave> listarEstadoChaves() {
+		    return repository.listarEstadoChaves();
+		}
 	  
 	private void validarSolicitacao(SolicitacaoChave solicitacao) {
 	        if (solicitacao == null) {
