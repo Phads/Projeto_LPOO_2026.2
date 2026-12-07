@@ -7,8 +7,18 @@ import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
+
+import controller.UsuarioController;
+import exception.UsuarioException;
+import model.Usuario;
+
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
 import java.awt.Font;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
 import javax.swing.JTextField;
 import javax.swing.JPasswordField;
 import javax.swing.JComboBox;
@@ -21,26 +31,26 @@ public class FormEditarUsuarioDialog extends JDialog {
 	private JTextField textField;
 	private JTextField textField_1;
 	private JPasswordField passwordField;
+	private UsuarioController usuarioController = new UsuarioController();
+	private Usuario usuario;
+	private JComboBox<String> comboBoxPerfil;
+	private JComboBox<String> comboBoxStatus;
 
 	/**
 	 * Launch the application.
 	 */
 	public static void main(String[] args) {
-		try {
-			FormEditarUsuarioDialog dialog = new FormEditarUsuarioDialog();
-			dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-			dialog.setVisible(true);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
+	
 	}
-
+	
 	/**
 	 * Create the dialog.
 	 */
-	public FormEditarUsuarioDialog() {
+	public FormEditarUsuarioDialog(Usuario usuario) {
+		 this.usuario = usuario;
 		setTitle("Editar usuário");
 		setBounds(100, 100, 450, 372);
+		 setModal(true); 
 		getContentPane().setLayout(new BorderLayout());
 		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
@@ -93,33 +103,76 @@ public class FormEditarUsuarioDialog extends JDialog {
 			contentPanel.add(passwordField);
 		}
 		{
-			JComboBox comboBoxPerfil = new JComboBox();
-			comboBoxPerfil.setModel(new DefaultComboBoxModel(new String[] {"Admin", "Servidor geral", "Motorista ", "Recepcionista"}));
+
+		    comboBoxPerfil = new JComboBox<String>();
+		    comboBoxPerfil.setModel(new DefaultComboBoxModel<String>(new String[] {"Admin", "Servidor geral", "Motorista", "Recepcionista"}));
 			comboBoxPerfil.setBounds(105, 172, 255, 25);
 			contentPanel.add(comboBoxPerfil);
 		}
 		{
-			JComboBox comboBoxStatus = new JComboBox();
-			comboBoxStatus.setModel(new DefaultComboBoxModel(new String[] {"Ativo", "Inativo"}));
+			comboBoxStatus = new JComboBox<String>();
+			comboBoxStatus.setModel(new DefaultComboBoxModel<String>(new String[] {"Ativo", "Inativo"} ));
 			comboBoxStatus.setBounds(105, 230, 255, 25);
 			contentPanel.add(comboBoxStatus);
+			 preencherCampos();
 		}
 		{
-			JPanel buttonPane = new JPanel();
-			buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
-			getContentPane().add(buttonPane, BorderLayout.SOUTH);
-			{
-				JButton okButton = new JButton("Salvar");
-				okButton.setActionCommand("OK");
-				buttonPane.add(okButton);
-				getRootPane().setDefaultButton(okButton);
-			}
-			{
-				JButton cancelButton = new JButton("Cancel");
-				cancelButton.setActionCommand("Cancel");
-				buttonPane.add(cancelButton);
+			 JPanel buttonPane = new JPanel();
+			    buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
+			    getContentPane().add(buttonPane, BorderLayout.SOUTH);
+
+			    JButton okButton = new JButton("Salvar");
+			    okButton.addActionListener(new ActionListener() {
+			        public void actionPerformed(ActionEvent e) {
+			            atualizarUsuario();
+			        }
+			    });
+
+			    buttonPane.add(okButton);
+			    getRootPane().setDefaultButton(okButton);
+
+			    JButton cancelButton = new JButton("Cancelar");
+			    cancelButton.addActionListener(new ActionListener() {
+			        public void actionPerformed(ActionEvent e) {
+			            dispose();
+			        }
+			    });
+
+			    buttonPane.add(cancelButton);
 			}
 		}
+	
+	private void preencherCampos() {
+
+	    textField_1.setText(usuario.getNome());
+	    textField.setText(usuario.getLogin());
+	    passwordField.setText(usuario.getSenha());
+
+	    comboBoxPerfil.setSelectedItem(usuario.getRole());
+	    comboBoxStatus.setSelectedItem(usuario.getStatus());
+	}
+	private void atualizarUsuario() {
+
+	    try {
+	        String nome = textField_1.getText();
+	        String login = textField.getText();
+	        String senha = new String(passwordField.getPassword());
+	        String perfil = comboBoxPerfil.getSelectedItem().toString();
+	        String status = comboBoxStatus.getSelectedItem().toString();
+	        Usuario usuarioAtualizado = new Usuario(
+	            nome,
+	            login,
+	            senha,
+	            perfil,
+	            status
+	        );
+	        usuarioAtualizado.setIdUsuario(usuario.getIdUsuario());
+	        usuarioController.atualizarUsuario(usuarioAtualizado);
+	        JOptionPane.showMessageDialog(this,"Usuário atualizado com sucesso!");
+	        dispose();
+	    } catch (UsuarioException e) {
+	        JOptionPane.showMessageDialog(this,e.getMessage(),"Erro ao atualizar usuário",JOptionPane.ERROR_MESSAGE );
+	    }
 	}
 
 }

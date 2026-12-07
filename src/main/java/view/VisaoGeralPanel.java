@@ -5,11 +5,11 @@ import javax.swing.JTable;
 import javax.swing.JScrollPane;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.JLabel;
-import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import java.awt.Font;
 import javax.swing.JButton;
 import java.awt.Color;
+import java.awt.Cursor;
 
 public class VisaoGeralPanel extends JPanel {
 
@@ -20,11 +20,11 @@ public class VisaoGeralPanel extends JPanel {
 	 * Create the panel.
 	 */
 	public VisaoGeralPanel() {
-		setBackground(new Color(253, 245, 217));
+		setBackground(new Color(255, 255, 255));
 		setLayout(null);
 		
 		JScrollPane scrollPane = new JScrollPane();
-		scrollPane.setBounds(31, 159, 1022, 346);
+		scrollPane.setBounds(10, 159, 1260, 410);
 		add(scrollPane);
 		
 		tableVisaoGeral = new JTable();
@@ -40,11 +40,11 @@ public class VisaoGeralPanel extends JPanel {
 		scrollPane.setViewportView(tableVisaoGeral);
 		
 		JPanel panel = new JPanel();
-		panel.setBounds(30, 40, 317, 83);
+		panel.setBounds(10, 11, 317, 83);
 		add(panel);
 		panel.setLayout(null);
 		
-		JLabel lblNewLabel = new JLabel("Chaves/Salas Ocupadas");
+		JLabel lblNewLabel = new JLabel("Salas Ocupadas");
 		lblNewLabel.setHorizontalAlignment(SwingConstants.CENTER);
 		lblNewLabel.setBounds(10, 11, 297, 21);
 		panel.add(lblNewLabel);
@@ -56,11 +56,11 @@ public class VisaoGeralPanel extends JPanel {
 		panel.add(lblNewLabel_1);
 		
 		JPanel panel_1 = new JPanel();
-		panel_1.setBounds(357, 40, 359, 83);
+		panel_1.setBounds(337, 11, 359, 83);
 		add(panel_1);
 		panel_1.setLayout(null);
 		
-		JLabel lblNewLabelStatusViaturas = new JLabel("Chaves/Salas Ocupadas");
+		JLabel lblNewLabelStatusViaturas = new JLabel("Viaturas em rota");
 		lblNewLabelStatusViaturas.setHorizontalAlignment(SwingConstants.CENTER);
 		lblNewLabelStatusViaturas.setBounds(10, 11, 339, 21);
 		panel_1.add(lblNewLabelStatusViaturas);
@@ -72,11 +72,11 @@ public class VisaoGeralPanel extends JPanel {
 		panel_1.add(lblNewLabel_1_1);
 		
 		JPanel panel_2 = new JPanel();
-		panel_2.setBounds(726, 40, 326, 83);
+		panel_2.setBounds(706, 11, 326, 83);
 		add(panel_2);
 		panel_2.setLayout(null);
 		
-		JLabel lblNewLabelStatusVisitantes = new JLabel("Chaves/Salas Ocupadas");
+		JLabel lblNewLabelStatusVisitantes = new JLabel("Pessoas no Prédio");
 		lblNewLabelStatusVisitantes.setHorizontalAlignment(SwingConstants.CENTER);
 		lblNewLabelStatusVisitantes.setBounds(10, 11, 306, 21);
 		panel_2.add(lblNewLabelStatusVisitantes);
@@ -87,14 +87,16 @@ public class VisaoGeralPanel extends JPanel {
 		lblNewLabel_1_2.setBounds(10, 32, 306, 40);
 		panel_2.add(lblNewLabel_1_2);
 		
-		JButton btnNewButtonGerarPdf = new JButton("Gerar Relatório Geral (PDF)");
-		btnNewButtonGerarPdf.setBounds(30, 0, 185, 34);
+		JButton btnNewButtonGerarPdf = new JButton("Relatório (PDF)");
+		btnNewButtonGerarPdf.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+		btnNewButtonGerarPdf.setFont(new Font("Tahoma", Font.BOLD, 14));
+		btnNewButtonGerarPdf.setBounds(1087, 40, 153, 30);
 		add(btnNewButtonGerarPdf);
 		
 		JLabel lblNewLabelTitulo = new JLabel("Atividade Recente (Tempo Real)");
 		lblNewLabelTitulo.setForeground(new Color(0, 128, 192));
 		lblNewLabelTitulo.setFont(new Font("Tahoma", Font.BOLD | Font.ITALIC, 12));
-		lblNewLabelTitulo.setBounds(31, 134, 213, 23);
+		lblNewLabelTitulo.setBounds(10, 136, 213, 23);
 		add(lblNewLabelTitulo);
 
 	}
