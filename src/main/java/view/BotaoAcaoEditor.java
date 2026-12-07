@@ -3,8 +3,11 @@ package view;
 import javax.swing.*;
 import javax.swing.table.*;
 import java.awt.*;
-import java.time.LocalTime;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
 
 public class BotaoAcaoEditor extends AbstractCellEditor implements TableCellRenderer, TableCellEditor {
 	
@@ -22,10 +25,31 @@ public class BotaoAcaoEditor extends AbstractCellEditor implements TableCellRend
 			int Confirmacao = JOptionPane.showConfirmDialog(null, "Confirmar registro de saída", "Confirmar saída", JOptionPane.YES_NO_CANCEL_OPTION);
 			if (Confirmacao == JOptionPane.YES_OPTION) {
 				DefaultTableModel Modelo = (DefaultTableModel)TabelaRegistrosTable.getModel();
-				String HoraSaida = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss"));
-				Modelo.setValueAt(HoraSaida, LinhaSelecionada, 5);
-				Modelo.setValueAt("Saída registrada", LinhaSelecionada, 6);
-				EstadoAcao = "Saída registrada";
+				int IdVisita = (int)Modelo.getValueAt(LinhaSelecionada, 7);
+				LocalDateTime Agora = LocalDateTime.now();
+				String HoraSaida = Agora.toLocalTime().format(DateTimeFormatter.ofPattern("HH:mm:ss"));
+				
+				try {
+					String sql = "UPDATE visitas SET Hora_saida = ? WHERE idVisitas = ?";
+					Connection conexao = ConexaoBD.conectar();
+					PreparedStatement comando = conexao.prepareStatement(sql);
+					comando.setTimestamp(1, java.sql.Timestamp.valueOf(Agora));
+					comando.setInt(2, IdVisita);
+					int Resultado = comando.executeUpdate();
+					comando.close();
+					conexao.close();
+					
+					if (Resultado > 0) {
+						Modelo.setValueAt(HoraSaida, LinhaSelecionada, 5);
+						Modelo.setValueAt("Saída registrada", LinhaSelecionada, 6);
+						EstadoAcao = "Saída registrada";
+					} else {
+						JOptionPane.showMessageDialog(null, "Registro não encontrado no banco de dados.");
+					}
+					
+				} catch (SQLException erro) {
+					JOptionPane.showMessageDialog(null, "Erro ao registrar saída: " + erro.getMessage());
+				}
 			} 
 			fireEditingStopped();
 		});

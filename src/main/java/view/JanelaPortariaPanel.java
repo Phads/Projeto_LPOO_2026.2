@@ -1,6 +1,9 @@
 package view;
 
 import javax.swing.JPanel;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
 import javax.swing.border.EmptyBorder;
 import java.awt.Color;
 import javax.swing.JButton;
@@ -15,7 +18,7 @@ import javax.swing.JTextField;
 import javax.swing.JComboBox;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JOptionPane;
-import java.time.LocalTime;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 public class JanelaPortariaPanel extends JPanel {
@@ -113,12 +116,15 @@ public class JanelaPortariaPanel extends JPanel {
 			new Object[][] {
 			},
 			new String[] {
-				"Nome/Empresa", "Ve\u00EDculo/Placa", "Tipo", "Documento", "Hora entrada", "Hora sa\u00EDda", "A\u00E7\u00E3o"
+				"Nome/Empresa", "Ve\u00EDculo/Placa", "Tipo", "Documento", "Hora entrada", "Hora sa\u00EDda", "A\u00E7\u00E3o", "ID"
 			}
 		));
 		TabelaPortariaScrollPane.setViewportView(TabelaRegistrosPortariaTable);
 		TabelaRegistrosPortariaTable.getColumnModel().getColumn(6).setCellRenderer(new BotaoAcaoEditor());
 		TabelaRegistrosPortariaTable.getColumnModel().getColumn(6).setCellEditor(new BotaoAcaoEditor());
+		TabelaRegistrosPortariaTable.removeColumn(
+			    TabelaRegistrosPortariaTable.getColumnModel().getColumn(7)
+			);
 		
 		JPanel RegistroEntradaSaidaPanel = new JPanel();
 		RegistroEntradaSaidaPanel.setBackground(new Color(255, 241, 230));
@@ -200,10 +206,37 @@ public class JanelaPortariaPanel extends JPanel {
 				}
 				String VeiculoPlaca = Veiculo + ": " + Placa;
 				String Tipo = (String)TiposComboBox.getSelectedItem();
-				String HoraEntrada = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss"));
+				LocalDateTime Agora = LocalDateTime.now();
+				String HoraEntrada = Agora.toLocalTime().format(DateTimeFormatter.ofPattern("HH:mm:ss"));
+				int IDVisita;
+				
+				try {
+					String sql = "INSERT INTO visitas " + "(Nome, Documento, Tipo, Destino, Hora_entrada, fk_usuario) " + "VALUES (?, ?, ?, '', ?, ?)";
+					try (Connection conexao = ConexaoBD.conectar();
+					     PreparedStatement comando = conexao.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
+						comando.setString(1, Nome);
+					    comando.setString(2, Documento);
+					    comando.setString(3, Tipo);
+					    comando.setTimestamp(4, java.sql.Timestamp.valueOf(Agora));
+					    comando.setInt(5, 1);
+					    comando.executeUpdate();
+					    
+					    try (java.sql.ResultSet resultado = comando.getGeneratedKeys()) {
+					        if (resultado.next()) {
+					            IDVisita = resultado.getInt(1);
+					        } else {
+					            throw new SQLException("Não foi possível recuperar o ID da visita.");
+					        }
+					    }
+					}
+				} catch (SQLException erro) {
+				    JOptionPane.showMessageDialog(JanelaPortariaPanel.this,
+				            "Erro ao salvar registro: " + erro.getMessage());
+				    return;
+				}
 				DefaultTableModel Modelo = (DefaultTableModel)TabelaRegistrosPortariaTable.getModel();
 				Modelo.addRow(new Object[] {
-						Nome, VeiculoPlaca, Tipo, Documento, HoraEntrada, "", "Pendente"
+						Nome, VeiculoPlaca, Tipo, Documento, HoraEntrada, "", "Pendente", IDVisita
 				});
 				RegistrarNomeText.setText("");
 				RegistrarPlacaText.setText("");

@@ -9,6 +9,7 @@ public class Viatura {
 	public Viatura() {
 	}
 
+
 	public Viatura(String veiculo, String placa, String status) {
 		this.veiculo = veiculo;
 		this.placa = placa;
