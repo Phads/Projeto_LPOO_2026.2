@@ -65,12 +65,10 @@ public class CadastroViaturaPanel extends JPanel {
 		JButton btnSalvar = new JButton("Salvar Viatura");
 		btnSalvar.setBackground(new Color(15, 43, 105));
 		btnSalvar.setForeground(Color.WHITE);
-		JButton btnCancelar = new JButton("Cancelar");
 		JPanel painelBotoes = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
 		painelBotoes.setBounds(10, 93, 1180, 30);
 		painelBotoes.setBackground(new Color(227, 227, 227));
 		painelBotoes.add(btnSalvar);
-		painelBotoes.add(btnCancelar);
 		painelBotoes.setAlignmentX(Component.LEFT_ALIGNMENT);
 		add(painelBotoes);
 
@@ -82,11 +80,6 @@ public class CadastroViaturaPanel extends JPanel {
 		table.setModel(
 				new DefaultTableModel(new Object[][] {}, new String[] { "Modelo", "Placa", "Status" }));
 		scrollPane.setViewportView(table);
-		btnCancelar.addActionListener(e -> {
-			txtModelo.setText("");
-			txtPlaca.setText("");
-			cbStatus.setSelectedIndex(0);
-		});
 		btnSalvar.addActionListener(new ActionListener() {
 		    public void actionPerformed(ActionEvent e) {
 		        try {

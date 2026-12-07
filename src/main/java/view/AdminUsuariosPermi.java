@@ -208,14 +208,6 @@ public class AdminUsuariosPermi extends JPanel {
 		});
 		btnNewButton_8.setBounds(10, 88, 200, 20);
 		panel_2.add(btnNewButton_8);
-		
-		JButton btnNewButton_9 = new JButton("Manutenção de Viaturas");
-		btnNewButton_9.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-			}
-		});
-		btnNewButton_9.setBounds(10, 118, 200, 20);
-		panel_2.add(btnNewButton_9);
 		tableUsuarios.getTableHeader().setReorderingAllowed(false);
 		tableUsuarios.getTableHeader().setPreferredSize(new Dimension(0, 32));
 
