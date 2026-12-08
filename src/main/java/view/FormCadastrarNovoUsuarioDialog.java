@@ -94,13 +94,13 @@ public class FormCadastrarNovoUsuarioDialog extends JDialog {
 		passwordField.setBounds(128, 80, 186, 26);
 		contentPanel.add(passwordField);
 		
-		JComboBox comboBoxPerfil = new JComboBox();
-		comboBoxPerfil.setModel(new DefaultComboBoxModel(new String[] {"Admin", "Servidor geral", "Motorista", "Recepcionista"}));
+		JComboBox<String> comboBoxPerfil = new JComboBox<String>();
+		comboBoxPerfil.setModel(new DefaultComboBoxModel<String>(new String[] {"admin", "servidor geral", "motorista", "recepcionista"}));
 		comboBoxPerfil.setBounds(128, 114, 186, 26);
 		contentPanel.add(comboBoxPerfil);
 		
-		JComboBox comboBoxStatus = new JComboBox();
-		comboBoxStatus.setModel(new DefaultComboBoxModel(new String[] {"Ativo", "Inativo"}));
+		JComboBox<String> comboBoxStatus = new JComboBox<String>();
+		comboBoxStatus.setModel(new DefaultComboBoxModel<String>(new String[] {"Ativo"}));
 		comboBoxStatus.setBounds(128, 150, 186, 26);
 		contentPanel.add(comboBoxStatus);
 		{

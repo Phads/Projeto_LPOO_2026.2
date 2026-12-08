@@ -78,10 +78,13 @@ public class UsuarioController {
           throw new UsuarioException("Informe o login do usuário."); }
       if (usuario.getSenha() == null || usuario.getSenha().trim().isEmpty()) {
           throw new UsuarioException("Informe a senha do usuário.");}
-      if (usuario.getRole() == null ||!(usuario.getRole().equals("Admin") || usuario.getRole().equals("Servidor geral") ||usuario.getRole().equals("Motorista") ||usuario.getRole().equals("Recepcionista"))) {
+      if (usuario.getRole() == null ||!(usuario.getRole().equals("admin") || usuario.getRole().equals("servidor geral") ||usuario.getRole().equals("motorista") ||usuario.getRole().equals("recepcionista"))) {
           throw new UsuarioException("Role inválida. Escolha: Admin, Servidor geral, Motorista ou Recepcionista."); }
       if (usuario.getStatus() == null || usuario.getStatus().trim().isEmpty()) {
           throw new UsuarioException("Informe o status do usuário.");
       }
+      if (usuario.getSenha().length() < 8) {
+    	    throw new UsuarioException("A senha deve possuir no mínimo 8 caracteres.");
+    	}
   }
 }

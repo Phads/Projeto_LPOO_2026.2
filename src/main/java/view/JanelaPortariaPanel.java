@@ -14,6 +14,9 @@ import javax.swing.JLabel;
 import javax.swing.JTable;
 import javax.swing.JScrollPane;
 import javax.swing.table.DefaultTableModel;
+
+import data.ConexaoBanco;
+
 import javax.swing.JTextField;
 import javax.swing.JComboBox;
 import javax.swing.DefaultComboBoxModel;
@@ -212,7 +215,7 @@ public class JanelaPortariaPanel extends JPanel {
 				
 				try {
 					String sql = "INSERT INTO visitas " + "(Nome, Documento, Tipo, Destino, Hora_entrada, fk_usuario) " + "VALUES (?, ?, ?, '', ?, ?)";
-					try (Connection conexao = ConexaoBD.conectar();
+					try (Connection conexao = ConexaoBanco.getConnection();
 					     PreparedStatement comando = conexao.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
 						comando.setString(1, Nome);
 					    comando.setString(2, Documento);
