@@ -67,11 +67,17 @@ public class CadastroViaturaPanel extends JPanel {
 		btnSalvar.setBackground(new Color(15, 43, 105));
 		btnSalvar.setForeground(Color.WHITE);
 		JPanel painelBotoes = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
-		painelBotoes.setBounds(10, 93, 1180, 30);
+		painelBotoes.setBounds(10, 93, 948, 30);
 		painelBotoes.setBackground(new Color(227, 227, 227));
 		painelBotoes.add(btnSalvar);
 		painelBotoes.setAlignmentX(Component.LEFT_ALIGNMENT);
 		add(painelBotoes);
+		
+		JButton btnEditarCadastroViatura = new JButton("Editar Viatura");
+		painelBotoes.add(btnEditarCadastroViatura);
+		
+		JButton btnExcluirCadastroViatura = new JButton("Excluir Viatura");
+		painelBotoes.add(btnExcluirCadastroViatura);
 
 		JScrollPane scrollPane = new JScrollPane();
 		scrollPane.setBounds(10, 134, 951, 435);
@@ -159,5 +165,4 @@ public class CadastroViaturaPanel extends JPanel {
             });
         }
     }
-
 }

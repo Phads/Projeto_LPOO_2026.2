@@ -14,8 +14,10 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
+import controller.UsuarioController;
 import controller.ViaturaController;
 import exception.ViaturaException;
+import model.Usuario;
 import model.Viatura;
 
 import java.awt.SystemColor;
@@ -24,8 +26,6 @@ import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import java.util.List;
 import java.awt.event.ActionEvent;
-import javax.swing.border.MatteBorder;
-import javax.swing.border.BevelBorder;
 import javax.swing.JLabel;
 import javax.swing.LayoutStyle.ComponentPlacement;
 
@@ -34,7 +34,8 @@ public class MenuViaturasPanel extends JPanel {
 	private static final long serialVersionUID = 1L;
 	private ViaturaController controller = new ViaturaController();
 	private JTable table;
-
+	private JLabel lblMotoristaLogado;
+	
 	public MenuViaturasPanel() {
 
 		setBackground(new Color(227, 227, 227));
@@ -119,9 +120,15 @@ public class MenuViaturasPanel extends JPanel {
 		JLabel txtTituloTelaViatura = new JLabel("Controle de Viaturas");
 		txtTituloTelaViatura.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		
-		JLabel txtSubTituloTelaViaturas = new JLabel("Motorista: ");
-		txtSubTituloTelaViaturas.setFont(new Font("Tahoma", Font.PLAIN, 13));
-
+		Usuario logado = UsuarioController.getUsuarioLogado();
+		
+		lblMotoristaLogado= new JLabel("");
+		lblMotoristaLogado.setFont(new Font("Tahoma", Font.PLAIN, 13));
+	
+		if (logado != null && "Motorista".equalsIgnoreCase(logado.getRole())) {
+			lblMotoristaLogado.setText("Logado: " + (logado == null ? "ninguém" : logado.getNome() + " - " + logado.getRole()));
+		}
+		
 		GroupLayout gl_panel = new GroupLayout(this);
 		gl_panel.setHorizontalGroup(
 			gl_panel.createParallelGroup(Alignment.LEADING)
@@ -140,22 +147,21 @@ public class MenuViaturasPanel extends JPanel {
 					.addContainerGap(969, Short.MAX_VALUE))
 				.addGroup(gl_panel.createSequentialGroup()
 					.addContainerGap()
-					.addComponent(txtSubTituloTelaViaturas)
-					.addContainerGap(1036, Short.MAX_VALUE))
+					.addComponent(lblMotoristaLogado, GroupLayout.PREFERRED_SIZE, 560, GroupLayout.PREFERRED_SIZE)
+					.addContainerGap(538, Short.MAX_VALUE))
 		);
 		gl_panel.setVerticalGroup(
 			gl_panel.createParallelGroup(Alignment.LEADING)
 				.addGroup(gl_panel.createSequentialGroup()
-					.addGap(9)
 					.addComponent(txtTituloTelaViatura)
-					.addPreferredGap(ComponentPlacement.UNRELATED)
-					.addComponent(txtSubTituloTelaViaturas)
+					.addPreferredGap(ComponentPlacement.RELATED)
+					.addComponent(lblMotoristaLogado, GroupLayout.PREFERRED_SIZE, 22, GroupLayout.PREFERRED_SIZE)
 					.addGap(3)
 					.addGroup(gl_panel.createParallelGroup(Alignment.BASELINE)
 						.addComponent(btnReportar, GroupLayout.PREFERRED_SIZE, 36, GroupLayout.PREFERRED_SIZE)
 						.addComponent(btnPDF, GroupLayout.PREFERRED_SIZE, 36, GroupLayout.PREFERRED_SIZE))
 					.addGap(12)
-					.addComponent(scrollPane, GroupLayout.DEFAULT_SIZE, 354, Short.MAX_VALUE)
+					.addComponent(scrollPane, GroupLayout.DEFAULT_SIZE, 357, Short.MAX_VALUE)
 					.addGap(12))
 		);
 
@@ -164,6 +170,7 @@ public class MenuViaturasPanel extends JPanel {
 		addComponentListener(new ComponentAdapter() {
 			public void componentShown(ComponentEvent e) {
 				carregarTabela();
+				atualizarMotoristaLogado();
 			}
 		});
 
@@ -200,5 +207,16 @@ public class MenuViaturasPanel extends JPanel {
 			return "Bloqueado";
 		}
 		return "-";
+	}
+	
+	private void atualizarMotoristaLogado() {
+		Usuario logado = UsuarioController.getUsuarioLogado();
+		if (logado != null && "Motorista".equalsIgnoreCase(logado.getRole())) {
+			lblMotoristaLogado.setText("Motorista: " + logado.getNome() + ") - Selecione uma viatura");
+		} else if ("Admin".equalsIgnoreCase(logado.getRole())) {
+			lblMotoristaLogado.setText("Admin: " + logado.getNome() + " - Selecione uma viatura");
+		} else {
+			lblMotoristaLogado.setText("");
+		}
 	}
 }
