@@ -2,6 +2,9 @@ package view;
 
 import javax.swing.*;
 import javax.swing.table.*;
+
+import data.ConexaoBanco;
+
 import java.awt.*;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -31,7 +34,7 @@ public class BotaoAcaoEditor extends AbstractCellEditor implements TableCellRend
 				
 				try {
 					String sql = "UPDATE visitas SET Hora_saida = ? WHERE idVisitas = ?";
-					Connection conexao = ConexaoBD.conectar();
+					Connection conexao = ConexaoBanco.getConnection();
 					PreparedStatement comando = conexao.prepareStatement(sql);
 					comando.setTimestamp(1, java.sql.Timestamp.valueOf(Agora));
 					comando.setInt(2, IdVisita);
