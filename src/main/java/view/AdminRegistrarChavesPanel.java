@@ -97,7 +97,7 @@ public class AdminRegistrarChavesPanel extends JPanel {
 		add(JLabelStatusNoSistema);
 		
 	     comboBoxStatusChaves = new JComboBox<>();
-		comboBoxStatusChaves.setModel(new DefaultComboBoxModel<>(new String[] {"Disponivel", "Ocupado", "Inativo", "Perdido"}));
+		comboBoxStatusChaves.setModel(new DefaultComboBoxModel<>(new String[] {"Disponivel"}));
 		comboBoxStatusChaves.setBounds(724, 32, 113, 22);
 		add(comboBoxStatusChaves);
 		

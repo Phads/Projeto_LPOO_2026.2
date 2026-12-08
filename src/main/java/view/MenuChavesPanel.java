@@ -76,7 +76,7 @@ public class MenuChavesPanel extends JPanel {
 
         txtBuscar = new JTextField();
         txtBuscar.setForeground(new Color(128, 128, 128));
-        txtBuscar.setText(" Buscar sala...");
+        txtBuscar.setText("Buscar sala...");
         txtBuscar.addFocusListener(new java.awt.event.FocusAdapter() {
             @Override
             public void focusGained(java.awt.event.FocusEvent e) {
@@ -313,7 +313,11 @@ public class MenuChavesPanel extends JPanel {
 	}
    
   private class BotaoEditor extends AbstractCellEditor implements TableCellEditor {
-	    private JButton botao;
+	    /**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+		private JButton botao;
 	    private int idChave;
 	    private int idSolicitacao;
 	    private String status;

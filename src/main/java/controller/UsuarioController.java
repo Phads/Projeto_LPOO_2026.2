@@ -9,11 +9,11 @@ import repository.UsuarioRepository;
 public class UsuarioController {
 	private static Usuario usuarioLogado;
 	private UsuarioRepository usuarioRepository;
-	
+
 	public static Usuario getUsuarioLogado() {
 		return usuarioLogado;
 	}
-	
+
 	public UsuarioController() {
 		this.usuarioRepository = new UsuarioRepository();
 	}
@@ -71,7 +71,7 @@ public class UsuarioController {
 		if (!usuario.getStatus().equalsIgnoreCase("Ativo")) {
 			throw new UsuarioException("Usuário inativo. Entre em contato com o administrador.");
 		}
-		
+
 		usuarioLogado = usuario;
 		return usuario;
 	}
@@ -89,9 +89,14 @@ public class UsuarioController {
 		if (usuario.getSenha() == null || usuario.getSenha().trim().isEmpty()) {
 			throw new UsuarioException("Informe a senha do usuário.");
 		}
+		if (usuario.getSenha().length() < 8) {
+			throw new UsuarioException("A senha deve possuir no mínimo 8 caracteres.");
+		}
 		if (usuario.getRole() == null
-				|| !(usuario.getRole().equals("Admin") || usuario.getRole().equals("Servidor geral")
-						|| usuario.getRole().equals("Motorista") || usuario.getRole().equals("Recepcionista"))) {
+				|| !(usuario.getRole().equalsIgnoreCase("admin") 
+						|| usuario.getRole().equalsIgnoreCase("servidor geral")
+						|| usuario.getRole().equalsIgnoreCase("motorista") 
+						|| usuario.getRole().equalsIgnoreCase("recepcionista"))) {
 			throw new UsuarioException("Role inválida. Escolha: Admin, Servidor geral, Motorista ou Recepcionista.");
 		}
 		if (usuario.getStatus() == null || usuario.getStatus().trim().isEmpty()) {
