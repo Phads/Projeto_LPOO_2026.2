@@ -47,6 +47,9 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 import javax.swing.JOptionPane;
+import javax.swing.JLabel;
+import javax.swing.LayoutStyle.ComponentPlacement;
+import java.awt.Cursor;
 
 public class MenuChavesPanel extends JPanel {
 
@@ -70,10 +73,12 @@ public class MenuChavesPanel extends JPanel {
         
 
         JButton btnReportar = new JButton("Reportar Perda / Recuperar");
+        btnReportar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         btnReportar.addActionListener(e -> reportarOuRecuperarChave());
         btnReportar.setFont(new Font("Arial", Font.PLAIN, 14));
 
         JButton btnPDF = new JButton("Gerar PDF");
+        btnPDF.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         btnPDF.setFont(new Font("Arial", Font.PLAIN, 14));
         btnPDF.addActionListener(e -> {
             JFileChooser seletor = new JFileChooser();
@@ -192,6 +197,12 @@ public class MenuChavesPanel extends JPanel {
        table.getColumnModel().getColumn(6).setPreferredWidth(160);
        table.getColumnModel().getColumn(7).setPreferredWidth(120);
         scrollPane.setViewportView(table);
+        
+        JLabel lblNewLabel = new JLabel("Controle de Chaves da SEPDEC");
+        lblNewLabel.setFont(new Font("Tahoma", Font.PLAIN, 13));
+        
+        JLabel lblNewLabel_1 = new JLabel("Registre coleta e devolução das chaves no sistema!");
+        lblNewLabel_1.setFont(new Font("Tahoma", Font.PLAIN, 13));
 
         GroupLayout gl_panel = new GroupLayout(this);
         gl_panel.setHorizontalGroup(
@@ -207,11 +218,23 @@ public class MenuChavesPanel extends JPanel {
         					.addComponent(txtBuscar, GroupLayout.DEFAULT_SIZE, 616, Short.MAX_VALUE))
         				.addComponent(scrollPane, GroupLayout.DEFAULT_SIZE, 1027, Short.MAX_VALUE))
         			.addGap(12))
+        		.addGroup(gl_panel.createSequentialGroup()
+        			.addContainerGap()
+        			.addComponent(lblNewLabel_1, GroupLayout.PREFERRED_SIZE, 306, GroupLayout.PREFERRED_SIZE)
+        			.addContainerGap(735, Short.MAX_VALUE))
+        		.addGroup(gl_panel.createSequentialGroup()
+        			.addContainerGap()
+        			.addComponent(lblNewLabel, GroupLayout.PREFERRED_SIZE, 184, GroupLayout.PREFERRED_SIZE)
+        			.addContainerGap(857, Short.MAX_VALUE))
         );
         gl_panel.setVerticalGroup(
         	gl_panel.createParallelGroup(Alignment.LEADING)
         		.addGroup(gl_panel.createSequentialGroup()
-        			.addGap(51)
+        			.addGap(6)
+        			.addComponent(lblNewLabel)
+        			.addPreferredGap(ComponentPlacement.UNRELATED)
+        			.addComponent(lblNewLabel_1)
+        			.addPreferredGap(ComponentPlacement.RELATED)
         			.addGroup(gl_panel.createParallelGroup(Alignment.BASELINE)
         				.addComponent(btnReportar, GroupLayout.PREFERRED_SIZE, 36, GroupLayout.PREFERRED_SIZE)
         				.addComponent(btnPDF, GroupLayout.PREFERRED_SIZE, 36, GroupLayout.PREFERRED_SIZE)
@@ -423,9 +446,6 @@ public class MenuChavesPanel extends JPanel {
 	        );
 	    }
 	}
-  
-  
-  
 }
 
 

@@ -16,14 +16,16 @@ import exception.UsuarioException;
 
 
 import java.awt.Font;
+import javax.swing.JPasswordField;
+import java.awt.Cursor;
 
 public class LoginPanel extends JPanel {
 
 	private static final long serialVersionUID = 1L;
-	private JTextField textField;
 	private JTextField txtOpa;
 	private UsuarioController usuarioController = new UsuarioController();
 	private AppFrame appFrame;
+	private JPasswordField passwordField;
 	/**
 	 * Create the panel.
 	 */
@@ -37,6 +39,7 @@ public class LoginPanel extends JPanel {
 		add(lblNewLabel);
 		
 		txtOpa = new JTextField();
+		txtOpa.setFont(new Font("Tahoma", Font.PLAIN, 13));
 		txtOpa.setBounds(502, 232, 265, 29);
 		add(txtOpa);
 		txtOpa.setColumns(10);
@@ -46,18 +49,14 @@ public class LoginPanel extends JPanel {
 		lblNewLabel_1.setBounds(502, 269, 46, 14);
 		add(lblNewLabel_1);
 		
-		textField = new JTextField();
-		textField.setBounds(502, 284, 265, 29);
-		add(textField);
-		textField.setColumns(10);
-		
 		JButton btnNewButton = new JButton("Entrar");
+		btnNewButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		btnNewButton.setFont(new Font("Tahoma", Font.BOLD, 12));
 		btnNewButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				try {
                     String login = txtOpa.getText();
-                    String senha = textField.getText();
+                    String senha = new String(passwordField.getPassword());
                     Usuario usuario = usuarioController.login(login, senha);
                     JOptionPane.showMessageDialog(null,"Bem-vindo(a), " + usuario.getNome() + "!");
                     appFrame.setUsuarioLogado(usuario);
@@ -82,6 +81,11 @@ public class LoginPanel extends JPanel {
 		lblNewLabel_3.setHorizontalAlignment(SwingConstants.CENTER);
 		lblNewLabel_3.setBounds(502, 164, 266, 20);
 		add(lblNewLabel_3);
+		
+		passwordField = new JPasswordField();
+		passwordField.setFont(new Font("Tahoma", Font.PLAIN, 13));
+		passwordField.setBounds(502, 294, 265, 31);
+		add(passwordField);
 
 	}
 }
