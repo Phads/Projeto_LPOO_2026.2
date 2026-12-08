@@ -72,14 +72,9 @@ public class AppFrame extends JFrame {
 		JMenuItem mntmNewMenuItem_4 = new JMenuItem("Chaves de Salas");
 		mntmNewMenuItem_4.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		mntmNewMenuItem_4.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-		        if (usuarioLogado == null) {
-		            JOptionPane.showMessageDialog(AppFrame.this, "Faça login para acessar as chaves.");
-		            navWindow("name_loginPanel");
-		            return;
-		        }
-		        navWindow("name_menuChavesPanel");
-		    }
+			 public void actionPerformed(ActionEvent e) {
+			        navWindow("name_menuChavesPanel");
+			    }
 		});
 		menuBar.add(mntmNewMenuItem_4);
 		menuBar.add(mntmNewMenuItem_2);
@@ -141,6 +136,21 @@ public class AppFrame extends JFrame {
 	}
 	
 	public void navWindow(String viewName) {
+	    if (viewName.equals("name_loginPanel")) {
+	        CardLayout nav = (CardLayout) contentPane.getLayout();
+	        nav.show(contentPane, viewName);
+	        return;
+	    }
+	    if (usuarioLogado == null) {
+	       JOptionPane.showMessageDialog(this,"Faça login para acessar o sistema.","Acesso não autorizado",JOptionPane.WARNING_MESSAGE);
+	        CardLayout nav = (CardLayout) contentPane.getLayout();
+	        nav.show(contentPane, "name_loginPanel");
+	        return;
+	    }
+	    if (!podeAcessar(viewName)) {
+	   JOptionPane.showMessageDialog(this,"Você não possui permissão para acessar esta tela.","Acesso negado",JOptionPane.WARNING_MESSAGE);
+	        return;
+	    }
 	    CardLayout nav = (CardLayout) contentPane.getLayout();
 	    nav.show(contentPane, viewName);
 	}
@@ -155,5 +165,30 @@ public class AppFrame extends JFrame {
 	    contentPane.revalidate();
 	    contentPane.repaint();
 	}
-}
+	
+	private boolean podeAcessar(String viewName) {
+	    String role = usuarioLogado.getRole();
+	    if (role.equalsIgnoreCase("Admin")) {
+	        return true;
+	    }
+	    switch (role.toLowerCase()) {
+	        case "servidor geral":
+	            return viewName.equals("name_menuChavesPanel")
+	            		||viewName.equals("name_visaoGeralPanel");
+	        case "motorista":
+	            return viewName.equals("name_menuChavesPanel")
+	                    || viewName.equals("name_menuVitaturasPanel")
+	                    || viewName.equals("name_ManutençãoFrotaPanel")
+	                    ||viewName.equals("name_visaoGeralPanel");
+	        case "recepcionista":
+	            return viewName.equals("name_JanelaPortariaPanel")
+	            		||viewName.equals("name_visaoGeralPanel");
+	        default:
+	            return false;
+	    }
+	}
+	
+	
+	}
+
 

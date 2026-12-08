@@ -105,7 +105,7 @@ public class FormEditarUsuarioDialog extends JDialog {
 		{
 
 		    comboBoxPerfil = new JComboBox<String>();
-		    comboBoxPerfil.setModel(new DefaultComboBoxModel<String>(new String[] {"Admin", "Servidor geral", "Motorista", "Recepcionista"}));
+		    comboBoxPerfil.setModel(new DefaultComboBoxModel<String>(new String[] {"admin", "servidor geral", "motorista", "recepcionista"}));
 			comboBoxPerfil.setBounds(105, 172, 255, 25);
 			contentPanel.add(comboBoxPerfil);
 		}

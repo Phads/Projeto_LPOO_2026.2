@@ -16,10 +16,7 @@ public class ChaveController {
   
   public void cadastrarChave(Chave chave) {
       validarChave(chave);
-      if (!chave.getStatus().equalsIgnoreCase("Disponivel")
-              && !chave.getStatus().equalsIgnoreCase("Ocupada")
-              && !chave.getStatus().equalsIgnoreCase("Perdida")
-    	      && !chave.getStatus().equalsIgnoreCase("Inativa")) 
+      if (!chave.getStatus().equalsIgnoreCase("Disponivel")) 
       { 
           throw new ChaveException("Status da chave inválido!");
       }

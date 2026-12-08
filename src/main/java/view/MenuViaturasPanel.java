@@ -14,8 +14,10 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
+import controller.UsuarioController;
 import controller.ViaturaController;
 import exception.ViaturaException;
+import model.Usuario;
 import model.Viatura;
 
 import java.awt.SystemColor;
@@ -24,13 +26,16 @@ import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import java.util.List;
 import java.awt.event.ActionEvent;
+import javax.swing.JLabel;
+import javax.swing.LayoutStyle.ComponentPlacement;
 
 public class MenuViaturasPanel extends JPanel {
 
 	private static final long serialVersionUID = 1L;
 	private ViaturaController controller = new ViaturaController();
 	private JTable table;
-
+	private JLabel lblMotoristaLogado;
+	
 	public MenuViaturasPanel() {
 
 		setBackground(new Color(227, 227, 227));
@@ -70,16 +75,39 @@ public class MenuViaturasPanel extends JPanel {
 		table.setBackground(SystemColor.control);
 
 		table.setModel(new DefaultTableModel(
-				new Object[][] { { "Toyota Hillux", "Na base", "ABC-1234", "-", "-", "-", "Saida" },
-						{ "Fiat Toro", "Em rota", "ABC-5678", "Motorista Logado", "Externo", "20:13", "Retorno" },
-						{ "Van Renault", "Manutenção", "DCV-3333", "-", "Oficina Central", "Ontem", "Bloqueado" },
-
-				}, new String[] { "Veiculo", "Placa", "Status", "Motorista", "Destino", "Saída", "Ação" }));
+			new Object[][] {
+				{"Toyota Hillux", "Na base", "ABC-1234", "-", "-", "-", "Saida"},
+				{"Fiat Toro", "Em rota", "ABC-5678", "Motorista Logado", "Externo", "20:13", "Retorno"},
+				{"Van Renault", "Manuten\u00E7\u00E3o", "DCV-3333", "-", "Oficina Central", "Ontem", "Bloqueado"},
+			},
+			new String[] {
+				"Veiculo", "Placa", "Status", "Motorista", "Destino", "Sa\u00EDda", "A\u00E7\u00E3o"
+			}
+		) {
+			boolean[] columnEditables = new boolean[] {
+				false, false, false, false, false, false, false
+			};
+			public boolean isCellEditable(int row, int column) {
+				return columnEditables[column];
+			}
+		});
+		table.getColumnModel().getColumn(0).setResizable(false);
+		table.getColumnModel().getColumn(0).setPreferredWidth(285);
+		table.getColumnModel().getColumn(1).setResizable(false);
+		table.getColumnModel().getColumn(1).setPreferredWidth(175);
+		table.getColumnModel().getColumn(2).setResizable(false);
+		table.getColumnModel().getColumn(2).setPreferredWidth(210);
+		table.getColumnModel().getColumn(3).setResizable(false);
+		table.getColumnModel().getColumn(3).setPreferredWidth(160);
+		table.getColumnModel().getColumn(4).setResizable(false);
+		table.getColumnModel().getColumn(4).setPreferredWidth(100);
+		table.getColumnModel().getColumn(5).setResizable(false);
+		table.getColumnModel().getColumn(6).setResizable(false);
 
 		table.setFont(new Font("Arial", Font.PLAIN, 15));
 		table.setRowHeight(32);
 		table.setGridColor(new Color(215, 215, 215));
-		table.setSelectionBackground(new Color(15, 43, 105));
+		table.setSelectionBackground(new Color(0, 128, 255));
 		table.setSelectionForeground(Color.WHITE);
 		table.setFillsViewportHeight(true);
 
@@ -87,35 +115,62 @@ public class MenuViaturasPanel extends JPanel {
 		table.getTableHeader().setPreferredSize(new java.awt.Dimension(0, 40));
 		table.getTableHeader().setReorderingAllowed(false);
 
-		table.getColumnModel().getColumn(0).setPreferredWidth(285);
-		table.getColumnModel().getColumn(1).setPreferredWidth(175);
-		table.getColumnModel().getColumn(2).setPreferredWidth(210);
-		table.getColumnModel().getColumn(3).setPreferredWidth(160);
-		table.getColumnModel().getColumn(4).setPreferredWidth(100);
-
 		scrollPane.setViewportView(table);
-
+		
+		JLabel txtTituloTelaViatura = new JLabel("Controle de Viaturas");
+		txtTituloTelaViatura.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		
+		Usuario logado = UsuarioController.getUsuarioLogado();
+		
+		lblMotoristaLogado= new JLabel("");
+		lblMotoristaLogado.setFont(new Font("Tahoma", Font.PLAIN, 13));
+	
+		if (logado != null && "Motorista".equalsIgnoreCase(logado.getRole())) {
+			lblMotoristaLogado.setText("Logado: " + (logado == null ? "ninguém" : logado.getNome() + " - " + logado.getRole()));
+		}
+		
 		GroupLayout gl_panel = new GroupLayout(this);
-		gl_panel.setHorizontalGroup(gl_panel.createParallelGroup(Alignment.LEADING).addGroup(gl_panel
-				.createSequentialGroup().addGap(12)
-				.addGroup(gl_panel.createParallelGroup(Alignment.LEADING).addGroup(gl_panel.createSequentialGroup()
-						.addComponent(btnReportar, GroupLayout.PREFERRED_SIZE, 250, GroupLayout.PREFERRED_SIZE)
-						.addGap(8).addComponent(btnPDF, GroupLayout.PREFERRED_SIZE, 262, GroupLayout.PREFERRED_SIZE))
-						.addComponent(scrollPane, GroupLayout.DEFAULT_SIZE, 520, Short.MAX_VALUE))
-				.addGap(12)));
-		gl_panel.setVerticalGroup(gl_panel.createParallelGroup(Alignment.LEADING)
-				.addGroup(gl_panel.createSequentialGroup().addGap(51)
-						.addGroup(gl_panel.createParallelGroup(Alignment.BASELINE)
-								.addComponent(btnReportar, GroupLayout.PREFERRED_SIZE, 36, GroupLayout.PREFERRED_SIZE)
-								.addComponent(btnPDF, GroupLayout.PREFERRED_SIZE, 36, GroupLayout.PREFERRED_SIZE))
-						.addGap(12).addComponent(scrollPane, GroupLayout.DEFAULT_SIZE, 189, Short.MAX_VALUE)
-						.addGap(12)));
+		gl_panel.setHorizontalGroup(
+			gl_panel.createParallelGroup(Alignment.LEADING)
+				.addGroup(gl_panel.createSequentialGroup()
+					.addGap(12)
+					.addGroup(gl_panel.createParallelGroup(Alignment.LEADING)
+						.addGroup(gl_panel.createSequentialGroup()
+							.addComponent(btnReportar, GroupLayout.PREFERRED_SIZE, 250, GroupLayout.PREFERRED_SIZE)
+							.addGap(8)
+							.addComponent(btnPDF, GroupLayout.PREFERRED_SIZE, 262, GroupLayout.PREFERRED_SIZE))
+						.addComponent(scrollPane, GroupLayout.DEFAULT_SIZE, 1084, Short.MAX_VALUE))
+					.addGap(12))
+				.addGroup(gl_panel.createSequentialGroup()
+					.addContainerGap()
+					.addComponent(txtTituloTelaViatura, GroupLayout.PREFERRED_SIZE, 129, GroupLayout.PREFERRED_SIZE)
+					.addContainerGap(969, Short.MAX_VALUE))
+				.addGroup(gl_panel.createSequentialGroup()
+					.addContainerGap()
+					.addComponent(lblMotoristaLogado, GroupLayout.PREFERRED_SIZE, 560, GroupLayout.PREFERRED_SIZE)
+					.addContainerGap(538, Short.MAX_VALUE))
+		);
+		gl_panel.setVerticalGroup(
+			gl_panel.createParallelGroup(Alignment.LEADING)
+				.addGroup(gl_panel.createSequentialGroup()
+					.addComponent(txtTituloTelaViatura)
+					.addPreferredGap(ComponentPlacement.RELATED)
+					.addComponent(lblMotoristaLogado, GroupLayout.PREFERRED_SIZE, 22, GroupLayout.PREFERRED_SIZE)
+					.addGap(3)
+					.addGroup(gl_panel.createParallelGroup(Alignment.BASELINE)
+						.addComponent(btnReportar, GroupLayout.PREFERRED_SIZE, 36, GroupLayout.PREFERRED_SIZE)
+						.addComponent(btnPDF, GroupLayout.PREFERRED_SIZE, 36, GroupLayout.PREFERRED_SIZE))
+					.addGap(12)
+					.addComponent(scrollPane, GroupLayout.DEFAULT_SIZE, 357, Short.MAX_VALUE)
+					.addGap(12))
+		);
 
 		setLayout(gl_panel);
 
 		addComponentListener(new ComponentAdapter() {
 			public void componentShown(ComponentEvent e) {
 				carregarTabela();
+				atualizarMotoristaLogado();
 			}
 		});
 
@@ -152,5 +207,16 @@ public class MenuViaturasPanel extends JPanel {
 			return "Bloqueado";
 		}
 		return "-";
+	}
+	
+	private void atualizarMotoristaLogado() {
+		Usuario logado = UsuarioController.getUsuarioLogado();
+		if (logado != null && "Motorista".equalsIgnoreCase(logado.getRole())) {
+			lblMotoristaLogado.setText("Motorista: " + logado.getNome() + " - Selecione uma viatura");
+		} else if ("Admin".equalsIgnoreCase(logado.getRole())) {
+			lblMotoristaLogado.setText("Admin: " + logado.getNome() + " - Selecione uma viatura");
+		} else {
+			lblMotoristaLogado.setText("");
+		}
 	}
 }
