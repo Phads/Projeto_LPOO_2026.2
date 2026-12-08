@@ -5,6 +5,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import javax.swing.JComboBox;
+import javax.swing.JFileChooser;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
 import javax.swing.JTable;
@@ -22,7 +23,12 @@ import controller.ManutencaoController;
 import controller.ViaturaController;
 import exception.ManutencaoException;
 import model.Manutencao;
+import model.SolicitacaoChave;
+import model.Usuario;
 import model.Viatura;
+import relatorio.RelatorioChaves;
+import relatorio.RelatorioManutencao;
+import relatorio.RelatorioUsuarios;
 
 import java.awt.Font;
 
@@ -159,10 +165,28 @@ public class ManutencaoViaturasPanel extends JPanel {
 		add(btnNewButton_2);
 
 		JButton btnNewButton_2_1 = new JButton("Gerar Relatório");
-		btnNewButton_2_1.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-			}
-		});
+		btnNewButton_2_1.addActionListener(e -> {
+	            JFileChooser seletor = new JFileChooser();
+	            seletor.setDialogTitle("Salvar relatório PDF");
+	            seletor.setSelectedFile(new java.io.File("Relatorio_Manutencao.pdf"));
+
+	           int opcao = seletor.showSaveDialog(this);
+	            if (opcao == JFileChooser.APPROVE_OPTION) {
+	                String caminho = seletor.getSelectedFile().getAbsolutePath();
+	                if (!caminho.toLowerCase().endsWith(".pdf")) {
+	                    caminho += ".pdf";
+	                }
+	                try {
+	                	List<Manutencao> manutencoes = manutencaoController.listarManutencoes();
+	                	RelatorioManutencao.gerarPDF(manutencoes, caminho);
+	                    JOptionPane.showMessageDialog(this, "Relatório PDF gerado com sucesso!");
+	                } catch (Exception ex) {
+	                    JOptionPane.showMessageDialog(this,"Erro ao gerar relatório: " + ex.getMessage(),"Erro",JOptionPane.ERROR_MESSAGE);
+	                }
+	            }
+	        });
+			
+	
 		btnNewButton_2_1.setBounds(187, 78, 128, 20);
 		add(btnNewButton_2_1);
 

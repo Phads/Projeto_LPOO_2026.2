@@ -16,6 +16,8 @@ import java.awt.FlowLayout;
 import javax.swing.BorderFactory;
 import javax.swing.Icon;
 import javax.swing.JButton;
+import javax.swing.JFileChooser;
+
 import java.awt.event.ActionListener;
 import java.util.List;
 import java.awt.event.ActionEvent;
@@ -27,7 +29,10 @@ import javax.swing.table.DefaultTableModel;
 
 import controller.UsuarioController;
 import exception.UsuarioException;
+import model.Manutencao;
 import model.Usuario;
+import relatorio.RelatorioManutencao;
+import relatorio.RelatorioUsuarios;
 
 
 public class AdminUsuariosPermi extends JPanel {
@@ -123,10 +128,33 @@ public class AdminUsuariosPermi extends JPanel {
 		panel_1.add(panelEsquerda, BorderLayout.WEST);
 
 		JPanel panelDireita = new JPanel();
-		panelDireita.setLayout(new CardLayout(0, 0));
+		panelDireita.setLayout(new FlowLayout(FlowLayout.RIGHT, 5, 5));
+		JButton btnGerarPDF = new JButton("Gerar PDF");
+		btnGerarPDF.addActionListener(e -> {
+            JFileChooser seletor = new JFileChooser();
+            seletor.setDialogTitle("Salvar relatório PDF");
+            seletor.setSelectedFile(new java.io.File("Relatorio_Usuario.pdf"));
 
-		panelDireita.add(new JButton("Gerar PDF"), "name_12094181666200");
+           int opcao = seletor.showSaveDialog(this);
+            if (opcao == JFileChooser.APPROVE_OPTION) {
+                String caminho = seletor.getSelectedFile().getAbsolutePath();
+                if (!caminho.toLowerCase().endsWith(".pdf")) {
+                    caminho += ".pdf";
+                }
+                try {
+                	  List<Usuario> usuarios = usuarioController.listarTodos();
+                      RelatorioUsuarios.gerarPDF(usuarios, caminho);
+                    JOptionPane.showMessageDialog(this, "Relatório PDF gerado com sucesso!");
+                } catch (Exception ex) {
+                    JOptionPane.showMessageDialog(this,"Erro ao gerar relatório: " + ex.getMessage(),"Erro",JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        });
+
+		panelDireita.add(btnGerarPDF);
 		panel_1.add(panelDireita, BorderLayout.EAST);
+		
+
 
 		String[] colunas = { "ID", "Nome do Servidor", "Login", "Perfil de Acesso", "Status" };
 	   

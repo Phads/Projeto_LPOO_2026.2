@@ -9,6 +9,7 @@ import javax.swing.AbstractCellEditor;
 import javax.swing.GroupLayout;
 import javax.swing.GroupLayout.Alignment;
 import javax.swing.JButton;
+import javax.swing.JFileChooser;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
@@ -24,6 +25,7 @@ import controller.SolicitacaoChaveController;
 import model.Chave;
 import model.SolicitacaoChave;
 import model.Usuario;
+import relatorio.RelatorioChaves;
 
 import javax.swing.border.LineBorder;
 import javax.swing.event.DocumentEvent;
@@ -73,6 +75,26 @@ public class MenuChavesPanel extends JPanel {
 
         JButton btnPDF = new JButton("Gerar PDF");
         btnPDF.setFont(new Font("Arial", Font.PLAIN, 14));
+        btnPDF.addActionListener(e -> {
+            JFileChooser seletor = new JFileChooser();
+            seletor.setDialogTitle("Salvar relatório PDF");
+            seletor.setSelectedFile(new java.io.File("Relatorio_Chaves.pdf"));
+
+           int opcao = seletor.showSaveDialog(this);
+            if (opcao == JFileChooser.APPROVE_OPTION) {
+                String caminho = seletor.getSelectedFile().getAbsolutePath();
+                if (!caminho.toLowerCase().endsWith(".pdf")) {
+                    caminho += ".pdf";
+                }
+                try {
+                    List<SolicitacaoChave> solicitacoes =solicitacaoController.listarEstadoChaves();
+                    RelatorioChaves.gerarPDF(solicitacoes, caminho);
+                    JOptionPane.showMessageDialog(this, "Relatório PDF gerado com sucesso!");
+                } catch (Exception ex) {
+                    JOptionPane.showMessageDialog(this,"Erro ao gerar relatório: " + ex.getMessage(),"Erro",JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        });
 
         txtBuscar = new JTextField();
         txtBuscar.setForeground(new Color(128, 128, 128));
