@@ -59,6 +59,7 @@ public class CadastroViaturaPanel extends JPanel {
 		lblStatus.setAlignmentX(Component.LEFT_ALIGNMENT);
 		add(lblStatus);
 		JComboBox<String> cbStatus = new JComboBox<>(new String[] { "Na Base", "Em Rota", "Manutenção" });
+		cbStatus.setModel(new DefaultComboBoxModel(new String[] {"Na Base"}));
 		cbStatus.setBounds(768, 46, 190, 30);
 		cbStatus.setAlignmentX(Component.LEFT_ALIGNMENT);
 		add(cbStatus);
