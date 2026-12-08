@@ -212,7 +212,7 @@ public class MenuViaturasPanel extends JPanel {
 	private void atualizarMotoristaLogado() {
 		Usuario logado = UsuarioController.getUsuarioLogado();
 		if (logado != null && "Motorista".equalsIgnoreCase(logado.getRole())) {
-			lblMotoristaLogado.setText("Motorista: " + logado.getNome() + ") - Selecione uma viatura");
+			lblMotoristaLogado.setText("Motorista: " + logado.getNome() + " - Selecione uma viatura");
 		} else if ("Admin".equalsIgnoreCase(logado.getRole())) {
 			lblMotoristaLogado.setText("Admin: " + logado.getNome() + " - Selecione uma viatura");
 		} else {
