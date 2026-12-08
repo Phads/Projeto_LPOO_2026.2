@@ -25,6 +25,7 @@ public class CadastroViaturaPanel extends JPanel {
 	private JComboBox<String> cbStatus;
 	private JButton btnSalvar;
 	private JButton btnCancelar;
+	private List<Viatura> listaViaturas;
 
 	public CadastroViaturaPanel() {
 		setBackground(new Color(227, 227, 227));
@@ -40,7 +41,7 @@ public class CadastroViaturaPanel extends JPanel {
 		lblModelo.setBounds(10, 53, 109, 14);
 		lblModelo.setAlignmentX(Component.LEFT_ALIGNMENT);
 		add(lblModelo);
-		JTextField txtModelo = new JTextField();
+		txtModelo = new JTextField();
 		txtModelo.setBounds(129, 46, 199, 30);
 		txtModelo.setFont(new Font("Arial", Font.PLAIN, 14));
 		add(txtModelo);
@@ -49,7 +50,7 @@ public class CadastroViaturaPanel extends JPanel {
 		lblPlaca.setBounds(350, 53, 52, 14);
 		lblPlaca.setAlignmentX(Component.LEFT_ALIGNMENT);
 		add(lblPlaca);
-		JTextField txtPlaca = new JTextField();
+		txtPlaca = new JTextField();
 		txtPlaca.setBounds(412, 46, 217, 30);
 		txtPlaca.setMaximumSize(new Dimension(400, 35));
 		add(txtPlaca);
@@ -58,12 +59,12 @@ public class CadastroViaturaPanel extends JPanel {
 		lblStatus.setBounds(674, 54, 72, 14);
 		lblStatus.setAlignmentX(Component.LEFT_ALIGNMENT);
 		add(lblStatus);
-		JComboBox<String> cbStatus = new JComboBox<>(new String[] { "Na Base", "Em Rota", "Manutenção" });
+		cbStatus = new JComboBox<>(new String[] { "Na Base", "Em Rota", "Manutenção" });
 		cbStatus.setModel(new DefaultComboBoxModel(new String[] {"Na Base"}));
 		cbStatus.setBounds(768, 46, 190, 30);
 		cbStatus.setAlignmentX(Component.LEFT_ALIGNMENT);
 		add(cbStatus);
-		JButton btnSalvar = new JButton("Salvar Viatura");
+		btnSalvar = new JButton("Salvar Viatura");
 		btnSalvar.setBackground(new Color(15, 43, 105));
 		btnSalvar.setForeground(Color.WHITE);
 		JPanel painelBotoes = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
@@ -74,6 +75,26 @@ public class CadastroViaturaPanel extends JPanel {
 		add(painelBotoes);
 		
 		JButton btnEditarCadastroViatura = new JButton("Editar Viatura");
+		btnEditarCadastroViatura.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				int linhaSelecionada = table.getSelectedRow();
+				if (linhaSelecionada == -1) {
+					JOptionPane.showMessageDialog(null,"Selecione uma viatura para editar.");
+		            return;
+				}
+				
+				try {
+					int linhaModelo = table.convertRowIndexToModel(linhaSelecionada);
+					Viatura viatura = listaViaturas.get(linhaModelo);
+					FormEditarViaturaDialog dialogEditarViatura = new FormEditarViaturaDialog(viatura);
+					dialogEditarViatura.setLocationRelativeTo(CadastroViaturaPanel.this);
+					dialogEditarViatura.setVisible(true);
+					carregarTabela();
+				} catch (ViaturaException ex) {
+					JOptionPane.showMessageDialog(CadastroViaturaPanel.this, ex.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+				}
+			}
+		});
 		painelBotoes.add(btnEditarCadastroViatura);
 		
 		JButton btnExcluirCadastroViatura = new JButton("Excluir Viatura");
@@ -156,8 +177,8 @@ public class CadastroViaturaPanel extends JPanel {
         DefaultTableModel model = (DefaultTableModel) table.getModel();
         model.setRowCount(0);
 
-        List<Viatura> lista = controller.listarViaturas();
-        for (Viatura viaturas : lista) {
+        listaViaturas = controller.listarViaturas();
+        for (Viatura viaturas : listaViaturas) {
             model.addRow(new Object[] {
                 viaturas.getVeiculo(),
                 viaturas.getPlaca(),
