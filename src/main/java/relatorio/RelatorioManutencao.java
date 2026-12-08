@@ -1,11 +1,13 @@
 package relatorio;
 
+import java.awt.Color;
 import java.io.FileOutputStream;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 import com.lowagie.text.Document;
+import com.lowagie.text.Element;
 import com.lowagie.text.Font;
 import com.lowagie.text.PageSize;
 import com.lowagie.text.Paragraph;
@@ -19,15 +21,24 @@ public class RelatorioManutencao {
 	
 	 public static void gerarPDF(List<Manutencao> manutencoes, String caminho) throws Exception {
 	        Document documento = new Document(PageSize.A4.rotate());
-	        PdfWriter.getInstance(documento, new FileOutputStream(caminho));
+	        PdfWriter writer = PdfWriter.getInstance(documento, new FileOutputStream(caminho));
+	 	   writer.setPageEvent(new Rodape());
+	 	   documento.setMargins(36, 36, 36, 50);
 	        documento.open();
-	        Font titulo = new Font(Font.HELVETICA, 18, Font.BOLD);
-	        Font texto = new Font(Font.HELVETICA, 8);
-	        Font cabecalhoTabela = new Font(Font.HELVETICA, 8, Font.BOLD);
-	        Paragraph cabecalho = new Paragraph("Relatório de Manutenção de Viaturas - SEPDEC", titulo);
-	        cabecalho.setAlignment(Paragraph.ALIGN_CENTER);
-	        documento.add(cabecalho);
-	        documento.add(new Paragraph(" "));
+	        Font titulo = new Font(Font.HELVETICA, 18, Font.BOLD, new Color(36, 70, 107));
+	 	   Font fontesubtitulo = new Font( Font.HELVETICA, 9, Font.NORMAL, Color.GRAY);
+	 	   Font texto = new Font(Font.HELVETICA, 8, Font.NORMAL, Color.BLACK);
+	 	   Font cabecalhoTabela = new Font(Font.HELVETICA, 8, Font.BOLD, Color.BLACK);
+	 	   Font identificacaoFonte = new Font(Font.HELVETICA, 9, Font.NORMAL, Color.GRAY);
+	 	   Paragraph cabecalho = new Paragraph("SEPDEC", titulo);
+	 	   cabecalho.setAlignment(Element.ALIGN_CENTER);
+	 	   documento.add(cabecalho);
+	 	   Paragraph subtitulo = new Paragraph("RELATÓRIO DE MANUTENÇÃO DE VIATURAS", fontesubtitulo);
+	 	   subtitulo.setAlignment(Element.ALIGN_CENTER);
+	 	   documento.add(subtitulo);
+	 	   Paragraph identificacao = new Paragraph("Secretaria Executiva de Proteção e Defesa Civil", identificacaoFonte);
+	 	   identificacao.setAlignment(Element.ALIGN_CENTER);
+	 	   documento.add(identificacao);
 	        DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 	        DateTimeFormatter formatoDataHora = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 	        documento.add(new Paragraph("Data de geração: " + LocalDate.now().format(formatoData), texto));
