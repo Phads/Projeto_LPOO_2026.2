@@ -1,7 +1,12 @@
 package exception;
 
 public class SolicitacaoChaveException extends RuntimeException  {
-    public SolicitacaoChaveException(String mensagem) {
+    /**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+
+	public SolicitacaoChaveException(String mensagem) {
         super(mensagem);
     }
 

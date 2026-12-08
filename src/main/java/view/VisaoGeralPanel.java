@@ -4,9 +4,18 @@ import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.JScrollPane;
 import javax.swing.table.DefaultTableModel;
+
+import controller.VisaoGeralController;
+import exception.VisaoGeralException;
+import model.ResumoVisaoGeral;
+
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 import java.awt.Font;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
+
 import javax.swing.JButton;
 import java.awt.Color;
 import java.awt.Cursor;
@@ -15,6 +24,10 @@ public class VisaoGeralPanel extends JPanel {
 
 	private static final long serialVersionUID = 1L;
 	private JTable tableVisaoGeral;
+	private VisaoGeralController visaoGeralController = new VisaoGeralController();
+	private JLabel lblSalasOcupadas;
+	private JLabel lblViaturasEmRota;
+	private JLabel lblPessoasNoPredio;
 
 	/**
 	 * Create the panel.
@@ -28,11 +41,12 @@ public class VisaoGeralPanel extends JPanel {
 		add(scrollPane);
 		
 		tableVisaoGeral = new JTable();
+		tableVisaoGeral.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		tableVisaoGeral.setModel(new DefaultTableModel(
 			new Object[][] {
 			},
 			new String[] {
-				"Data Hora", "Resgistros Do Sistema"
+				"Data Hora", "Registros Do Sistema"
 			}
 		));
 		tableVisaoGeral.getColumnModel().getColumn(0).setPreferredWidth(115);
@@ -40,7 +54,7 @@ public class VisaoGeralPanel extends JPanel {
 		scrollPane.setViewportView(tableVisaoGeral);
 		
 		JPanel panel = new JPanel();
-		panel.setBounds(10, 11, 317, 83);
+		panel.setBounds(112, 11, 317, 83);
 		add(panel);
 		panel.setLayout(null);
 		
@@ -49,14 +63,14 @@ public class VisaoGeralPanel extends JPanel {
 		lblNewLabel.setBounds(10, 11, 297, 21);
 		panel.add(lblNewLabel);
 		
-		JLabel lblNewLabel_1 = new JLabel("7/12");
-		lblNewLabel_1.setFont(new Font("Tahoma", Font.BOLD, 20));
-		lblNewLabel_1.setHorizontalAlignment(SwingConstants.CENTER);
-		lblNewLabel_1.setBounds(10, 32, 297, 40);
-		panel.add(lblNewLabel_1);
+		lblSalasOcupadas = new JLabel("0 / 0");
+		lblSalasOcupadas.setFont(new Font("Tahoma", Font.BOLD, 20));
+		lblSalasOcupadas.setHorizontalAlignment(SwingConstants.CENTER);
+		lblSalasOcupadas.setBounds(10, 32, 297, 40);
+		panel.add(lblSalasOcupadas);
 		
 		JPanel panel_1 = new JPanel();
-		panel_1.setBounds(337, 11, 359, 83);
+		panel_1.setBounds(439, 11, 359, 83);
 		add(panel_1);
 		panel_1.setLayout(null);
 		
@@ -65,14 +79,14 @@ public class VisaoGeralPanel extends JPanel {
 		lblNewLabelStatusViaturas.setBounds(10, 11, 339, 21);
 		panel_1.add(lblNewLabelStatusViaturas);
 		
-		JLabel lblNewLabel_1_1 = new JLabel("4/6");
-		lblNewLabel_1_1.setHorizontalAlignment(SwingConstants.CENTER);
-		lblNewLabel_1_1.setFont(new Font("Tahoma", Font.BOLD, 20));
-		lblNewLabel_1_1.setBounds(10, 32, 339, 40);
-		panel_1.add(lblNewLabel_1_1);
+		lblViaturasEmRota = new JLabel("0 / 0");
+		lblViaturasEmRota.setHorizontalAlignment(SwingConstants.CENTER);
+		lblViaturasEmRota.setFont(new Font("Tahoma", Font.BOLD, 20));
+		lblViaturasEmRota.setBounds(10, 32, 339, 40);
+		panel_1.add(lblViaturasEmRota);
 		
 		JPanel panel_2 = new JPanel();
-		panel_2.setBounds(706, 11, 326, 83);
+		panel_2.setBounds(808, 11, 326, 83);
 		add(panel_2);
 		panel_2.setLayout(null);
 		
@@ -81,23 +95,36 @@ public class VisaoGeralPanel extends JPanel {
 		lblNewLabelStatusVisitantes.setBounds(10, 11, 306, 21);
 		panel_2.add(lblNewLabelStatusVisitantes);
 		
-		JLabel lblNewLabel_1_2 = new JLabel("17");
-		lblNewLabel_1_2.setHorizontalAlignment(SwingConstants.CENTER);
-		lblNewLabel_1_2.setFont(new Font("Tahoma", Font.BOLD, 20));
-		lblNewLabel_1_2.setBounds(10, 32, 306, 40);
-		panel_2.add(lblNewLabel_1_2);
+		lblPessoasNoPredio = new JLabel("0");
+		lblPessoasNoPredio.setHorizontalAlignment(SwingConstants.CENTER);
+		lblPessoasNoPredio.setFont(new Font("Tahoma", Font.BOLD, 20));
+		lblPessoasNoPredio.setBounds(10, 32, 306, 40);
+		panel_2.add(lblPessoasNoPredio);
 		
-		JButton btnNewButtonGerarPdf = new JButton("Relatório (PDF)");
-		btnNewButtonGerarPdf.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-		btnNewButtonGerarPdf.setFont(new Font("Tahoma", Font.BOLD, 14));
-		btnNewButtonGerarPdf.setBounds(1087, 40, 153, 30);
-		add(btnNewButtonGerarPdf);
-		
-		JLabel lblNewLabelTitulo = new JLabel("Atividade Recente (Tempo Real)");
+		JLabel lblNewLabelTitulo = new JLabel("Atividade Recente Na SEPDEC ");
 		lblNewLabelTitulo.setForeground(new Color(0, 128, 192));
 		lblNewLabelTitulo.setFont(new Font("Tahoma", Font.BOLD | Font.ITALIC, 12));
-		lblNewLabelTitulo.setBounds(10, 136, 213, 23);
+		lblNewLabelTitulo.setBounds(10, 136, 285, 23);
 		add(lblNewLabelTitulo);
+		
+		addComponentListener(new ComponentAdapter() {
+			@Override
+			public void componentShown(ComponentEvent e) {
+				atualizarCards();
+			}
+		});
 
+		atualizarCards();
+	}
+	
+	public void atualizarCards() {
+		try {
+			ResumoVisaoGeral resumo = visaoGeralController.buscarResumo();
+			lblSalasOcupadas.setText(resumo.getSalasOcupadas() + " / " + resumo.getTotalSalas());
+			lblViaturasEmRota.setText(resumo.getViaturasEmRota() + " / " + resumo.getTotalViaturas());
+			lblPessoasNoPredio.setText(String.valueOf(resumo.getPessoasNoPredio()));
+		} catch (VisaoGeralException ex) {
+			JOptionPane.showMessageDialog(this, ex.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+		}
 	}
 }
