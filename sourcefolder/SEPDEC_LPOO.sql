@@ -162,6 +162,6 @@ CREATE TABLE `visitas` (
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
 INSERT INTO usuarios (Nome, Login, Senha, Role, Status)
-VALUES ('Administrador', 'admin', '1234', 'Admin', 'Ativo');
+VALUES ('Administrador', 'admin', '12345678', 'Admin', 'Ativo');
 
 -- Dump completed on 2026-12-06 22:48:47
