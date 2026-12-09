@@ -1,10 +1,16 @@
 package model;
 
+import java.time.LocalDateTime;
+
 public class Viatura {
 	private int idViatura;
 	private String veiculo;
 	private String placa;
 	private String status;
+	private String destino;
+	private int idMotorista;
+	private String nomeMotorista;
+	private LocalDateTime horaSaida;
 	
 	public Viatura() {
 	}
@@ -55,6 +61,42 @@ public class Viatura {
 	@Override
 	public String toString() {
 		return veiculo + " - " + placa;
+	}
+	
+	public int getIdMotorista() {
+		return idMotorista;
+	}
+
+
+	public void setIdMotorista(int idMotorista) {
+		this.idMotorista = idMotorista;
+	}
+
+
+	public String getNomeMotorista() {
+		return nomeMotorista;
+	}
+
+
+	public void setNomeMotorista(String nomeMotorista) {
+		this.nomeMotorista = nomeMotorista;
+	}
+	
+	public String getDestino() {
+		return destino;
+	}
+
+	public void setDestino(String destino) {
+		this.destino = destino;
+	}
+
+	public LocalDateTime getHoraSaida() {
+		return horaSaida;
+	}
+
+
+	public void setHoraSaida(LocalDateTime horaSaida) {
+		this.horaSaida = horaSaida;
 	}
 
 }

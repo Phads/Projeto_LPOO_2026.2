@@ -61,7 +61,11 @@ public class ViaturaRepository {
 		
 		try {
 			conn = ConexaoBanco.getConnection();
-			String sql = "SELECT * FROM viaturas WHERE idViatura = ?";
+			String sql = "SELECT v.*, sv.fk_solic_Usuario AS idMotorista, u.Nome AS nomeMotorista, sv.Hora_retirada AS horaSaida, sv.Destino AS destino "
+					+ "FROM viaturas v "
+					+ "LEFT JOIN solicitacao_viatura sv ON v.IdViatura = sv.fk_solic_Viatura AND sv.Hora_devolucao IS NULL "
+					+ "LEFT JOIN usuarios u ON sv.fk_solic_Usuario = u.idUsuario "
+					+ "WHERE v.IdViatura = ?";
 			stmt = conn.prepareStatement(sql);
 	        stmt.setInt(1, id);
 	        resultado = stmt.executeQuery();
@@ -97,7 +101,10 @@ public class ViaturaRepository {
 	    
 	    try {
 			conn = ConexaoBanco.getConnection();
-			String sql = "SELECT * FROM viaturas";
+			String sql = "SELECT v.*, sv.fk_solic_Usuario AS idMotorista, u.Nome AS nomeMotorista, sv.Hora_retirada AS horaSaida, sv.Destino AS destino "
+					+ "FROM viaturas v "
+					+ "LEFT JOIN solicitacao_viatura sv ON v.IdViatura = sv.fk_solic_Viatura AND sv.Hora_devolucao IS NULL "
+					+ "LEFT JOIN usuarios u ON sv.fk_solic_Usuario = u.idUsuario";;
 			stmt = conn.prepareStatement(sql);
 			resultado = stmt.executeQuery();
 			while (resultado.next()) {
@@ -161,7 +168,54 @@ public class ViaturaRepository {
 	    viatura.setVeiculo(resultado.getString("Veiculo"));
 	    viatura.setPlaca(resultado.getString("Placa"));
 	    viatura.setStatus(resultado.getString("Status"));
+	    viatura.setIdMotorista(resultado.getInt("idMotorista"));
+	    viatura.setNomeMotorista(resultado.getString("nomeMotorista"));
+	    viatura.setDestino(resultado.getString("destino"));
+	    java.sql.Timestamp ts = resultado.getTimestamp("horaSaida");
+	    if (ts != null) {
+	    	viatura.setHoraSaida(ts.toLocalDateTime());
+	    }
 	    return viatura;
 	}
-		
+	
+	public void registrarSaida(int idViatura, int idUsuario, String destino) {
+		String sqlSolic = "INSERT INTO solicitacao_viatura (fk_solic_Viatura, fk_solic_Usuario, Hora_retirada, Destino) VALUES (?, ?, NOW(), ?)";
+		String sqlViatura = "UPDATE viaturas SET Status = 'Em Rota' WHERE IdViatura = ?";
+
+		try (Connection conn = ConexaoBanco.getConnection();
+			 PreparedStatement stmtSolic = conn.prepareStatement(sqlSolic);
+			 PreparedStatement stmtViatura = conn.prepareStatement(sqlViatura)) {
+
+			stmtSolic.setInt(1, idViatura);
+			stmtSolic.setInt(2, idUsuario);
+			stmtSolic.setString(3, destino);
+			stmtSolic.executeUpdate();
+
+			stmtViatura.setInt(1, idViatura);
+			stmtViatura.executeUpdate();
+
+		} catch (SQLException e) {
+			throw new ViaturaException("Erro ao registrar saída da viatura!", e);
+		}
 	}
+
+	public void registrarRetorno(int idViatura) {
+		String sqlSolic = "UPDATE solicitacao_viatura SET Hora_devolucao = NOW() WHERE fk_solic_Viatura = ? AND Hora_devolucao IS NULL";
+		String sqlViatura = "UPDATE viaturas SET Status = 'Na Base' WHERE IdViatura = ?";
+
+		try (Connection conn = ConexaoBanco.getConnection();
+			 PreparedStatement stmtSolic = conn.prepareStatement(sqlSolic);
+			 PreparedStatement stmtViatura = conn.prepareStatement(sqlViatura)) {
+
+			stmtSolic.setInt(1, idViatura);
+			stmtSolic.executeUpdate();
+
+			stmtViatura.setInt(1, idViatura);
+			stmtViatura.executeUpdate();
+
+		} catch (SQLException e) {
+			throw new ViaturaException("Erro ao registrar retorno da viatura!", e);
+		}
+	}
+		
+}

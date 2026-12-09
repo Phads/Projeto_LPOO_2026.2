@@ -59,4 +59,12 @@ public class ViaturaController {
 			throw new ViaturaException("Status da viatura inválido!");
 		}
 	}
+	
+	public void registrarSaida(int idViatura, int idUsuario, String destino) {
+		repository.registrarSaida(idViatura, idUsuario, destino);
+	}
+
+	public void registrarRetorno(int idViatura) {
+		repository.registrarRetorno(idViatura);
+	}
 }

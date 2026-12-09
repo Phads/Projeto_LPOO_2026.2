@@ -2,6 +2,7 @@ package view;
 
 import java.awt.CardLayout;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Container;
 import java.awt.Font;
 
@@ -13,6 +14,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableColumn;
 
 import controller.UsuarioController;
 import controller.ViaturaController;
@@ -28,6 +30,10 @@ import java.util.List;
 import java.awt.event.ActionEvent;
 import javax.swing.JLabel;
 import javax.swing.LayoutStyle.ComponentPlacement;
+import java.time.format.DateTimeFormatter;
+import javax.swing.AbstractCellEditor;
+import javax.swing.table.TableCellEditor;
+import javax.swing.table.TableCellRenderer;
 
 public class MenuViaturasPanel extends JPanel {
 
@@ -35,7 +41,7 @@ public class MenuViaturasPanel extends JPanel {
 	private ViaturaController controller = new ViaturaController();
 	private JTable table;
 	private JLabel lblMotoristaLogado;
-	
+
 	public MenuViaturasPanel() {
 
 		setBackground(new Color(227, 227, 227));
@@ -50,7 +56,7 @@ public class MenuViaturasPanel extends JPanel {
 		            return;
 				}
 				
-				String status = table.getValueAt(linhaSelecionada, 2).toString();
+				String status = table.getValueAt(linhaSelecionada, 3).toString();
 				if (status.equalsIgnoreCase("Manutenção")) {
 					JOptionPane.showMessageDialog(MenuViaturasPanel.this, "Essa viatura já esta em manutenção!");
 		            return;
@@ -81,28 +87,32 @@ public class MenuViaturasPanel extends JPanel {
 				{"Van Renault", "Manuten\u00E7\u00E3o", "DCV-3333", "-", "Oficina Central", "Ontem", "Bloqueado"},
 			},
 			new String[] {
-				"Veiculo", "Placa", "Status", "Motorista", "Destino", "Sa\u00EDda", "A\u00E7\u00E3o"
+					"ID Viatura", "Veiculo", "Placa", "Status", "Motorista", "ID Motorista", "Destino", "Saída", "Ação"
 			}
 		) {
-			boolean[] columnEditables = new boolean[] {
-				false, false, false, false, false, false, false
-			};
+			/**
+			 * 
+			 */
+			private static final long serialVersionUID = 1L;
+			
+			@Override
 			public boolean isCellEditable(int row, int column) {
-				return columnEditables[column];
+				return column == 8;
 			}
 		});
-		table.getColumnModel().getColumn(0).setResizable(false);
-		table.getColumnModel().getColumn(0).setPreferredWidth(285);
-		table.getColumnModel().getColumn(1).setResizable(false);
-		table.getColumnModel().getColumn(1).setPreferredWidth(175);
-		table.getColumnModel().getColumn(2).setResizable(false);
-		table.getColumnModel().getColumn(2).setPreferredWidth(210);
-		table.getColumnModel().getColumn(3).setResizable(false);
-		table.getColumnModel().getColumn(3).setPreferredWidth(160);
-		table.getColumnModel().getColumn(4).setResizable(false);
-		table.getColumnModel().getColumn(4).setPreferredWidth(100);
-		table.getColumnModel().getColumn(5).setResizable(false);
-		table.getColumnModel().getColumn(6).setResizable(false);
+		ocultarColuna(0);
+		ocultarColuna(5);
+
+		table.getColumnModel().getColumn(1).setPreferredWidth(250);
+		table.getColumnModel().getColumn(2).setPreferredWidth(150);
+		table.getColumnModel().getColumn(3).setPreferredWidth(150);
+		table.getColumnModel().getColumn(4).setPreferredWidth(180);
+		table.getColumnModel().getColumn(6).setPreferredWidth(120);
+		table.getColumnModel().getColumn(7).setPreferredWidth(100);
+		table.getColumnModel().getColumn(8).setPreferredWidth(110);
+
+		table.getColumnModel().getColumn(8).setCellRenderer(new BotaoRenderer());
+		table.getColumnModel().getColumn(8).setCellEditor(new BotaoEditor());
 
 		table.setFont(new Font("Arial", Font.PLAIN, 15));
 		table.setRowHeight(32);
@@ -180,13 +190,29 @@ public class MenuViaturasPanel extends JPanel {
 	public void carregarTabela() {
 		DefaultTableModel model = (DefaultTableModel) table.getModel();
 		model.setRowCount(0);
+		DateTimeFormatter formatoHora = DateTimeFormatter.ofPattern("HH:mm");
 
 		try {
 			List<Viatura> lista = controller.listarViaturas();
 			for (Viatura viatura : lista) {
+				String status = viatura.getStatus();
+				String motorista = "-";
+				String destino = "-";
+				String horaSaida = "-";
+
+				if ("Em Rota".equalsIgnoreCase(status)) {
+					if (viatura.getNomeMotorista() != null) {
+						motorista = viatura.getNomeMotorista();
+					}
+					if (viatura.getDestino() != null) {
+						destino = viatura.getDestino();
+					}
+					if (viatura.getHoraSaida() != null) {
+						horaSaida = viatura.getHoraSaida().format(formatoHora);
+					}
+				}
 				String acao = definirAcao(viatura.getStatus());
-				model.addRow(new Object[] { viatura.getVeiculo(), viatura.getPlaca(), viatura.getStatus(), "-", "-",
-						"-", acao });
+				model.addRow(new Object[] { viatura.getIdViatura(), viatura.getVeiculo(), viatura.getPlaca(), status, motorista, viatura.getIdMotorista(), destino, horaSaida, acao });
 			}
 		} catch (ViaturaException ex) {
 			JOptionPane.showMessageDialog(this, ex.getMessage());
@@ -217,6 +243,131 @@ public class MenuViaturasPanel extends JPanel {
 			lblMotoristaLogado.setText("Admin: " + logado.getNome() + " - Selecione uma viatura");
 		} else {
 			lblMotoristaLogado.setText("");
+		}
+	}
+	
+	private void ocultarColuna(int indice) {
+		TableColumn coluna = table.getColumnModel().getColumn(indice);
+		coluna.setMinWidth(0);
+		coluna.setMaxWidth(0);
+		coluna.setPreferredWidth(0);
+	}
+	
+	private void registrarSaida(int idViatura) {
+		Usuario logado = UsuarioController.getUsuarioLogado();
+		if (logado == null) {
+			JOptionPane.showMessageDialog(this, "Nenhum usuário logado!");
+			return;
+		}
+
+		String destino = JOptionPane.showInputDialog(
+				this,
+				"Motorista: " + logado.getNome() + "\nInforme o destino da viatura:",
+				"Registrar Saída",
+				JOptionPane.QUESTION_MESSAGE);
+
+		if (destino == null) {
+			return;
+		}
+
+		if (destino.trim().isEmpty()) {
+			JOptionPane.showMessageDialog(this, "Informe um destino para registrar a saída!", "Atenção",
+					JOptionPane.WARNING_MESSAGE);
+			return;
+		}
+
+		try {
+			controller.registrarSaida(idViatura, logado.getIdUsuario(), destino.trim());
+			JOptionPane.showMessageDialog(this, "Saída registrada com sucesso!");
+			carregarTabela();
+		} catch (Exception ex) {
+			JOptionPane.showMessageDialog(this, ex.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+		}
+	}
+	
+	private void registrarRetorno(int idViatura) {
+		int opcao = JOptionPane.showConfirmDialog(
+				this,
+				"Confirmar RETORNO da viatura para a base?",
+				"Registrar Retorno",
+				JOptionPane.YES_NO_OPTION);
+
+		if (opcao == JOptionPane.YES_OPTION) {
+			try {
+				controller.registrarRetorno(idViatura);
+				JOptionPane.showMessageDialog(this, "Retorno registrado com sucesso!");
+				carregarTabela();
+			} catch (Exception ex) {
+				JOptionPane.showMessageDialog(this, ex.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+			}
+		}
+	}
+	
+	private JButton criarBotaoAcao(int linha) {
+		DefaultTableModel model = (DefaultTableModel) table.getModel();
+		int linhaModelo = table.convertRowIndexToModel(linha);
+		String status = model.getValueAt(linhaModelo, 3).toString();
+		Usuario logado = UsuarioController.getUsuarioLogado();
+		JButton botao = new JButton();
+		
+		if ("Na Base".equalsIgnoreCase(status)) {
+			botao.setText("Saída");
+			botao.setEnabled(true);
+		} else if ("Em Rota".equalsIgnoreCase(status)) {
+			botao.setText("Retorno");
+			int idMotorista = (int) model.getValueAt(linhaModelo, 5);
+			boolean podeDevolver = logado != null && (idMotorista == logado.getIdUsuario() || "Admin".equalsIgnoreCase(logado.getRole()));
+			botao.setEnabled(podeDevolver);
+		} else {
+			botao.setText("Bloqueado");
+			botao.setEnabled(false);
+		}
+		return botao;
+	}
+	
+	private class BotaoRenderer implements TableCellRenderer {
+		@Override
+		public Component getTableCellRendererComponent(JTable tabela, Object valor, boolean selecionado,
+				boolean foco, int linha, int coluna) {
+			return criarBotaoAcao(linha);
+		}
+	}
+	
+	private class BotaoEditor extends AbstractCellEditor implements TableCellEditor {
+		private static final long serialVersionUID = 1L;
+		private JButton botao;
+		private int idViatura;
+		private String status;
+
+		public BotaoEditor() {
+			botao = new JButton();
+			botao.addActionListener(e -> {
+				fireEditingStopped();
+				if ("Na Base".equalsIgnoreCase(status)) {
+					registrarSaida(idViatura);
+				} else if ("Em Rota".equalsIgnoreCase(status)) {
+					registrarRetorno(idViatura);
+				}
+			});
+		}
+
+		@Override
+		public Component getTableCellEditorComponent(JTable tabela, Object valor, boolean selecionado,
+				int linha, int coluna) {
+			DefaultTableModel model = (DefaultTableModel) tabela.getModel();
+			int linhaModelo = tabela.convertRowIndexToModel(linha);
+			idViatura = (int) model.getValueAt(linhaModelo, 0);
+			status = model.getValueAt(linhaModelo, 3).toString();
+
+			JButton botaoConfigurado = criarBotaoAcao(linha);
+			botao.setText(botaoConfigurado.getText());
+			botao.setEnabled(botaoConfigurado.isEnabled());
+			return botao;
+		}
+
+		@Override
+		public Object getCellEditorValue() {
+			return botao.getText();
 		}
 	}
 }
