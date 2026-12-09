@@ -2,15 +2,13 @@ package view;
 
 import javax.swing.*;
 import javax.swing.table.*;
-
-import data.ConexaoBanco;
-
 import java.awt.*;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import data.ConexaoBanco;
 
 public class BotaoAcaoEditor extends AbstractCellEditor implements TableCellRenderer, TableCellEditor {
 	
@@ -25,10 +23,10 @@ public class BotaoAcaoEditor extends AbstractCellEditor implements TableCellRend
 		RegistrarSaidaButton = new JButton("Registrar saída");
 		RegistroSaidaLabel = new JLabel("Saída registrada");
 		RegistrarSaidaButton.addActionListener(e -> {
-			int Confirmacao = JOptionPane.showConfirmDialog(null, "Confirmar registro de saída", "Confirmar saída", JOptionPane.YES_NO_CANCEL_OPTION);
+			int Confirmacao = JOptionPane.showConfirmDialog(null, "Confirmar registro de saída", "Confirmar saída", JOptionPane.YES_NO_OPTION);
 			if (Confirmacao == JOptionPane.YES_OPTION) {
 				DefaultTableModel Modelo = (DefaultTableModel)TabelaRegistrosTable.getModel();
-				int IdVisita = (int)Modelo.getValueAt(LinhaSelecionada, 7);
+				int IdVisita = (int)Modelo.getValueAt(LinhaSelecionada, 8);
 				LocalDateTime Agora = LocalDateTime.now();
 				String HoraSaida = Agora.toLocalTime().format(DateTimeFormatter.ofPattern("HH:mm:ss"));
 				
@@ -43,8 +41,8 @@ public class BotaoAcaoEditor extends AbstractCellEditor implements TableCellRend
 					conexao.close();
 					
 					if (Resultado > 0) {
-						Modelo.setValueAt(HoraSaida, LinhaSelecionada, 5);
-						Modelo.setValueAt("Saída registrada", LinhaSelecionada, 6);
+						Modelo.setValueAt(HoraSaida, LinhaSelecionada, 6);
+						Modelo.setValueAt("Saída registrada", LinhaSelecionada, 7);
 						EstadoAcao = "Saída registrada";
 					} else {
 						JOptionPane.showMessageDialog(null, "Registro não encontrado no banco de dados.");
