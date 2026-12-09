@@ -7,6 +7,7 @@ import javax.swing.table.DefaultTableModel;
 
 import controller.VisaoGeralController;
 import exception.VisaoGeralException;
+import model.AtividadeRecente;
 import model.ResumoVisaoGeral;
 
 import javax.swing.JLabel;
@@ -15,6 +16,8 @@ import javax.swing.SwingConstants;
 import java.awt.Font;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
 
 import javax.swing.JButton;
 import java.awt.Color;
@@ -114,10 +117,12 @@ public class VisaoGeralPanel extends JPanel {
 			@Override
 			public void componentShown(ComponentEvent e) {
 				atualizarCards();
+				carregarTabela();
 			}
 		});
 
 		atualizarCards();
+		carregarTabela();
 	}
 	
 	public void atualizarCards() {
@@ -126,6 +131,23 @@ public class VisaoGeralPanel extends JPanel {
 			lblSalasOcupadas.setText(resumo.getSalasOcupadas() + " / " + resumo.getTotalSalas());
 			lblViaturasEmRota.setText(resumo.getViaturasEmRota() + " / " + resumo.getTotalViaturas());
 			lblPessoasNoPredio.setText(String.valueOf(resumo.getPessoasNoPredio()));
+		} catch (VisaoGeralException ex) {
+			JOptionPane.showMessageDialog(this, ex.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+		}
+	}
+	
+	public void carregarTabela() {
+		try {
+			DefaultTableModel modelo = (DefaultTableModel) tableVisaoGeral.getModel();
+			modelo.setRowCount(0);
+			
+			DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+			List<AtividadeRecente> atividades = visaoGeralController.listarAtividadesRecentes();
+			
+			for (AtividadeRecente atividade : atividades) {
+				String dataFormatada = (atividade.getDataHora() != null) ? atividade.getDataHora().format(formato) : "-";
+				modelo.addRow(new Object[] { dataFormatada, atividade.getDescricao() });
+			}
 		} catch (VisaoGeralException ex) {
 			JOptionPane.showMessageDialog(this, ex.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
 		}
