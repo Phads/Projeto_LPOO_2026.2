@@ -2,6 +2,8 @@ package view;
 
 import java.awt.EventQueue;
 import java.awt.CardLayout;
+
+import javax.swing.JButton; 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JOptionPane;
@@ -22,6 +24,8 @@ public class AppFrame extends JFrame {
 	private JPanel contentPane;
 	private Usuario usuarioLogado;
 	private MenuChavesPanel menuChavesPanel;
+	private LoginPanel loginPanel;
+	private JButton botaoLogout; 
 	
 
 	/**
@@ -50,6 +54,30 @@ public class AppFrame extends JFrame {
 		
 		JMenuBar menuBar = new JMenuBar();
 		setJMenuBar(menuBar);
+		botaoLogout = new JButton("Sair");
+		botaoLogout.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+		botaoLogout.setVisible(false); 
+		botaoLogout.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				int confirmar = JOptionPane.showConfirmDialog(
+						AppFrame.this,
+						"Deseja sair do sistema?",
+						"Confirmar fazer logout",
+						JOptionPane.YES_NO_OPTION,
+						JOptionPane.QUESTION_MESSAGE
+				);
+				
+				if (confirmar == JOptionPane.YES_OPTION) {
+					setUsuarioLogado(null);
+					if (loginPanel != null) {
+						loginPanel.limparCredenciais(); 
+					}
+					navWindow("name_loginPanel");
+				}
+				
+			}
+		});
+		menuBar.add(botaoLogout);
 		
 		JMenuItem mntmNewMenuItem_5 = new JMenuItem("Visão Geral");
 		mntmNewMenuItem_5.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
@@ -110,7 +138,7 @@ public class AppFrame extends JFrame {
 		setContentPane(contentPane);
 		contentPane.setLayout(new CardLayout(0, 0));
 		
-		LoginPanel loginPanel = new LoginPanel(this);
+		loginPanel = new LoginPanel(this); 
 		contentPane.add(loginPanel, "name_loginPanel");
 		loginPanel.setLayout(null);
 		
@@ -157,11 +185,20 @@ public class AppFrame extends JFrame {
 	
 	public void setUsuarioLogado(Usuario usuario) {
 	    this.usuarioLogado = usuario;
+	    
+	    if (botaoLogout != null) {
+	    	botaoLogout.setVisible(usuario != null);
+	    }
+	    
 	    if (menuChavesPanel != null) {
 	        contentPane.remove(menuChavesPanel);
+	        menuChavesPanel = null;
 	    }
+	    
+	    if (usuario != null) { 
 	    menuChavesPanel = new MenuChavesPanel(usuario);
 	    contentPane.add(menuChavesPanel, "name_menuChavesPanel");
+	    }
 	    contentPane.revalidate();
 	    contentPane.repaint();
 	}

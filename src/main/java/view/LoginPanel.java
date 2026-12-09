@@ -88,4 +88,10 @@ public class LoginPanel extends JPanel {
 		add(passwordField);
 
 	}
+	
+	public void limparCredenciais() {
+		txtOpa.setText("");
+		passwordField.setText("");
+		txtOpa.requestFocusInWindow();
+	}
 }
