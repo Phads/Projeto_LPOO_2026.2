@@ -1,0 +1,35 @@
+package view;
+
+import javax.swing.JTable;
+import javax.swing.JScrollPane;
+import javax.swing.table.DefaultTableModel;
+import java.awt.Font;
+
+public class TabelaPortaria {
+
+	private JTable TabelaRegistrosPortariaTable;
+	private JScrollPane TabelaPortariaScrollPane;
+
+	public TabelaPortaria() {
+
+		TabelaPortariaScrollPane = new JScrollPane();
+		TabelaPortariaScrollPane.setBounds(10, 264, 1250, 294);
+		TabelaRegistrosPortariaTable = new JTable();
+		TabelaRegistrosPortariaTable.setFont(new Font("Arial", Font.PLAIN, 12));
+		TabelaRegistrosPortariaTable.setModel(new DefaultTableModel(new Object[][] {}, new String[] { "Nome/Empresa",
+				"Veículo/Placa", "Tipo", "Documento", "Destino", "Hora entrada", "Hora saída", "Ação", "ID" }));
+
+		TabelaPortariaScrollPane.setViewportView(TabelaRegistrosPortariaTable);
+		TabelaRegistrosPortariaTable.getColumnModel().getColumn(7).setCellRenderer(new BotaoAcaoEditor());
+		TabelaRegistrosPortariaTable.getColumnModel().getColumn(7).setCellEditor(new BotaoAcaoEditor());
+		TabelaRegistrosPortariaTable.removeColumn(TabelaRegistrosPortariaTable.getColumnModel().getColumn(8));
+	}
+
+	public JScrollPane getTabelaPortariaScrollPane() {
+		return TabelaPortariaScrollPane;
+	}
+
+	public JTable getTabelaRegistrosPortariaTable() {
+		return TabelaRegistrosPortariaTable;
+	}
+}
