@@ -88,6 +88,7 @@ CREATE TABLE `solicitacao_viatura` (
   `fk_solic_Usuario` int(11) NOT NULL,
   `Hora_retirada` datetime NOT NULL,
   `Hora_devolucao` datetime DEFAULT NULL,
+  `Destino` varchar(150) DEFAULT NULL,
   PRIMARY KEY (`idSolicitacao_viatura`),
   KEY `idViatura_idx` (`fk_solic_Viatura`),
   KEY `idUsuario_idx` (`fk_solic_Usuario`),
