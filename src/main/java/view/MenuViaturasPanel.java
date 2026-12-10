@@ -10,6 +10,7 @@ import javax.swing.JPanel;
 import javax.swing.GroupLayout;
 import javax.swing.GroupLayout.Alignment;
 import javax.swing.JButton;
+import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
@@ -21,6 +22,7 @@ import controller.ViaturaController;
 import exception.ViaturaException;
 import model.Usuario;
 import model.Viatura;
+import relatorio.RelatorioViaturas;
 
 import java.awt.SystemColor;
 import java.awt.event.ActionListener;
@@ -76,6 +78,26 @@ public class MenuViaturasPanel extends JPanel {
 		JButton btnPDF = new JButton("Relatório de Frota (PDF)");
 		btnPDF.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		btnPDF.setFont(new Font("Arial", Font.PLAIN, 14));
+		 btnPDF.addActionListener(e -> {
+	            JFileChooser seletor = new JFileChooser();
+	            seletor.setDialogTitle("Salvar relatório PDF");
+	            seletor.setSelectedFile(new java.io.File("Relatorio_Viaturas.pdf"));
+
+	           int opcao = seletor.showSaveDialog(this);
+	            if (opcao == JFileChooser.APPROVE_OPTION) {
+	                String caminho = seletor.getSelectedFile().getAbsolutePath();
+	                if (!caminho.toLowerCase().endsWith(".pdf")) {
+	                    caminho += ".pdf";
+	                }
+	                try {
+	                    List<Viatura> solicitacoes = controller.listarViaturas();
+	                    RelatorioViaturas.gerarPDF(solicitacoes, caminho);
+	                    JOptionPane.showMessageDialog(this, "Relatório PDF gerado com sucesso!");
+	                } catch (Exception ex) {
+	                    JOptionPane.showMessageDialog(this,"Erro ao gerar relatório: " + ex.getMessage(),"Erro",JOptionPane.ERROR_MESSAGE);
+	                }
+	            }
+	        });
 
 		JScrollPane scrollPane = new JScrollPane();
 
