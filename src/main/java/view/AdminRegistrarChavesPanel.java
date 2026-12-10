@@ -21,6 +21,7 @@ import javax.swing.JComboBox;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
 import java.awt.Font;
+import java.awt.Cursor;
 
 public class AdminRegistrarChavesPanel extends JPanel {
 
@@ -47,7 +48,8 @@ public class AdminRegistrarChavesPanel extends JPanel {
 		
 		
 		JLabel JLabelNomeChave = new JLabel("Nome da Chave:");
-		JLabelNomeChave.setBounds(218, 36, 97, 14);
+		JLabelNomeChave.setFont(new Font("Tahoma", Font.PLAIN, 12));
+		JLabelNomeChave.setBounds(10, 39, 97, 14);
 		add(JLabelNomeChave);
 		
 		campoNomeChave = new JTextField();
@@ -58,7 +60,7 @@ public class AdminRegistrarChavesPanel extends JPanel {
 		});
 		campoNomeChave.setToolTipText("");
 		campoNomeChave.setColumns(10);
-		campoNomeChave.setBounds(325, 33, 115, 20);
+		campoNomeChave.setBounds(117, 36, 115, 21);
 		add(campoNomeChave);
 		
 		JScrollPane scrollPane = new JScrollPane();
@@ -89,24 +91,28 @@ public class AdminRegistrarChavesPanel extends JPanel {
 		        table.getColumnModel().getColumn(0).setPreferredWidth(0);
 		
 		JLabel JLabelSetor_1 = new JLabel("Setor:");
-		JLabelSetor_1.setBounds(480, 36, 51, 14);
+		JLabelSetor_1.setFont(new Font("Tahoma", Font.PLAIN, 12));
+		JLabelSetor_1.setBounds(272, 39, 51, 14);
 		add(JLabelSetor_1);
 		
 		JLabel JLabelStatusNoSistema = new JLabel("Status:");
-		JLabelStatusNoSistema.setBounds(677, 36, 51, 14);
+		JLabelStatusNoSistema.setFont(new Font("Tahoma", Font.PLAIN, 12));
+		JLabelStatusNoSistema.setBounds(469, 39, 51, 14);
 		add(JLabelStatusNoSistema);
 		
 	     comboBoxStatusChaves = new JComboBox<>();
 		comboBoxStatusChaves.setModel(new DefaultComboBoxModel<>(new String[] {"Disponivel"}));
-		comboBoxStatusChaves.setBounds(724, 32, 113, 22);
+		comboBoxStatusChaves.setBounds(516, 36, 113, 21);
 		add(comboBoxStatusChaves);
 		
 		comboBoxSetor = new JComboBox<>();
 		comboBoxSetor.setModel(new DefaultComboBoxModel<>(new String[] {"Engenharia", "Tecnologia", "Monitoramento", "Estoque", "Sala de Reuniões", "Auditorio", "Gabinete"}));
-		comboBoxSetor.setBounds(541, 32, 115, 22);
+		comboBoxSetor.setBounds(333, 36, 115, 21);
 		add(comboBoxSetor);
 		
 		JButton btnEditarChave = new JButton("Editar Chave");
+		btnEditarChave.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnEditarChave.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		btnEditarChave.addActionListener(new ActionListener() {
 		    public void actionPerformed(ActionEvent e) {
 		        int linhaSelecionada = table.getSelectedRow();
@@ -130,12 +136,14 @@ public class AdminRegistrarChavesPanel extends JPanel {
 		    }
 		});
 		
-		btnEditarChave.setBounds(159, 78, 110, 23);
+		btnEditarChave.setBounds(159, 78, 131, 36);
 		add(btnEditarChave);
 		
 		JButton btnSalvarRegistro = new JButton("Salvar Registro");
+		btnSalvarRegistro.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnSalvarRegistro.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		 btnSalvarRegistro.addActionListener(e -> cadastrarChave());
-		 btnSalvarRegistro.setBounds(10, 78, 121, 23);
+		 btnSalvarRegistro.setBounds(10, 78, 139, 36);
 		add(btnSalvarRegistro);
 		addComponentListener(new ComponentAdapter() {
 		    @Override

@@ -34,6 +34,7 @@ import java.time.format.DateTimeFormatter;
 import javax.swing.AbstractCellEditor;
 import javax.swing.table.TableCellEditor;
 import javax.swing.table.TableCellRenderer;
+import java.awt.Cursor;
 
 public class MenuViaturasPanel extends JPanel {
 
@@ -47,6 +48,7 @@ public class MenuViaturasPanel extends JPanel {
 		setBackground(new Color(227, 227, 227));
 
 		JButton btnReportar = new JButton("Cadastrar Manutenção");
+		btnReportar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		btnReportar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				int linhaSelecionada = table.getSelectedRow();
@@ -72,6 +74,7 @@ public class MenuViaturasPanel extends JPanel {
 		btnReportar.setFont(new Font("Arial", Font.PLAIN, 14));
 
 		JButton btnPDF = new JButton("Relatório de Frota (PDF)");
+		btnPDF.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		btnPDF.setFont(new Font("Arial", Font.PLAIN, 14));
 
 		JScrollPane scrollPane = new JScrollPane();

@@ -31,6 +31,7 @@ import relatorio.RelatorioManutencao;
 import relatorio.RelatorioUsuarios;
 
 import java.awt.Font;
+import java.awt.Cursor;
 
 public class ManutencaoViaturasPanel extends JPanel {
 
@@ -83,11 +84,13 @@ public class ManutencaoViaturasPanel extends JPanel {
 		txtOficina.setColumns(10);
 
 		txtDescricao = new JTextField();
-		txtDescricao.setBounds(836, 43, 243, 19);
+		txtDescricao.setBounds(830, 43, 243, 19);
 		add(txtDescricao);
 		txtDescricao.setColumns(10);
 
 		JButton btnNewButton = new JButton("Enviar p/ Manutenção");
+		btnNewButton.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnNewButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		btnNewButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				try {
@@ -113,7 +116,7 @@ public class ManutencaoViaturasPanel extends JPanel {
 				}
 			}
 		});
-		btnNewButton.setBounds(1110, 42, 160, 20);
+		btnNewButton.setBounds(1083, 32, 181, 36);
 		add(btnNewButton);
 
 		JLabel lblNewLabel_3 = new JLabel("Motivo / Serviço:");
@@ -130,6 +133,8 @@ public class ManutencaoViaturasPanel extends JPanel {
 		scrollPane.setViewportView(table);
 
 		JButton btnNewButton_2 = new JButton("Concluir Manutenção");
+		btnNewButton_2.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+		btnNewButton_2.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnNewButton_2.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				int linhaSelecionada = table.getSelectedRow();
@@ -161,10 +166,12 @@ public class ManutencaoViaturasPanel extends JPanel {
 
 			}
 		});
-		btnNewButton_2.setBounds(10, 78, 160, 20);
+		btnNewButton_2.setBounds(10, 73, 192, 36);
 		add(btnNewButton_2);
 
 		JButton btnNewButton_2_1 = new JButton("Gerar Relatório");
+		btnNewButton_2_1.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+		btnNewButton_2_1.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnNewButton_2_1.addActionListener(e -> {
 	            JFileChooser seletor = new JFileChooser();
 	            seletor.setDialogTitle("Salvar relatório PDF");
@@ -187,7 +194,7 @@ public class ManutencaoViaturasPanel extends JPanel {
 	        });
 			
 	
-		btnNewButton_2_1.setBounds(187, 78, 128, 20);
+		btnNewButton_2_1.setBounds(225, 73, 128, 36);
 		add(btnNewButton_2_1);
 
 		addComponentListener(new ComponentAdapter() {

@@ -33,6 +33,8 @@ import model.Manutencao;
 import model.Usuario;
 import relatorio.RelatorioManutencao;
 import relatorio.RelatorioUsuarios;
+import java.awt.Cursor;
+import java.awt.Font;
 
 
 public class AdminUsuariosPermi extends JPanel {
@@ -62,6 +64,7 @@ public class AdminUsuariosPermi extends JPanel {
 
 		JPanel panelEsquerda = new JPanel(new FlowLayout(FlowLayout.LEFT, 5, 5));
 		JButton button = new JButton("Novo Usuário");
+		button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		button.addActionListener(new ActionListener() {
 	public void actionPerformed(ActionEvent arg0) {
 				FormCadastrarNovoUsuarioDialog dialogCadastrarUsuario = new FormCadastrarNovoUsuarioDialog();
@@ -73,6 +76,7 @@ public class AdminUsuariosPermi extends JPanel {
 		});
 		panelEsquerda.add(button);
 		JButton button_1 = new JButton("Editar");
+		button_1.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		button_1.addActionListener(new ActionListener() {
 	public void actionPerformed(ActionEvent arg0) {
 				int linha = tableUsuarios.getSelectedRow();
@@ -98,6 +102,7 @@ public class AdminUsuariosPermi extends JPanel {
 		});
 		panelEsquerda.add(button_1);
 		JButton btnExcluir = new JButton("Excluir"); 
+		btnExcluir.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		panelEsquerda.add(btnExcluir);
 
 		btnExcluir.addActionListener(new ActionListener() {
@@ -196,6 +201,8 @@ public class AdminUsuariosPermi extends JPanel {
 		panel_2.add(lblNewLabel);
 		
 		JButton Button_usuariosPermissoes = new JButton("Usuários e permissões");
+		Button_usuariosPermissoes.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		Button_usuariosPermissoes.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		Button_usuariosPermissoes.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				adminRegistrarChavesPanel.setVisible(false);
@@ -206,10 +213,12 @@ public class AdminUsuariosPermi extends JPanel {
 		        panel.repaint();
 			}
 		});
-		Button_usuariosPermissoes.setBounds(10, 28, 200, 20);
+		Button_usuariosPermissoes.setBounds(10, 28, 200, 34);
 		panel_2.add(Button_usuariosPermissoes);
 		
 		JButton btnNewButton_7 = new JButton("Cadastro de Chaves");
+		btnNewButton_7.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnNewButton_7.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		btnNewButton_7.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				panel_1.setVisible(false);
@@ -220,10 +229,12 @@ public class AdminUsuariosPermi extends JPanel {
 		        panel.repaint();
 			}
 		});
-		btnNewButton_7.setBounds(10, 58, 200, 20);
+		btnNewButton_7.setBounds(10, 79, 200, 34);
 		panel_2.add(btnNewButton_7);
 		
 		JButton btnNewButton_8 = new JButton("Cadastro de Viaturas");
+		btnNewButton_8.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnNewButton_8.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		btnNewButton_8.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				panel_1.setVisible(false);
@@ -234,7 +245,7 @@ public class AdminUsuariosPermi extends JPanel {
 		        panel.repaint();
 			}
 		});
-		btnNewButton_8.setBounds(10, 88, 200, 20);
+		btnNewButton_8.setBounds(10, 129, 200, 34);
 		panel_2.add(btnNewButton_8);
 		tableUsuarios.getTableHeader().setReorderingAllowed(false);
 		tableUsuarios.getTableHeader().setPreferredSize(new Dimension(0, 32));
