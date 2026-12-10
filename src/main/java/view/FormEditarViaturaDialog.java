@@ -87,9 +87,22 @@ public class FormEditarViaturaDialog extends JDialog {
 		salvarButton.setActionCommand("OK");
 		salvarButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				String placa = txtPlaca.getText().trim().toUpperCase();
+		    	
+		    	if (!placaValida(placa)) {
+		    		JOptionPane.showMessageDialog(
+		    				FormEditarViaturaDialog.this,
+		    				"Placa inválida use o padrão antigo (ABC-1234) ou Mercosul (ABC1D23).",
+		    				"Placa inválida ",
+		    				JOptionPane.WARNING_MESSAGE
+		    		);
+		    		txtPlaca.requestFocus();
+		    		return;
+		    	}
+				
 				try {
 					FormEditarViaturaDialog.this.viatura.setVeiculo(txtNome.getText().trim());
-					FormEditarViaturaDialog.this.viatura.setPlaca(txtPlaca.getText().trim());
+					FormEditarViaturaDialog.this.viatura.setPlaca(placa.replace("-", ""));
 					FormEditarViaturaDialog.this.viatura.setStatus(comboBox.getSelectedItem().toString());
 
 					controller.atualizarViatura(FormEditarViaturaDialog.this.viatura);
@@ -113,4 +126,12 @@ public class FormEditarViaturaDialog extends JDialog {
 		});
 		buttonPane.add(cancelButton);
 	}
+	
+	private boolean placaValida (String placa) {
+    	if (placa == null) {
+    		return false;
+    	}
+    	String placaLimpa = placa.trim().toUpperCase();
+    	return placaLimpa.matches("^([A-Z]{3}-?[0-9]{4}|[A-Z]{3}[0-9][A-Z][0-9]{2})$");
+    }
 }

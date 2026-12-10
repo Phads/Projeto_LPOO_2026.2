@@ -110,18 +110,30 @@ public class CadastroViaturaPanel extends JPanel {
 		scrollPane.setViewportView(table);
 		btnSalvar.addActionListener(new ActionListener() {
 		    public void actionPerformed(ActionEvent e) {
+		    	String placa = txtPlaca.getText().trim().toUpperCase();
+		    	String modelo = txtModelo.getText().trim();
+		    	
+		    	if (!placaValida(placa)) {
+		    		JOptionPane.showMessageDialog(
+		    				CadastroViaturaPanel.this,
+		    				"Placa inválida use o padrão antigo (ABC-1234) ou Mercosul (ABC1D23).",
+		    				"Placa inválida ",
+		    				JOptionPane.WARNING_MESSAGE
+		    		);
+		    		txtPlaca.requestFocus();
+		    		return;
+		    	}
+		    	
 		        try {
 		            Viatura viatura = new Viatura();
-		            viatura.setVeiculo(txtModelo.getText().trim());
-		            viatura.setPlaca(txtPlaca.getText().trim());
+		            viatura.setVeiculo(modelo);
+		            viatura.setPlaca(placa.replace("-", ""));
 		            viatura.setStatus(cbStatus.getSelectedItem().toString());
 
 		            controller.cadastrarViatura(viatura);
 
 		            JOptionPane.showMessageDialog(CadastroViaturaPanel.this, "Viatura cadastrada com sucesso!");
-		            txtModelo.setText("");
-		            txtPlaca.setText("");
-		            cbStatus.setSelectedIndex(0);
+		            LimparCampos();
 		            carregarTabela();
 		        } catch (ViaturaException ex) {
 		            JOptionPane.showMessageDialog(CadastroViaturaPanel.this, ex.getMessage());
@@ -185,5 +197,13 @@ public class CadastroViaturaPanel extends JPanel {
                 viaturas.getStatus()
             });
         }
+    }
+    
+    private boolean placaValida (String placa) {
+    	if (placa == null) {
+    		return false;
+    	}
+    	String placaLimpa = placa.trim().toUpperCase();
+    	return placaLimpa.matches("^([A-Z]{3}-?[0-9]{4}|[A-Z]{3}[0-9][A-Z][0-9]{2})$");
     }
 }
