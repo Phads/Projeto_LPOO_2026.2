@@ -16,6 +16,9 @@ public class ViaturaController {
 	public void cadastrarViatura(Viatura viatura) {
 		validarViatura(viatura);
 		validarStatus(viatura.getStatus());
+		if (viatura.getStatus() == null || viatura.getStatus().trim().isEmpty()) {
+		    viatura.setStatus("Na Base");
+		}
 		repository.cadastrarViatura(viatura);
 	}
 	
@@ -55,7 +58,7 @@ public class ViaturaController {
     }
 	
 	private void validarStatus(String status) {
-		if(!status.equals("Na Base") && !status.equals("Em rota") && !status.equals("Manutenção")) {
+		if(!status.equalsIgnoreCase("Na Base") && !status.equalsIgnoreCase("Em rota") && !status.equalsIgnoreCase("Manutenção")) {
 			throw new ViaturaException("Status da viatura inválido!");
 		}
 	}

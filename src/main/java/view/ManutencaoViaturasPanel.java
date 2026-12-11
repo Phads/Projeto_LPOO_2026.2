@@ -23,15 +23,13 @@ import controller.ManutencaoController;
 import controller.ViaturaController;
 import exception.ManutencaoException;
 import model.Manutencao;
-import model.SolicitacaoChave;
-import model.Usuario;
 import model.Viatura;
-import relatorio.RelatorioChaves;
 import relatorio.RelatorioManutencao;
-import relatorio.RelatorioUsuarios;
 
 import java.awt.Font;
 import java.awt.Cursor;
+import java.awt.Color;
+import javax.swing.SwingConstants;
 
 public class ManutencaoViaturasPanel extends JPanel {
 
@@ -53,38 +51,42 @@ public class ManutencaoViaturasPanel extends JPanel {
 		setLayout(null);
 
 		JLabel lblNewLabel = new JLabel("Registrar Viatura em Manutenção");
-		lblNewLabel.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		lblNewLabel.setBounds(10, 11, 217, 21);
+		lblNewLabel.setHorizontalAlignment(SwingConstants.CENTER);
+		lblNewLabel.setFont(new Font("Tahoma", Font.BOLD, 14));
+		lblNewLabel.setBounds(10, 0, 826, 21);
 		add(lblNewLabel);
 
 		JLabel lblNewLabel_1 = new JLabel("Viatuaras:");
-		lblNewLabel_1.setBounds(10, 46, 67, 12);
+		lblNewLabel_1.setFont(new Font("Tahoma", Font.PLAIN, 13));
+		lblNewLabel_1.setBounds(10, 41, 67, 12);
 		add(lblNewLabel_1);
 
 		cbViaturas = new JComboBox<>();
-		cbViaturas.setBounds(76, 43, 161, 20);
+		cbViaturas.setBounds(76, 38, 161, 25);
 		add(cbViaturas);
 
 		cbTipo = new JComboBox<>();
 		cbTipo.setModel(new DefaultComboBoxModel<>(new String[] { "Preventiva", "Corretiva", "Sinistro", "Reparo" }));
-		cbTipo.setBounds(303, 42, 119, 20);
+		cbTipo.setBounds(76, 76, 161, 29);
 		add(cbTipo);
 
 		JLabel lblNewLabel_1_1 = new JLabel("Tipo:");
-		lblNewLabel_1_1.setBounds(272, 46, 46, 12);
+		lblNewLabel_1_1.setFont(new Font("Tahoma", Font.PLAIN, 13));
+		lblNewLabel_1_1.setBounds(10, 83, 46, 12);
 		add(lblNewLabel_1_1);
 
-		JLabel lblNewLabel_2 = new JLabel("Oficinal / Locadora:");
-		lblNewLabel_2.setBounds(443, 46, 119, 12);
+		JLabel lblNewLabel_2 = new JLabel("Nome da Oficina:");
+		lblNewLabel_2.setFont(new Font("Tahoma", Font.PLAIN, 13));
+		lblNewLabel_2.setBounds(272, 43, 119, 12);
 		add(lblNewLabel_2);
 
 		txtOficina = new JTextField();
-		txtOficina.setBounds(562, 43, 145, 19);
+		txtOficina.setBounds(378, 37, 243, 26);
 		add(txtOficina);
 		txtOficina.setColumns(10);
 
 		txtDescricao = new JTextField();
-		txtDescricao.setBounds(830, 43, 243, 19);
+		txtDescricao.setBounds(378, 79, 243, 26);
 		add(txtDescricao);
 		txtDescricao.setColumns(10);
 
@@ -95,6 +97,14 @@ public class ManutencaoViaturasPanel extends JPanel {
 			public void actionPerformed(ActionEvent e) {
 				try {
 					Viatura viaturaSelecionada = (Viatura) cbViaturas.getSelectedItem();
+					if (viaturaSelecionada == null || viaturaSelecionada.getPlaca() == null) {
+					    JOptionPane.showMessageDialog(ManutencaoViaturasPanel.this, "Selecione uma viatura válida.", "Aviso", JOptionPane.WARNING_MESSAGE);
+					    return;
+					}
+					if (viaturaSelecionada.getStatus() == null) {
+						JOptionPane.showMessageDialog(ManutencaoViaturasPanel.this, "Selecine uma viatura com status válido.", "Aviso", JOptionPane.WARNING_MESSAGE);
+					    return;
+					}
 					String tipo = cbTipo.getSelectedItem().toString();
 					String oficina = txtOficina.getText();
 					String descricao = txtDescricao.getText();
@@ -116,11 +126,12 @@ public class ManutencaoViaturasPanel extends JPanel {
 				}
 			}
 		});
-		btnNewButton.setBounds(1083, 32, 181, 36);
+		btnNewButton.setBounds(647, 47, 192, 36);
 		add(btnNewButton);
 
 		JLabel lblNewLabel_3 = new JLabel("Motivo / Serviço:");
-		lblNewLabel_3.setBounds(731, 46, 105, 12);
+		lblNewLabel_3.setFont(new Font("Tahoma", Font.PLAIN, 13));
+		lblNewLabel_3.setBounds(272, 85, 105, 12);
 		add(lblNewLabel_3);
 
 		JScrollPane scrollPane = new JScrollPane();
@@ -166,7 +177,7 @@ public class ManutencaoViaturasPanel extends JPanel {
 
 			}
 		});
-		btnNewButton_2.setBounds(10, 73, 192, 36);
+		btnNewButton_2.setBounds(877, 47, 192, 36);
 		add(btnNewButton_2);
 
 		JButton btnNewButton_2_1 = new JButton("Gerar Relatório");
@@ -194,8 +205,19 @@ public class ManutencaoViaturasPanel extends JPanel {
 	        });
 			
 	
-		btnNewButton_2_1.setBounds(225, 73, 128, 36);
+		btnNewButton_2_1.setBounds(1079, 47, 192, 36);
 		add(btnNewButton_2_1);
+		
+		JPanel panel = new JPanel();
+		panel.setBackground(new Color(0, 0, 0));
+		panel.setBounds(856, 0, 3, 119);
+		add(panel);
+		
+		JLabel lblNewLabel_4 = new JLabel("Concluir Manutenção Ou Gerar Relátorio");
+		lblNewLabel_4.setHorizontalAlignment(SwingConstants.CENTER);
+		lblNewLabel_4.setFont(new Font("Tahoma", Font.BOLD, 15));
+		lblNewLabel_4.setBounds(877, 3, 393, 14);
+		add(lblNewLabel_4);
 
 		addComponentListener(new ComponentAdapter() {
 			@Override
@@ -213,6 +235,20 @@ public class ManutencaoViaturasPanel extends JPanel {
 	private void carregarViaturas() {
 		cbViaturas.removeAllItems();
 		List<Viatura> viaturas = viaturaController.listarViaturas();
+		
+		if (viaturas == null || viaturas.isEmpty()) {
+			Viatura placeholder  = new Viatura();
+			placeholder.setPlaca("Nehuma viatura cadastrada");
+			cbViaturas.addItem(placeholder);	
+			cbViaturas.setEnabled(false);
+			return;
+		}
+		
+		Viatura selecione = new Viatura();
+	    selecione.setVeiculo("Selecione uma viatura...");
+	    cbViaturas.addItem(selecione);
+		
+		cbViaturas.setEnabled(true);
 		for (Viatura v : viaturas) {
 			cbViaturas.addItem(v);
 		}

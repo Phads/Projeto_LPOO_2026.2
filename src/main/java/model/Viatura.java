@@ -11,10 +11,9 @@ public class Viatura {
 	private int idMotorista;
 	private String nomeMotorista;
 	private LocalDateTime horaSaida;
-	
+
 	public Viatura() {
 	}
-
 
 	public Viatura(String veiculo, String placa, String status) {
 		this.veiculo = veiculo;
@@ -57,31 +56,23 @@ public class Viatura {
 	public void setStatus(String status) {
 		this.status = status;
 	}
-	
-	@Override
-	public String toString() {
-		return veiculo + " - " + placa;
-	}
-	
+
 	public int getIdMotorista() {
 		return idMotorista;
 	}
-
 
 	public void setIdMotorista(int idMotorista) {
 		this.idMotorista = idMotorista;
 	}
 
-
 	public String getNomeMotorista() {
 		return nomeMotorista;
 	}
 
-
 	public void setNomeMotorista(String nomeMotorista) {
 		this.nomeMotorista = nomeMotorista;
 	}
-	
+
 	public String getDestino() {
 		return destino;
 	}
@@ -94,9 +85,19 @@ public class Viatura {
 		return horaSaida;
 	}
 
-
 	public void setHoraSaida(LocalDateTime horaSaida) {
 		this.horaSaida = horaSaida;
+	}
+
+	@Override
+	public String toString() {
+		if (veiculo == null || veiculo.trim().isEmpty()) {
+			return placa != null ? placa : "";
+		}
+		if (placa == null || placa.trim().isEmpty()) {
+			return veiculo;
+		}
+		return veiculo + " - " + placa;
 	}
 
 }

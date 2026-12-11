@@ -17,7 +17,10 @@ public class ManutencaoController {
 		if (viatura == null) {
 			throw new ManutencaoException("Selecione uma viatura");
 		}
-
+		if (!"Na Base".equalsIgnoreCase(viatura.getStatus())) {
+		    throw new ManutencaoException("A viatura precisa estar na base para ir para manutenção.");
+		}
+		
 		if (viatura.getStatus().equalsIgnoreCase("Manutenção")) {
 			throw new ManutencaoException("Esta viatura já esta em manunteção!");
 		}
