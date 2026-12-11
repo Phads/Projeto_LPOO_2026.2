@@ -10,7 +10,7 @@ import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import data.ConexaoBanco;
 
-public class BotaoAcaoEditor extends AbstractCellEditor implements TableCellRenderer, TableCellEditor {
+public class BotaoRegistrarSaidaPortaria extends AbstractCellEditor implements TableCellRenderer, TableCellEditor {
 	
 	private static final long serialVersionUID = 1L;
 	private JButton RegistrarSaidaButton;
@@ -19,7 +19,7 @@ public class BotaoAcaoEditor extends AbstractCellEditor implements TableCellRend
 	private JTable TabelaRegistrosTable;
 	private String EstadoAcao;
 	
-	public BotaoAcaoEditor() {
+	public BotaoRegistrarSaidaPortaria() {
 		RegistrarSaidaButton = new JButton("Registrar saída");
 		RegistroSaidaLabel = new JLabel("Saída registrada");
 		RegistrarSaidaButton.addActionListener(e -> {

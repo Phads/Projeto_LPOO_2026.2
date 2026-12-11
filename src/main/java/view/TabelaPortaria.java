@@ -20,8 +20,8 @@ public class TabelaPortaria {
 				"Veículo/Placa", "Tipo", "Documento", "Destino", "Hora entrada", "Hora saída", "Ação", "ID" }));
 
 		TabelaPortariaScrollPane.setViewportView(TabelaRegistrosPortariaTable);
-		TabelaRegistrosPortariaTable.getColumnModel().getColumn(7).setCellRenderer(new BotaoAcaoEditor());
-		TabelaRegistrosPortariaTable.getColumnModel().getColumn(7).setCellEditor(new BotaoAcaoEditor());
+		TabelaRegistrosPortariaTable.getColumnModel().getColumn(7).setCellRenderer(new BotaoRegistrarSaidaPortaria());
+		TabelaRegistrosPortariaTable.getColumnModel().getColumn(7).setCellEditor(new BotaoRegistrarSaidaPortaria());
 		TabelaRegistrosPortariaTable.removeColumn(TabelaRegistrosPortariaTable.getColumnModel().getColumn(8));
 	}
 

@@ -11,6 +11,8 @@ import javax.swing.JTextField;
 import javax.swing.JComboBox;
 import javax.swing.JPanel;
 import data.ConexaoBanco;
+import controller.UsuarioController;
+import model.Usuario;
 
 public class ControlePortaria {
 
@@ -91,7 +93,11 @@ public class ControlePortaria {
 		LocalDateTime Agora = LocalDateTime.now();
 		String HoraEntrada = Agora.toLocalTime().format(DateTimeFormatter.ofPattern("HH:mm:ss"));
 		int IDVisita;
-
+		Usuario UsuarioLogado = UsuarioController.getUsuarioLogado();
+		if (UsuarioLogado == null || UsuarioLogado.getIdUsuario() <= 0) {
+			JOptionPane.showMessageDialog(Janela, "Não foi possível identificar o usuário responsável pelo registro.");
+			return;
+		}
 		try {
 			String sql = "INSERT INTO visitas " + "(Nome, Documento, Tipo, Destino, Hora_entrada, fk_usuario) "
 					+ "VALUES (?, ?, ?, ?, ?, ?)";
@@ -103,7 +109,7 @@ public class ControlePortaria {
 				comando.setString(3, Tipo);
 				comando.setString(4, Destino);
 				comando.setTimestamp(5, java.sql.Timestamp.valueOf(Agora));
-				comando.setInt(6, 1);
+				comando.setInt(6, UsuarioLogado.getIdUsuario());
 				comando.executeUpdate();
 
 				try (java.sql.ResultSet resultado = comando.getGeneratedKeys()) {
