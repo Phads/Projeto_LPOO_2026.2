@@ -1,7 +1,6 @@
 package controller;
 
 import java.util.List;
-
 import exception.UsuarioException;
 import model.Usuario;
 import repository.UsuarioRepository;
@@ -21,6 +20,7 @@ public class UsuarioController {
 	public void cadastrarUsuario(Usuario usuario) {
 
 		validarUsuario(usuario);
+		usuario.setSenha(Criptografia.gerarHash(usuario.getSenha()));
 		usuarioRepository.cadastrarUsuario(usuario);
 	}
 
@@ -43,6 +43,9 @@ public class UsuarioController {
 			throw new UsuarioException("Usuário inválido para atualização.");
 		}
 		validarUsuario(usuario);
+		if (!usuario.getSenha().startsWith("$2a$")) {
+			usuario.setSenha(Criptografia.gerarHash(usuario.getSenha()));
+		}
 		usuarioRepository.atualizarUsuario(usuario);
 	}
 
@@ -65,7 +68,7 @@ public class UsuarioController {
 		if (usuario == null) {
 			throw new UsuarioException("Usuário não encontrado.");
 		}
-		if (!usuario.getSenha().equals(senha)) {
+		if (!Criptografia.verificarSenha(senha, usuario.getSenha())) {
 			throw new UsuarioException("Senha incorreta.");
 		}
 		if (!usuario.getStatus().equalsIgnoreCase("Ativo")) {
@@ -93,9 +96,8 @@ public class UsuarioController {
 			throw new UsuarioException("A senha deve possuir no mínimo 8 caracteres.");
 		}
 		if (usuario.getRole() == null
-				|| !(usuario.getRole().equalsIgnoreCase("admin") 
-						|| usuario.getRole().equalsIgnoreCase("servidor geral")
-						|| usuario.getRole().equalsIgnoreCase("motorista") 
+				|| !(usuario.getRole().equalsIgnoreCase("admin") || usuario.getRole().equalsIgnoreCase("servidor geral")
+						|| usuario.getRole().equalsIgnoreCase("motorista")
 						|| usuario.getRole().equalsIgnoreCase("recepcionista"))) {
 			throw new UsuarioException("Role inválida. Escolha: Admin, Servidor geral, Motorista ou Recepcionista.");
 		}

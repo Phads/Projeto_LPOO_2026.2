@@ -146,7 +146,7 @@ public class FormEditarUsuarioDialog extends JDialog {
 
 	    textField_1.setText(usuario.getNome());
 	    textField.setText(usuario.getLogin());
-	    passwordField.setText(usuario.getSenha());
+	    passwordField.setText("");
 
 	    comboBoxPerfil.setSelectedItem(usuario.getRole());
 	    comboBoxStatus.setSelectedItem(usuario.getStatus());
@@ -156,13 +156,14 @@ public class FormEditarUsuarioDialog extends JDialog {
 	    try {
 	        String nome = textField_1.getText();
 	        String login = textField.getText();
-	        String senha = new String(passwordField.getPassword());
+	        String senhaDigitada = new String(passwordField.getPassword()).trim();
+	        String senhaFinal = senhaDigitada.isEmpty() ? usuario.getSenha() : senhaDigitada;
 	        String perfil = comboBoxPerfil.getSelectedItem().toString();
 	        String status = comboBoxStatus.getSelectedItem().toString();
 	        Usuario usuarioAtualizado = new Usuario(
 	            nome,
 	            login,
-	            senha,
+	            senhaFinal,
 	            perfil,
 	            status
 	        );
