@@ -38,6 +38,13 @@
     		<artifactId>jbcrypt</artifactId>
     		<version>0.4</version>
 		</dependency>
+		
+		<dependency>
+          <groupId>net.sourceforge.tess4j</groupId>
+          <artifactId>tess4j</artifactId>
+           <version>5.8.0</version>
+        </dependency>
+
     </dependencies>
 
 </project>

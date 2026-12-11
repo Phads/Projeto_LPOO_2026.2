@@ -15,6 +15,8 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.awt.Cursor;
 
 
@@ -25,6 +27,7 @@ public class AppFrame extends JFrame {
 	private Usuario usuarioLogado;
 	private MenuChavesPanel menuChavesPanel;
 	private LoginPanel loginPanel;
+	private JanelaPortariaPanel janelaPortariaPanel;
 	private JButton botaoLogout; 
 	
 
@@ -49,7 +52,16 @@ public class AppFrame extends JFrame {
 	 */
 	public AppFrame() {
 		setTitle("Sistema de Logística e Controle da Defesa Civil");
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+		addWindowListener(new WindowAdapter() {
+			@Override
+			public void windowClosing(WindowEvent e) {
+				if (janelaPortariaPanel != null) {
+					janelaPortariaPanel.encerrarRecursos();
+				}
+				dispose();
+			}
+		});
 		setBounds(100, 100, 1300, 600);
 		
 		JMenuBar menuBar = new JMenuBar();
@@ -156,7 +168,7 @@ public class AppFrame extends JFrame {
 		VisaoGeralPanel visaoGeralPanel = new VisaoGeralPanel();
 		contentPane.add(visaoGeralPanel, "name_visaoGeralPanel");
 
-		JanelaPortariaPanel janelaPortariaPanel = new JanelaPortariaPanel();
+		janelaPortariaPanel = new JanelaPortariaPanel();
 		contentPane.add(janelaPortariaPanel, "name_JanelaPortariaPanel");
 		
 		ManutencaoViaturasPanel manutencaoViaturasPanel = new ManutencaoViaturasPanel();
