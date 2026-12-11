@@ -12,6 +12,10 @@ import javax.swing.JTextField;
 import javax.swing.JComboBox;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
+
+import controller.LeitorOcrPlacaController;
+import com.github.sarxos.webcam.Webcam;
 
 public class JanelaPortariaPanel extends JPanel {
 
@@ -24,6 +28,9 @@ public class JanelaPortariaPanel extends JPanel {
 	private JComboBox<String> TiposComboBox;
 	private JTextField RegistrarVeiculoText;
 	private JTextField RegistrarDestinoText;
+	
+	private Webcam webcam;
+	private LeitorOcrPlacaController leitorOcr;
 
 	/**
 	 * Create the panel.
@@ -60,13 +67,20 @@ public class JanelaPortariaPanel extends JPanel {
 		BarraSuperiorCam.add(CapturarFotoButton, java.awt.BorderLayout.EAST);
 
 		CameraPanel.add(BarraSuperiorCam, java.awt.BorderLayout.NORTH);
-
-		com.github.sarxos.webcam.Webcam webcam = com.github.sarxos.webcam.Webcam.getDefault();
+		
+		webcam = Webcam.getDefault();
+		
 		if (webcam != null) {
-			webcam.setViewSize(com.github.sarxos.webcam.WebcamResolution.QVGA.getSize());
+			webcam.setViewSize(com.github.sarxos.webcam.WebcamResolution.VGA.getSize());
 			com.github.sarxos.webcam.WebcamPanel painelVideo = new com.github.sarxos.webcam.WebcamPanel(webcam);
 			painelVideo.setMirrored(true);
 			CameraPanel.add(painelVideo, java.awt.BorderLayout.CENTER);
+			
+			leitorOcr = new LeitorOcrPlacaController(webcam, placaDetectada -> {
+				SwingUtilities.invokeLater(() -> RegistrarPlacaText.setText(placaDetectada));
+			
+			});
+			leitorOcr.iniciarLeitura();
 		} else {
 			JLabel SemCamLabel = new JLabel("[ ÁREA PLACA - Nenhuma webcam detectada ]",
 					javax.swing.SwingConstants.CENTER);
@@ -82,10 +96,20 @@ public class JanelaPortariaPanel extends JPanel {
 						java.awt.image.BufferedImage foto = webcam.getImage();
 						String nomeArquivo = "placa_" + System.currentTimeMillis() + ".png";
 						javax.imageio.ImageIO.write(foto, "PNG", new java.io.File(nomeArquivo));
+						
+						String placaLida = (leitorOcr != null) ? leitorOcr.lerPlacaDeImagem(foto) : "";
+						if (!placaLida.isEmpty()) {
+							RegistrarPlacaText.setText(placaLida);
 
-						RegistrarPlacaText.setText("ABC-1234");
-						JOptionPane.showMessageDialog(JanelaPortariaPanel.this,
-								"Foto capturada e salva como: " + nomeArquivo + "\nPlaca detectada: ABC-1234");
+						
+							JOptionPane.showMessageDialog(JanelaPortariaPanel.this,
+								"Foto capturada e salva como: " + nomeArquivo + "\nPlaca detectada: " + placaLida);
+					    } else {
+					    		JOptionPane.showMessageDialog(JanelaPortariaPanel.this,
+										"Foto capturada e salva como: " + nomeArquivo
+										+ "\nNão foi possível identificar uma placa válida.");
+					    }		
+					
 					} catch (Exception ex) {
 						JOptionPane.showMessageDialog(JanelaPortariaPanel.this, "Erro ao salvar imagem: " + ex.getMessage());
 					}
@@ -191,5 +215,14 @@ public class JanelaPortariaPanel extends JPanel {
 		RegistrarButton.setFont(new Font("Arial", Font.PLAIN, 12));
 		RegistrarButton.setBounds(864, 30, 142, 18);
 		RegistroEntradaSaidaPanel.add(RegistrarButton);
+		
+	}
+
+	public void encerrarRecursos() {
+		if (leitorOcr != null) {
+			leitorOcr.encerrar();
+		} else if (webcam != null && webcam.isOpen()) {
+			webcam.close();
+		}
 	}
 }
