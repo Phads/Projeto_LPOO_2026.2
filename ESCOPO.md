@@ -3,10 +3,12 @@
 ## 1. Integrantes
 
 -   Filipe de Oliveira Mateus
+-   Gilmar Gonçalves de faria
 -   Marcos Antonio Lima
 -   Pedro Henrique Alves da Silva
 -   Rebeca Vitória do Nascimento Silva
 -   Vinicius Freitas dos Santos
+
 
 ## 2. Nome do Sistema
 
