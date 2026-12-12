@@ -16,6 +16,7 @@ import javax.swing.SwingUtilities;
 
 import controller.LeitorOcrPlacaController;
 import com.github.sarxos.webcam.Webcam;
+import javax.swing.SwingConstants;
 
 public class JanelaPortariaPanel extends JPanel {
 
@@ -49,7 +50,7 @@ public class JanelaPortariaPanel extends JPanel {
 
 		JPanel CameraPanel = new JPanel();
 		CameraPanel.setBackground(new Color(0, 0, 0));
-		CameraPanel.setBounds(10, 10, 1250, 160);
+		CameraPanel.setBounds(10, 10, 677, 252);
 		Panel.add(CameraPanel);
 		CameraPanel.setLayout(new java.awt.BorderLayout());
 
@@ -125,82 +126,83 @@ public class JanelaPortariaPanel extends JPanel {
 		Panel.add(TabelaPortaria.getTabelaPortariaScrollPane());
 
 		JPanel RegistroEntradaSaidaPanel = new JPanel();
-		RegistroEntradaSaidaPanel.setBackground(new Color(255, 241, 230));
-		RegistroEntradaSaidaPanel.setBounds(10, 179, 1250, 81);
+		RegistroEntradaSaidaPanel.setBackground(new Color(192, 192, 192));
+		RegistroEntradaSaidaPanel.setBounds(697, 10, 563, 252);
 		Panel.add(RegistroEntradaSaidaPanel);
 		RegistroEntradaSaidaPanel.setLayout(null);
 
 		JLabel RegistrarEntradaLabel = new JLabel("Novo registro de entrada");
-		RegistrarEntradaLabel.setFont(new Font("Arial", Font.PLAIN, 13));
-		RegistrarEntradaLabel.setBounds(0, 0, 188, 18);
+		RegistrarEntradaLabel.setHorizontalAlignment(SwingConstants.CENTER);
+		RegistrarEntradaLabel.setFont(new Font("Arial", Font.BOLD, 15));
+		RegistrarEntradaLabel.setBounds(0, 0, 563, 18);
 		RegistroEntradaSaidaPanel.add(RegistrarEntradaLabel);
 
 		JLabel NomeEntradaLabel = new JLabel("Nome:");
-		NomeEntradaLabel.setFont(new Font("Arial", Font.PLAIN, 12));
-		NomeEntradaLabel.setBounds(0, 33, 54, 12);
+		NomeEntradaLabel.setFont(new Font("Arial", Font.PLAIN, 14));
+		NomeEntradaLabel.setBounds(10, 63, 54, 12);
 		RegistroEntradaSaidaPanel.add(NomeEntradaLabel);
 
 		RegistrarNomeText = new JTextField();
 		RegistrarNomeText.setFont(new Font("Arial", Font.PLAIN, 12));
-		RegistrarNomeText.setBounds(54, 30, 134, 18);
+		RegistrarNomeText.setBounds(79, 56, 156, 28);
 		RegistroEntradaSaidaPanel.add(RegistrarNomeText);
 		RegistrarNomeText.setColumns(10);
 
 		JLabel RegistroPlacaLabel = new JLabel("Placa:");
-		RegistroPlacaLabel.setFont(new Font("Arial", Font.PLAIN, 12));
-		RegistroPlacaLabel.setBounds(0, 59, 44, 12);
+		RegistroPlacaLabel.setFont(new Font("Arial", Font.PLAIN, 14));
+		RegistroPlacaLabel.setBounds(10, 113, 44, 12);
 		RegistroEntradaSaidaPanel.add(RegistroPlacaLabel);
 
 		RegistrarPlacaText = new JTextField();
 		RegistrarPlacaText.setFont(new Font("Arial", Font.PLAIN, 12));
 		RegistrarPlacaText.setColumns(10);
-		RegistrarPlacaText.setBounds(54, 56, 134, 18);
+		RegistrarPlacaText.setBounds(79, 106, 156, 28);
 		RegistroEntradaSaidaPanel.add(RegistrarPlacaText);
 
 		JLabel VeiculosLabel = new JLabel("Veículo:");
-		VeiculosLabel.setFont(new Font("Arial", Font.PLAIN, 12));
-		VeiculosLabel.setBounds(311, 30, 44, 12);
+		VeiculosLabel.setFont(new Font("Arial", Font.PLAIN, 14));
+		VeiculosLabel.setBounds(251, 63, 71, 12);
 		RegistroEntradaSaidaPanel.add(VeiculosLabel);
 
 		RegistrarVeiculoText = new JTextField();
 		RegistrarVeiculoText.setFont(new Font("Arial", Font.PLAIN, 12));
 		RegistrarVeiculoText.setColumns(10);
-		RegistrarVeiculoText.setBounds(393, 27, 162, 18);
+		RegistrarVeiculoText.setBounds(314, 57, 223, 27);
 		RegistroEntradaSaidaPanel.add(RegistrarVeiculoText);
 
 		JLabel RegistroDocumentoLabel = new JLabel("Documento:");
-		RegistroDocumentoLabel.setFont(new Font("Arial", Font.PLAIN, 12));
-		RegistroDocumentoLabel.setBounds(311, 59, 79, 12);
+		RegistroDocumentoLabel.setFont(new Font("Arial", Font.PLAIN, 14));
+		RegistroDocumentoLabel.setBounds(251, 113, 97, 12);
 		RegistroEntradaSaidaPanel.add(RegistroDocumentoLabel);
 
 		RegistrarDocumentoText = new JTextField();
 		RegistrarDocumentoText.setFont(new Font("Arial", Font.PLAIN, 12));
 		RegistrarDocumentoText.setColumns(10);
-		RegistrarDocumentoText.setBounds(393, 56, 162, 18);
+		RegistrarDocumentoText.setBounds(333, 106, 204, 28);
 		RegistroEntradaSaidaPanel.add(RegistrarDocumentoText);
 
 		RegistrarDestinoText = new JTextField();
 		RegistrarDestinoText.setFont(new Font("Arial", Font.PLAIN, 12));
 		RegistrarDestinoText.setColumns(10);
-		RegistrarDestinoText.setBounds(667, 30, 162, 18);
+		RegistrarDestinoText.setBounds(79, 155, 156, 27);
 		RegistroEntradaSaidaPanel.add(RegistrarDestinoText);
 
 		JLabel RegistroDestinoLabel = new JLabel("Destino:");
-		RegistroDestinoLabel.setFont(new Font("Arial", Font.PLAIN, 12));
-		RegistroDestinoLabel.setBounds(613, 33, 44, 12);
+		RegistroDestinoLabel.setFont(new Font("Arial", Font.PLAIN, 14));
+		RegistroDestinoLabel.setBounds(10, 161, 59, 12);
 		RegistroEntradaSaidaPanel.add(RegistroDestinoLabel);
 		add(Panel);
 
 		JLabel RegistroTipoLabel = new JLabel("Tipo:");
-		RegistroTipoLabel.setFont(new Font("Arial", Font.PLAIN, 12));
-		RegistroTipoLabel.setBounds(626, 59, 31, 12);
+		RegistroTipoLabel.setFont(new Font("Arial", Font.PLAIN, 14));
+		RegistroTipoLabel.setBounds(251, 161, 71, 21);
 		RegistroEntradaSaidaPanel.add(RegistroTipoLabel);
 
 		TiposComboBox = new JComboBox<>();
 		TiposComboBox
 				.setModel(new DefaultComboBoxModel<>(new String[] { "Visitantes", "Entregador", "Veículo Terceiro" }));
-		TiposComboBox.setFont(new Font("Arial", Font.PLAIN, 12));
-		TiposComboBox.setBounds(667, 56, 162, 18);
+		TiposComboBox.setFont(new Font("Arial", Font.PLAIN, 13));
+		TiposComboBox.setBounds(314, 158, 223, 28);
 		RegistroEntradaSaidaPanel.add(TiposComboBox);
 
 		JButton RegistrarButton = new JButton("Registrar entrada");
