@@ -61,7 +61,8 @@ public class JanelaPortariaPanel extends JPanel {
 		CameraAtualLabel.setFont(new Font("Monospaced", Font.PLAIN, 11));
 		CameraAtualLabel.setForeground(new Color(220, 220, 220));
 		CameraPanel.add(CameraAtualLabel, java.awt.BorderLayout.WEST);
-
+		BarraSuperiorCam.add(CameraAtualLabel, java.awt.BorderLayout.WEST);
+		
 		JButton CapturarFotoButton = new JButton("Capturar Foto / Placa");
 		CapturarFotoButton.setFont(new Font("Arial", Font.BOLD, 11));
 		CapturarFotoButton.setBackground(new Color(220, 220, 220));
