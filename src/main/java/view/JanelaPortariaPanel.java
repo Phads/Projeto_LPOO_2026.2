@@ -60,7 +60,6 @@ public class JanelaPortariaPanel extends JPanel {
 		JLabel CameraAtualLabel = new JLabel("Câmera 01 - Entrada principal");
 		CameraAtualLabel.setFont(new Font("Monospaced", Font.PLAIN, 11));
 		CameraAtualLabel.setForeground(new Color(220, 220, 220));
-		CameraPanel.add(CameraAtualLabel, java.awt.BorderLayout.WEST);
 		BarraSuperiorCam.add(CameraAtualLabel, java.awt.BorderLayout.WEST);
 		
 		JButton CapturarFotoButton = new JButton("Capturar Foto / Placa");
@@ -132,7 +131,7 @@ public class JanelaPortariaPanel extends JPanel {
 		Panel.add(RegistroEntradaSaidaPanel);
 		RegistroEntradaSaidaPanel.setLayout(null);
 
-		JLabel RegistrarEntradaLabel = new JLabel("Novo registro de entrada");
+		JLabel RegistrarEntradaLabel = new JLabel("Novo Registro de Entrada");
 		RegistrarEntradaLabel.setHorizontalAlignment(SwingConstants.CENTER);
 		RegistrarEntradaLabel.setFont(new Font("Arial", Font.BOLD, 15));
 		RegistrarEntradaLabel.setBounds(0, 0, 563, 18);
@@ -216,7 +215,7 @@ public class JanelaPortariaPanel extends JPanel {
 		});
 		RegistrarButton.setBackground(new Color(220, 220, 220));
 		RegistrarButton.setFont(new Font("Arial", Font.PLAIN, 12));
-		RegistrarButton.setBounds(864, 30, 142, 18);
+		RegistrarButton.setBounds(172, 209, 223, 32);
 		RegistroEntradaSaidaPanel.add(RegistrarButton);
 		
 	}
