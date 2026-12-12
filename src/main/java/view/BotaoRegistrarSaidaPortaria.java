@@ -11,25 +11,26 @@ import java.sql.SQLException;
 import data.ConexaoBanco;
 
 public class BotaoRegistrarSaidaPortaria extends AbstractCellEditor implements TableCellRenderer, TableCellEditor {
-	
+
 	private static final long serialVersionUID = 1L;
 	private JButton RegistrarSaidaButton;
 	private JLabel RegistroSaidaLabel;
 	private int LinhaSelecionada;
 	private JTable TabelaRegistrosTable;
 	private String EstadoAcao;
-	
+
 	public BotaoRegistrarSaidaPortaria() {
 		RegistrarSaidaButton = new JButton("Registrar saída");
 		RegistroSaidaLabel = new JLabel("Saída registrada");
 		RegistrarSaidaButton.addActionListener(e -> {
-			int Confirmacao = JOptionPane.showConfirmDialog(null, "Confirmar registro de saída", "Confirmar saída", JOptionPane.YES_NO_OPTION);
+			int Confirmacao = JOptionPane.showConfirmDialog(null, "Confirmar registro de saída", "Confirmar saída",
+					JOptionPane.YES_NO_OPTION);
 			if (Confirmacao == JOptionPane.YES_OPTION) {
-				DefaultTableModel Modelo = (DefaultTableModel)TabelaRegistrosTable.getModel();
-				int IdVisita = (int)Modelo.getValueAt(LinhaSelecionada, 8);
+				DefaultTableModel Modelo = (DefaultTableModel) TabelaRegistrosTable.getModel();
+				int IdVisita = (int) Modelo.getValueAt(LinhaSelecionada, 8);
 				LocalDateTime Agora = LocalDateTime.now();
 				String HoraSaida = Agora.toLocalTime().format(DateTimeFormatter.ofPattern("HH:mm:ss"));
-				
+
 				try {
 					String sql = "UPDATE visitas SET Hora_saida = ? WHERE idVisitas = ?";
 					Connection conexao = ConexaoBanco.getConnection();
@@ -39,7 +40,7 @@ public class BotaoRegistrarSaidaPortaria extends AbstractCellEditor implements T
 					int Resultado = comando.executeUpdate();
 					comando.close();
 					conexao.close();
-					
+
 					if (Resultado > 0) {
 						Modelo.setValueAt(HoraSaida, LinhaSelecionada, 6);
 						Modelo.setValueAt("Saída registrada", LinhaSelecionada, 7);
@@ -47,11 +48,11 @@ public class BotaoRegistrarSaidaPortaria extends AbstractCellEditor implements T
 					} else {
 						JOptionPane.showMessageDialog(null, "Registro não encontrado no banco de dados.");
 					}
-					
+
 				} catch (SQLException erro) {
 					JOptionPane.showMessageDialog(null, "Erro ao registrar saída: " + erro.getMessage());
 				}
-			} 
+			}
 			fireEditingStopped();
 		});
 	}
@@ -84,5 +85,5 @@ public class BotaoRegistrarSaidaPortaria extends AbstractCellEditor implements T
 			return RegistroSaidaLabel;
 		}
 	}
-	
+
 }

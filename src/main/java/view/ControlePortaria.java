@@ -37,6 +37,21 @@ public class ControlePortaria {
 		this.Janela = Janela;
 	}
 
+	private String TextoDeExibicao(String Texto) {
+		String[] Palavras = Texto.toLowerCase().split(" ");
+		StringBuilder Resultado = new StringBuilder();
+		for (String Palavra : Palavras) {
+			if (Palavra.isEmpty()) {
+				continue;
+			}
+			if (Resultado.length() > 0) {
+				Resultado.append(" ");
+			}
+			Resultado.append(Palavra.substring(0, 1).toUpperCase()).append(Palavra.substring(1));
+		}
+		return Resultado.toString();
+	}
+
 	public void RegistrarEntrada() {
 
 		String NomeTabela = RegistrarNomeText.getText().trim().replaceAll("\\s+", " ");
@@ -88,7 +103,7 @@ public class ControlePortaria {
 			JOptionPane.showMessageDialog(Janela, "Destino inválido. Verifique os caracteres digitados.");
 			return;
 		}
-		String VeiculoPlaca = VeiculoTabela + ": " + Placa;
+		String VeiculoPlaca = TextoDeExibicao(VeiculoTabela) + ": " + Placa;
 		String Tipo = (String) TiposComboBox.getSelectedItem();
 		LocalDateTime Agora = LocalDateTime.now();
 		String HoraEntrada = Agora.toLocalTime().format(DateTimeFormatter.ofPattern("HH:mm:ss"));
@@ -99,17 +114,20 @@ public class ControlePortaria {
 			return;
 		}
 		try {
-			String sql = "INSERT INTO visitas " + "(Nome, Documento, Tipo, Destino, Hora_entrada, fk_usuario) "
-					+ "VALUES (?, ?, ?, ?, ?, ?)";
+			String sql = "INSERT INTO visitas "
+					+ "(Nome, Placa, Veiculo, Documento, Tipo, Destino, Hora_entrada, fk_usuario) "
+					+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 			try (Connection conexao = ConexaoBanco.getConnection();
 					PreparedStatement comando = conexao.prepareStatement(sql,
 							PreparedStatement.RETURN_GENERATED_KEYS)) {
 				comando.setString(1, Nome);
-				comando.setString(2, Documento);
-				comando.setString(3, Tipo);
-				comando.setString(4, Destino);
-				comando.setTimestamp(5, java.sql.Timestamp.valueOf(Agora));
-				comando.setInt(6, UsuarioLogado.getIdUsuario());
+				comando.setString(2, Placa);
+				comando.setString(3, Veiculo);
+				comando.setString(4, Documento);
+				comando.setString(5, Tipo);
+				comando.setString(6, Destino);
+				comando.setTimestamp(7, java.sql.Timestamp.valueOf(Agora));
+				comando.setInt(8, UsuarioLogado.getIdUsuario());
 				comando.executeUpdate();
 
 				try (java.sql.ResultSet resultado = comando.getGeneratedKeys()) {
@@ -125,8 +143,8 @@ public class ControlePortaria {
 			return;
 		}
 		DefaultTableModel Modelo = (DefaultTableModel) TabelaPortaria.getTabelaRegistrosPortariaTable().getModel();
-		Modelo.addRow(new Object[] { NomeTabela, VeiculoPlaca, Tipo, Documento, DestinoTabela, HoraEntrada, "",
-				"Pendente", IDVisita });
+		Modelo.addRow(new Object[] { TextoDeExibicao(NomeTabela), VeiculoPlaca, Tipo, Documento,
+				TextoDeExibicao(DestinoTabela), HoraEntrada, "", "Pendente", IDVisita });
 		RegistrarNomeText.setText("");
 		RegistrarPlacaText.setText("");
 		RegistrarVeiculoText.setText("");

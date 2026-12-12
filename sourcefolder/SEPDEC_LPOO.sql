@@ -141,6 +141,8 @@ DROP TABLE IF EXISTS `visitas`;
 CREATE TABLE `visitas` (
   `idVisitas` int(11) NOT NULL AUTO_INCREMENT,
   `Nome` varchar(45) NOT NULL,
+  `Placa` varchar(45) DEFAULT NULL,
+  `Veiculo` varchar(45) DEFAULT NULL,
   `Documento` varchar(45) NOT NULL,
   `Tipo` varchar(45) NOT NULL,
   `Destino` varchar(45) NOT NULL,
