@@ -96,8 +96,39 @@ public class CadastroViaturaPanel extends JPanel {
 			}
 		});
 		painelBotoes.add(btnEditarCadastroViatura);
-		
+
 		JButton btnExcluirCadastroViatura = new JButton("Excluir Viatura");
+		btnExcluirCadastroViatura.setBackground(new Color(180, 35, 35));
+		btnExcluirCadastroViatura.setForeground(Color.WHITE);
+		btnExcluirCadastroViatura.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				int linhaSelecionada = table.getSelectedRow();
+				if (linhaSelecionada == -1) {
+					JOptionPane.showMessageDialog(CadastroViaturaPanel.this, "Selecione uma viatura na tabela para excluir.");
+					return;
+				}
+
+				int linhaModelo = table.convertRowIndexToModel(linhaSelecionada);
+				Viatura viatura = listaViaturas.get(linhaModelo);
+
+				int confirmacao = JOptionPane.showConfirmDialog(
+						CadastroViaturaPanel.this,
+						"Deseja realmente excluir a viatura " + viatura.getVeiculo() + " (Placa: " + viatura.getPlaca() + ")?",
+						"Confirmar Exclusão",
+						JOptionPane.YES_NO_OPTION
+				);
+
+				if (confirmacao == JOptionPane.YES_OPTION) {
+					try {
+						controller.excluirViatura(viatura.getIdViatura());
+						JOptionPane.showMessageDialog(CadastroViaturaPanel.this, "Viatura excluída com sucesso!");
+						carregarTabela();
+					} catch (ViaturaException ex) {
+						JOptionPane.showMessageDialog(CadastroViaturaPanel.this, ex.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+					}
+				}
+			}
+		});
 		painelBotoes.add(btnExcluirCadastroViatura);
 
 		JScrollPane scrollPane = new JScrollPane();

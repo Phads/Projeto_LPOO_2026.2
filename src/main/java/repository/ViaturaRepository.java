@@ -161,6 +161,34 @@ public class ViaturaRepository {
 	            throw new ViaturaException("Erro ao fechar conexão com o banco de dados.");}
 	    	}
 	}
+	public void excluirViatura(int id) {
+		Connection conn = null;
+		PreparedStatement stmt = null;
+
+		try {
+			conn = ConexaoBanco.getConnection();
+			String sql = "DELETE FROM viaturas WHERE IdViatura = ?";
+			stmt = conn.prepareStatement(sql);
+			stmt.setInt(1, id);
+			int linhas = stmt.executeUpdate();
+			if (linhas == 0) {
+				throw new ViaturaException("Viatura não encontrada!");
+			}
+		} catch (SQLException e) {
+			throw new ViaturaException("Erro ao excluir viatura! Verifique se ela possui histórico ou solicitações vinculadas.", e);
+		} finally {
+			try {
+				if (stmt != null) {
+					stmt.close();
+				}
+				if (conn != null) {
+					conn.close();
+				}
+			} catch (SQLException exception) {
+				throw new ViaturaException("Erro ao fechar conexão com o banco de dados.");
+			}
+		}
+	}
 	
 	private Viatura mapearViatura(ResultSet resultado) throws SQLException {
 	    Viatura viatura = new Viatura();

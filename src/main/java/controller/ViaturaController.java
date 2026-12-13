@@ -41,6 +41,12 @@ public class ViaturaController {
 		validarStatus(viatura.getStatus());
 		repository.atualizarViatura(viatura);
 	}
+	public void excluirViatura(int id) {
+		if (id <= 0) {
+			throw new ViaturaException("Identificador da viatura inválido!");
+		}
+		repository.excluirViatura(id);
+	}
 	
 	private void validarViatura(Viatura viatura) {
         if (viatura == null) {
