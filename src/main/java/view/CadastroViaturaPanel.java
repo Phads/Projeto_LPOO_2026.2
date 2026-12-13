@@ -34,10 +34,14 @@ public class CadastroViaturaPanel extends JPanel {
         btnSalvar.setBackground(new Color(15, 43, 105));
         btnSalvar.setForeground(Color.WHITE);
         JButton btnCancelar = new JButton("Cancelar");
+        JButton btnExcluir = new JButton("Excluir");
+        btnExcluir.setBackground(new Color(180, 35, 35));
+        btnExcluir.setForeground(Color.WHITE);
         JPanel painelBotoes = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
         painelBotoes.setBackground(new Color(227, 227, 227));
         painelBotoes.add(btnSalvar);
         painelBotoes.add(btnCancelar);
+        painelBotoes.add(btnExcluir);
         painelBotoes.setAlignmentX(Component.LEFT_ALIGNMENT);
         add(painelBotoes);
         btnCancelar.addActionListener(e -> {
@@ -59,6 +63,27 @@ public class CadastroViaturaPanel extends JPanel {
             cbStatus.setSelectedIndex(0);
 
 
+        });
+        btnExcluir.addActionListener(e -> {
+            String placa = txtPlaca.getText().trim();
+            if (placa.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Informe a placa da viatura que deseja excluir!");
+                return;
+            }
+
+            int confirmacao = JOptionPane.showConfirmDialog(
+                    this,
+                    "Deseja realmente excluir a viatura de placa " + placa + "?",
+                    "Confirmar Exclusão",
+                    JOptionPane.YES_NO_OPTION
+            );
+
+            if (confirmacao == JOptionPane.YES_OPTION) {
+                JOptionPane.showMessageDialog(this, "Viatura de placa " + placa + " excluída com sucesso!");
+                txtModelo.setText("");
+                txtPlaca.setText("");
+                cbStatus.setSelectedIndex(0);
+            }
         });
 
 
