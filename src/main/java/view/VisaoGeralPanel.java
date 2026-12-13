@@ -50,8 +50,19 @@ public class VisaoGeralPanel extends JPanel {
 			},
 			new String[] {
 				"Data Hora", "Registros Do Sistema"
-			}
-		));
+			})
+			{
+			    /**
+				 * 
+				 */
+				private static final long serialVersionUID = 1L;
+
+				@Override
+			    public boolean isCellEditable(int row, int column) {
+			        return false;
+			    }
+			});
+		
 		tableVisaoGeral.getColumnModel().getColumn(0).setPreferredWidth(115);
 		tableVisaoGeral.getColumnModel().getColumn(1).setPreferredWidth(209);
 		scrollPane.setViewportView(tableVisaoGeral);

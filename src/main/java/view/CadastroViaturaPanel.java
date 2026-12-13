@@ -137,7 +137,18 @@ public class CadastroViaturaPanel extends JPanel {
 
 		table = new JTable();
 		table.setModel(
-				new DefaultTableModel(new Object[][] {}, new String[] { "Modelo", "Placa", "Status" }));
+				new DefaultTableModel(new Object[][] {}, new String[] { "Modelo", "Placa", "Status" })
+		{
+		    /**
+			 * 
+			 */
+			private static final long serialVersionUID = 1L;
+
+			@Override
+		    public boolean isCellEditable(int row, int column) {
+		        return false;
+		    }
+		});
 		scrollPane.setViewportView(table);
 		btnSalvar.addActionListener(new ActionListener() {
 		    public void actionPerformed(ActionEvent e) {

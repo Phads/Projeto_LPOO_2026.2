@@ -16,8 +16,30 @@ public class TabelaPortaria {
 		TabelaPortariaScrollPane.setBounds(10, 264, 1250, 294);
 		TabelaRegistrosPortariaTable = new JTable();
 		TabelaRegistrosPortariaTable.setFont(new Font("Arial", Font.PLAIN, 12));
-		TabelaRegistrosPortariaTable.setModel(new DefaultTableModel(new Object[][] {}, new String[] { "Nome/Empresa",
-				"Veículo/Placa", "Tipo", "Documento", "Destino", "Hora entrada", "Hora saída", "Ação", "ID" }));
+		TabelaRegistrosPortariaTable.setModel(new DefaultTableModel(
+			    new Object[][] {},
+			    new String[] {
+			        "Nome/Empresa",
+			        "Veículo/Placa",
+			        "Tipo",
+			        "Documento",
+			        "Destino",
+			        "Hora entrada",
+			        "Hora saída",
+			        "Ação",
+			        "ID"
+			    }
+			) {
+			    /**
+				 * 
+				 */
+				private static final long serialVersionUID = 1L;
+
+				@Override
+			    public boolean isCellEditable(int row, int column) {
+			        return column == 7;
+			    }
+			});
 
 		TabelaPortariaScrollPane.setViewportView(TabelaRegistrosPortariaTable);
 		TabelaRegistrosPortariaTable.getColumnModel().getColumn(7).setCellRenderer(new BotaoRegistrarSaidaPortaria());

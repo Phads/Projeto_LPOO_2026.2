@@ -140,7 +140,19 @@ public class ManutencaoViaturasPanel extends JPanel {
 
 		table = new JTable();
 		table.setModel(new DefaultTableModel(new Object[][] {}, new String[] { "Viatura / Placa", "Tipo", "Oficina",
-				"Descri\u00E7\u00E3o do Servi\u00E7o", "Data Entrada", "Data Conclus\u00E3o", "Status" }));
+				"Descri\u00E7\u00E3o do Servi\u00E7o", "Data Entrada", "Data Conclus\u00E3o", "Status" }
+				)
+		{
+		    /**
+			 * 
+			 */
+			private static final long serialVersionUID = 1L;
+
+			@Override
+		    public boolean isCellEditable(int row, int column) {
+		        return false;
+		    }
+		});
 		scrollPane.setViewportView(table);
 
 		JButton btnNewButton_2 = new JButton("Concluir Manutenção");
