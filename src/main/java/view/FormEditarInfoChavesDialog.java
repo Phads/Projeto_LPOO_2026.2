@@ -8,8 +8,13 @@ import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
+
+import controller.ChaveController;
+import model.Chave;
+
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
@@ -18,40 +23,35 @@ public class FormEditarInfoChavesDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
 	private final JPanel contentPanel = new JPanel();
-	private JTextField textField_2;
 	private JTextField textField_3;
+	private JComboBox<String> comboBoxStatusDialog;
+	private JComboBox<String> comboBoxSetorDialog;
+	private ChaveController controller;
+    private Chave chave;
 
 	/**
 	 * Launch the application.
 	 */
 	public static void main(String[] args) {
-		try {
-			FormEditarInfoChavesDialog dialog = new FormEditarInfoChavesDialog();
-			dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-			dialog.setVisible(true);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
+		
 	}
 
 	/**
 	 * Create the dialog.
 	 */
-	public FormEditarInfoChavesDialog() {
+	public FormEditarInfoChavesDialog(Chave chave, ChaveController controller) {
+		 this.chave = chave;
+	      this.controller = controller;
 		setTitle("Edição de Registro de Chaves");
 		setBounds(100, 100, 450, 300);
+		 setModal(true); 
 		getContentPane().setLayout(new BorderLayout());
 		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
 		contentPanel.setLayout(null);
 		{
-			JLabel lblNewLabel = new JLabel("Identificação");
-			lblNewLabel.setBounds(10, 11, 79, 14);
-			contentPanel.add(lblNewLabel);
-		}
-		{
 			JLabel lblNewLabel_1 = new JLabel("Nome Chave");
-			lblNewLabel_1.setBounds(253, 11, 80, 14);
+			lblNewLabel_1.setBounds(10, 10, 80, 14);
 			contentPanel.add(lblNewLabel_1);
 		}
 		{
@@ -65,34 +65,43 @@ public class FormEditarInfoChavesDialog extends JDialog {
 			contentPanel.add(lblNewLabel_3);
 		}
 		{
-			textField_2 = new JTextField();
-			textField_2.setColumns(10);
-			textField_2.setBounds(10, 37, 171, 20);
-			contentPanel.add(textField_2);
-		}
-		{
 			textField_3 = new JTextField();
 			textField_3.setColumns(10);
-			textField_3.setBounds(253, 36, 171, 20);
+			textField_3.setBounds(10, 32, 171, 20);
 			contentPanel.add(textField_3);
 		}
 		{
-			JComboBox<String> comboBoxStatusDialog = new JComboBox<>();
+			comboBoxStatusDialog = new JComboBox<>();
+			comboBoxStatusDialog.addItem("Disponivel");
+	        comboBoxStatusDialog.addItem("Ocupada");
+	        comboBoxStatusDialog.addItem("Perdida");
 			comboBoxStatusDialog.setBounds(253, 110, 171, 22);
 			contentPanel.add(comboBoxStatusDialog);
 		}
 		{
-			JComboBox<String> comboBoxSetorDialog = new JComboBox<>();
+			comboBoxSetorDialog = new JComboBox<>();
+			comboBoxSetorDialog.addItem("Engenharia");
+	        comboBoxSetorDialog.addItem("Tecnologia");
+	        comboBoxSetorDialog.addItem("Monitoramento");
+	        comboBoxSetorDialog.addItem("Estoque");
+	        comboBoxSetorDialog.addItem("Sala de Reuniões");
+	        comboBoxSetorDialog.addItem("Auditorio");
+	        comboBoxSetorDialog.addItem("Gabinete");
 			comboBoxSetorDialog.setBounds(10, 110, 171, 22);
 			contentPanel.add(comboBoxSetorDialog);
 		}
 		{
+		    preencherCampos();
 			JPanel buttonPane = new JPanel();
 			buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
 			getContentPane().add(buttonPane, BorderLayout.SOUTH);
 			{
 				JButton okButton = new JButton("OK");
-				okButton.setActionCommand("OK");
+				 okButton.addActionListener(new ActionListener() {
+			            public void actionPerformed(ActionEvent e) {
+			                atualizarChave();
+			            }
+			        });
 				buttonPane.add(okButton);
 				getRootPane().setDefaultButton(okButton);
 			}
@@ -108,5 +117,22 @@ public class FormEditarInfoChavesDialog extends JDialog {
 			}
 		}
 	}
+	private void preencherCampos() {
+        textField_3.setText(chave.getSala());
+        comboBoxSetorDialog.setSelectedItem(chave.getSetor());
+        comboBoxStatusDialog.setSelectedItem(chave.getStatus());
+    }
+	private void atualizarChave() {
+        try {
+            chave.setSala(textField_3.getText().trim());
+            chave.setSetor(comboBoxSetorDialog.getSelectedItem().toString());
+            chave.setStatus(comboBoxStatusDialog.getSelectedItem().toString());
+            controller.atualizarChave(chave);
+            dispose();
+        } catch (Exception e) {
+        	 JOptionPane.showMessageDialog(this,e.getMessage(),"Erro ao atualizar chave",JOptionPane.ERROR_MESSAGE );
+        }
+    }
+
 
 }

@@ -7,12 +7,20 @@ import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
+
+import controller.UsuarioController;
+import exception.UsuarioException;
+import model.Usuario;
+
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import javax.swing.JPasswordField;
 import javax.swing.JComboBox;
 import javax.swing.DefaultComboBoxModel;
 import java.awt.Font;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 public class FormCadastrarNovoUsuarioDialog extends JDialog {
 
@@ -21,6 +29,7 @@ public class FormCadastrarNovoUsuarioDialog extends JDialog {
 	private JTextField textFieldNomeCompleto;
 	private JTextField textFieldLogin;
 	private JPasswordField passwordField;
+	private UsuarioController usuarioController = new UsuarioController();
 
 	/**
 	 * Launch the application.
@@ -85,13 +94,13 @@ public class FormCadastrarNovoUsuarioDialog extends JDialog {
 		passwordField.setBounds(128, 80, 186, 26);
 		contentPanel.add(passwordField);
 		
-		JComboBox comboBoxPerfil = new JComboBox();
-		comboBoxPerfil.setModel(new DefaultComboBoxModel(new String[] {"Admin", "Servidor geral", "Motorista", "Recepcionista"}));
+		JComboBox<String> comboBoxPerfil = new JComboBox<String>();
+		comboBoxPerfil.setModel(new DefaultComboBoxModel<String>(new String[] {"admin", "servidor geral", "motorista", "recepcionista"}));
 		comboBoxPerfil.setBounds(128, 114, 186, 26);
 		contentPanel.add(comboBoxPerfil);
 		
-		JComboBox comboBoxStatus = new JComboBox();
-		comboBoxStatus.setModel(new DefaultComboBoxModel(new String[] {"Ativo", "Inativo"}));
+		JComboBox<String> comboBoxStatus = new JComboBox<String>();
+		comboBoxStatus.setModel(new DefaultComboBoxModel<String>(new String[] {"Ativo"}));
 		comboBoxStatus.setBounds(128, 150, 186, 26);
 		contentPanel.add(comboBoxStatus);
 		{
@@ -103,10 +112,38 @@ public class FormCadastrarNovoUsuarioDialog extends JDialog {
 				okButton.setActionCommand("OK");
 				buttonPane.add(okButton);
 				getRootPane().setDefaultButton(okButton);
-			}
+				okButton.addActionListener(new ActionListener() {
+                public void actionPerformed(ActionEvent e) {
+		                try {
+		                    String nome = textFieldNomeCompleto.getText();
+		                    String login = textFieldLogin.getText();
+		                    String senha = new String(passwordField.getPassword());
+		                    String perfil = comboBoxPerfil.getSelectedItem().toString();
+		                    String status = comboBoxStatus.getSelectedItem().toString();
+		                    Usuario usuario = new Usuario();
+		                    usuario.setNome(nome);
+		                    usuario.setLogin(login);
+		                    usuario.setSenha(senha);
+		                    usuario.setRole(perfil);
+		                    usuario.setStatus(status);
+		                    usuarioController.cadastrarUsuario(usuario);
+		                    JOptionPane.showMessageDialog(null,"Usuário cadastrado com sucesso!","Cadastro realizado",JOptionPane.INFORMATION_MESSAGE);
+		                    dispose();
+		                } catch (UsuarioException exception) {
+		              JOptionPane.showMessageDialog( null, exception.getMessage(),"Erro ao cadastrar",JOptionPane.ERROR_MESSAGE);
+		              }
+		            }
+		        });				
+				}
 			{
 				JButton cancelButton = new JButton("Cancel");
 				cancelButton.setActionCommand("Cancel");
+				cancelButton.addActionListener(new ActionListener() {
+				        public void actionPerformed(ActionEvent e) {
+				            dispose();
+				        }
+				    });
+
 				buttonPane.add(cancelButton);
 			}
 		}
