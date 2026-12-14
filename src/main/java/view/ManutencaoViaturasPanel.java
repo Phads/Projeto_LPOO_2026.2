@@ -27,6 +27,7 @@ import model.Viatura;
 import relatorio.RelatorioManutencao;
 
 import java.awt.Font;
+import java.awt.SystemColor;
 import java.awt.Cursor;
 import java.awt.Color;
 import javax.swing.SwingConstants;
@@ -139,6 +140,7 @@ public class ManutencaoViaturasPanel extends JPanel {
 		add(scrollPane);
 
 		table = new JTable();
+		table.setBackground(SystemColor.control);
 		table.setModel(new DefaultTableModel(new Object[][] {}, new String[] { "Viatura / Placa", "Tipo", "Oficina",
 				"Descri\u00E7\u00E3o do Servi\u00E7o", "Data Entrada", "Data Conclus\u00E3o", "Status" }
 				)

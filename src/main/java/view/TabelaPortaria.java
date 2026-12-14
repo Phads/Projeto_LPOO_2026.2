@@ -4,6 +4,7 @@ import javax.swing.JTable;
 import javax.swing.JScrollPane;
 import javax.swing.table.DefaultTableModel;
 import java.awt.Font;
+import java.awt.SystemColor;
 
 public class TabelaPortaria {
 
@@ -16,6 +17,7 @@ public class TabelaPortaria {
 		TabelaPortariaScrollPane.setBounds(10, 264, 1250, 294);
 		TabelaRegistrosPortariaTable = new JTable();
 		TabelaRegistrosPortariaTable.setFont(new Font("Arial", Font.PLAIN, 12));
+		TabelaRegistrosPortariaTable.setBackground(SystemColor.control);
 		TabelaRegistrosPortariaTable.setModel(new DefaultTableModel(
 			    new Object[][] {},
 			    new String[] {

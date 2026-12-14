@@ -21,6 +21,7 @@ import javax.swing.JComboBox;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
 import java.awt.Font;
+import java.awt.SystemColor;
 import java.awt.Cursor;
 
 public class AdminRegistrarChavesPanel extends JPanel {
@@ -69,6 +70,7 @@ public class AdminRegistrarChavesPanel extends JPanel {
 		
 		table = new JTable();
 		scrollPane.setViewportView(table);
+		table.setBackground(SystemColor.control);
 		 modelo = new DefaultTableModel(
 		            new Object[][] {},
 		            new String[] {

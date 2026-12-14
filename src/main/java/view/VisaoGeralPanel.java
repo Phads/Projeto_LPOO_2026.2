@@ -14,6 +14,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 import java.awt.Font;
+import java.awt.SystemColor;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import java.time.format.DateTimeFormatter;
@@ -45,6 +46,7 @@ public class VisaoGeralPanel extends JPanel {
 		
 		tableVisaoGeral = new JTable();
 		tableVisaoGeral.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tableVisaoGeral.setBackground(SystemColor.control);
 		tableVisaoGeral.setModel(new DefaultTableModel(
 			new Object[][] {
 			},

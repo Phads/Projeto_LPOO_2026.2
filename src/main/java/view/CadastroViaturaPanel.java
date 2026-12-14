@@ -136,6 +136,7 @@ public class CadastroViaturaPanel extends JPanel {
 		add(scrollPane);
 
 		table = new JTable();
+		table.setBackground(SystemColor.control);
 		table.setModel(
 				new DefaultTableModel(new Object[][] {}, new String[] { "Modelo", "Placa", "Status" })
 		{
