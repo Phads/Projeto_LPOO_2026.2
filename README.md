@@ -204,7 +204,7 @@ Link: [SEPDEC - slides (LPOO)](https://docs.google.com/presentation/d/1q4LVrGp_1
 
 1. Extraia todos os arquivos deste `.zip` na mesma pasta (mantenha a pasta **`tessdata`** ao lado do arquivo `.jar` para a leitura de câmera/OCR funcionar).
 
-2. Dê um duplo clique no arquivo **`Executar_Sistema.bat`** (ou rode no terminal: `java -jar projeto-lpoo-0.0.1-SNAPSHOT.jar`).
+2. Dê um duplo clique no arquivo **.jar** (ou rode no terminal: `java -jar projeto-lpoo-0.0.1-SNAPSHOT.jar`).
 
 ## 4. Login Inicial
 
