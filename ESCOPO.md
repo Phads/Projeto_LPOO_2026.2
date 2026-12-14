@@ -161,3 +161,6 @@ as responsabilidades de acordo com suas funções:
 O protótipo de baixa fidelidade foi elaborado no Figma para representar a estrutura inicial das telas e a organização das funcionalidades do sistema.
 
 Link: [Protótipo de baixa fidelidade --- Projeto deLPOO](https://www.figma.com/design/s2nWixlL8aNHrJUJeKrdex/Prot%C3%B3tipo-de-baixa-fidelidade---Projeto-de-LPOO?node-id=1-250&t=msKzWOsqiJ5kdDAi-1)
+
+## 8. Slide de Apresentação
+Link: [SEPDEC - slides (LPOO)](https://docs.google.com/presentation/d/1q4LVrGp_1M2rLHqtSNX6_zOVLKjyHjeZJZodteWMNfg/edit?usp=sharing)
