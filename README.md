@@ -164,3 +164,50 @@ Link: [Protótipo de baixa fidelidade --- Projeto de LPOO](https://www.figma.com
 
 ## 8. Slide de Apresentação
 Link: [SEPDEC - slides (LPOO)](https://docs.google.com/presentation/d/1q4LVrGp_1M2rLHqtSNX6_zOVLKjyHjeZJZodteWMNfg/edit?usp=sharing)
+
+# Como Executar o Sistema (Deploy) — SEPDEC
+
+## 1. Requisitos
+
+* **Java 21** (ou superior) instalado.
+
+* **MySQL** (ex.: XAMPP) rodando na porta padrão `3306` (`usuário: root`, sem senha).
+
+## 2. Configurar o Banco de Dados
+
+1. Inicie o serviço do **MySQL** (pelo painel do XAMPP ou serviço do Windows).
+
+2. **Criar a conexão no gerenciador (MySQL Workbench / DBeaver):**
+
+   * Clique em **Nova Conexão** (`+`).
+
+   * **Nome da Conexão:** `SEPDEC Local` (opcional).
+
+   * **Hostname / Host:** `localhost` (ou `127.0.0.1`).
+
+   * **Porta:** `3306`.
+
+   * **Usuário (Username):** `root`.
+
+   * **Senha (Password):** *(deixe em branco)*.
+
+   * Clique em **Testar Conexão** e depois em **OK / Salvar**.
+
+3. **Importar o banco:**
+
+   * Abra a conexão criada
+
+   * Vá na opção de **Importar / Executar Script SQL**, selecione o arquivo **`sepdec_base.sql`** (incluso nesta pasta) e execute.
+     *(O script já cria o banco `sepdec_base`, as tabelas, o usuário do sistema.).*
+
+## 3. Executar o Sistema
+
+1. Extraia todos os arquivos deste `.zip` na mesma pasta (mantenha a pasta **`tessdata`** ao lado do arquivo `.jar` para a leitura de câmera/OCR funcionar).
+
+2. Dê um duplo clique no arquivo **`Executar_Sistema.bat`** (ou rode no terminal: `java -jar projeto-lpoo-0.0.1-SNAPSHOT.jar`).
+
+## 4. Login Inicial
+
+* **Usuário:** *(admin)*
+
+* **Senha:** *(12345678)*
