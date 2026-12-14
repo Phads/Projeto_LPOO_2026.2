@@ -1,6 +1,9 @@
 package view;
 
 import javax.swing.*;
+import javax.swing.event.AncestorEvent;
+import javax.swing.event.AncestorListener;
+
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -60,7 +63,7 @@ public class CadastroViaturaPanel extends JPanel {
 		lblStatus.setAlignmentX(Component.LEFT_ALIGNMENT);
 		add(lblStatus);
 		cbStatus = new JComboBox<>(new String[] { "Na Base", "Em Rota", "Manutenção" });
-		cbStatus.setModel(new DefaultComboBoxModel(new String[] {"Na Base"}));
+		cbStatus.setModel(new DefaultComboBoxModel(new String[] { "Na Base" }));
 		cbStatus.setBounds(768, 46, 190, 30);
 		cbStatus.setAlignmentX(Component.LEFT_ALIGNMENT);
 		add(cbStatus);
@@ -73,16 +76,16 @@ public class CadastroViaturaPanel extends JPanel {
 		painelBotoes.add(btnSalvar);
 		painelBotoes.setAlignmentX(Component.LEFT_ALIGNMENT);
 		add(painelBotoes);
-		
+
 		JButton btnEditarCadastroViatura = new JButton("Editar Viatura");
 		btnEditarCadastroViatura.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				int linhaSelecionada = table.getSelectedRow();
 				if (linhaSelecionada == -1) {
-					JOptionPane.showMessageDialog(null,"Selecione uma viatura para editar.");
-		            return;
+					JOptionPane.showMessageDialog(null, "Selecione uma viatura para editar.");
+					return;
 				}
-				
+
 				try {
 					int linhaModelo = table.convertRowIndexToModel(linhaSelecionada);
 					Viatura viatura = listaViaturas.get(linhaModelo);
@@ -91,7 +94,8 @@ public class CadastroViaturaPanel extends JPanel {
 					dialogEditarViatura.setVisible(true);
 					carregarTabela();
 				} catch (ViaturaException ex) {
-					JOptionPane.showMessageDialog(CadastroViaturaPanel.this, ex.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+					JOptionPane.showMessageDialog(CadastroViaturaPanel.this, ex.getMessage(), "Erro",
+							JOptionPane.ERROR_MESSAGE);
 				}
 			}
 		});
@@ -104,7 +108,8 @@ public class CadastroViaturaPanel extends JPanel {
 			public void actionPerformed(ActionEvent e) {
 				int linhaSelecionada = table.getSelectedRow();
 				if (linhaSelecionada == -1) {
-					JOptionPane.showMessageDialog(CadastroViaturaPanel.this, "Selecione uma viatura na tabela para excluir.");
+					JOptionPane.showMessageDialog(CadastroViaturaPanel.this,
+							"Selecione uma viatura na tabela para excluir.");
 					return;
 				}
 
@@ -112,11 +117,9 @@ public class CadastroViaturaPanel extends JPanel {
 				Viatura viatura = listaViaturas.get(linhaModelo);
 
 				int confirmacao = JOptionPane.showConfirmDialog(
-						CadastroViaturaPanel.this,
-						"Deseja realmente excluir a viatura " + viatura.getVeiculo() + " (Placa: " + viatura.getPlaca() + ")?",
-						"Confirmar Exclusão",
-						JOptionPane.YES_NO_OPTION
-				);
+						CadastroViaturaPanel.this, "Deseja realmente excluir a viatura " + viatura.getVeiculo()
+								+ " (Placa: " + viatura.getPlaca() + ")?",
+						"Confirmar Exclusão", JOptionPane.YES_NO_OPTION);
 
 				if (confirmacao == JOptionPane.YES_OPTION) {
 					try {
@@ -124,7 +127,8 @@ public class CadastroViaturaPanel extends JPanel {
 						JOptionPane.showMessageDialog(CadastroViaturaPanel.this, "Viatura excluída com sucesso!");
 						carregarTabela();
 					} catch (ViaturaException ex) {
-						JOptionPane.showMessageDialog(CadastroViaturaPanel.this, ex.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+						JOptionPane.showMessageDialog(CadastroViaturaPanel.this, ex.getMessage(), "Erro",
+								JOptionPane.ERROR_MESSAGE);
 					}
 				}
 			}
@@ -137,116 +141,116 @@ public class CadastroViaturaPanel extends JPanel {
 
 		table = new JTable();
 		table.setBackground(SystemColor.control);
-		table.setModel(
-				new DefaultTableModel(new Object[][] {}, new String[] { "Modelo", "Placa", "Status" })
-		{
-		    /**
+		table.setModel(new DefaultTableModel(new Object[][] {}, new String[] { "Modelo", "Placa", "Status" }) {
+			/**
 			 * 
 			 */
 			private static final long serialVersionUID = 1L;
 
 			@Override
-		    public boolean isCellEditable(int row, int column) {
-		        return false;
-		    }
+			public boolean isCellEditable(int row, int column) {
+				return false;
+			}
 		});
 		scrollPane.setViewportView(table);
 		btnSalvar.addActionListener(new ActionListener() {
-		    public void actionPerformed(ActionEvent e) {
-		    	String placa = txtPlaca.getText().trim().toUpperCase();
-		    	String modelo = txtModelo.getText().trim();
-		    	
-		    	if (!placaValida(placa)) {
-		    		JOptionPane.showMessageDialog(
-		    				CadastroViaturaPanel.this,
-		    				"Placa inválida use o padrão antigo (ABC-1234) ou Mercosul (ABC1D23).",
-		    				"Placa inválida ",
-		    				JOptionPane.WARNING_MESSAGE
-		    		);
-		    		txtPlaca.requestFocus();
-		    		return;
-		    	}
-		    	
-		        try {
-		            Viatura viatura = new Viatura();
-		            viatura.setVeiculo(modelo);
-		            viatura.setPlaca(placa.replace("-", ""));
-		            viatura.setStatus(cbStatus.getSelectedItem().toString());
+			public void actionPerformed(ActionEvent e) {
+				String placa = txtPlaca.getText().trim().toUpperCase();
+				String modelo = txtModelo.getText().trim();
 
-		            controller.cadastrarViatura(viatura);
+				if (!placaValida(placa)) {
+					JOptionPane.showMessageDialog(CadastroViaturaPanel.this,
+							"Placa inválida use o padrão antigo (ABC-1234) ou Mercosul (ABC1D23).", "Placa inválida ",
+							JOptionPane.WARNING_MESSAGE);
+					txtPlaca.requestFocus();
+					return;
+				}
 
-		            JOptionPane.showMessageDialog(CadastroViaturaPanel.this, "Viatura cadastrada com sucesso!");
-		            LimparCampos();
-		            carregarTabela();
-		        } catch (ViaturaException ex) {
-		            JOptionPane.showMessageDialog(CadastroViaturaPanel.this, ex.getMessage());
-		        }
-		    }
+				try {
+					Viatura viatura = new Viatura();
+					viatura.setVeiculo(modelo);
+					viatura.setPlaca(placa.replace("-", ""));
+					viatura.setStatus(cbStatus.getSelectedItem().toString());
+
+					controller.cadastrarViatura(viatura);
+
+					JOptionPane.showMessageDialog(CadastroViaturaPanel.this, "Viatura cadastrada com sucesso!");
+					LimparCampos();
+					carregarTabela();
+				} catch (ViaturaException ex) {
+					JOptionPane.showMessageDialog(CadastroViaturaPanel.this, ex.getMessage());
+				}
+			}
 		});
-		
+		addAncestorListener(new AncestorListener() {
+			@Override
+			public void ancestorAdded(AncestorEvent event) {
+				carregarTabela();
+			}
+
+			@Override
+			public void ancestorRemoved(AncestorEvent event) {
+			}
+
+			@Override
+			public void ancestorMoved(AncestorEvent event) {
+			}
+		});
+
 		carregarTabela();
 	}
-	
+
 	public String getVeiculo() {
 		return txtModelo.getText().trim();
 	}
-	
+
 	public String getPlaca() {
 		return txtPlaca.getText().trim();
 	}
-	
-	
+
 	public String getStatus() {
 		return cbStatus.getSelectedItem().toString();
 	}
-	
+
 	public void LimparCampos() {
 		txtModelo.setText("");
-        txtPlaca.setText("");
-        cbStatus.setSelectedIndex(0);
-        txtModelo.requestFocus();
+		txtPlaca.setText("");
+		cbStatus.setSelectedIndex(0);
+		txtModelo.requestFocus();
 	}
-	
+
 	public void atualizarTabela(List<Viatura> viaturas) {
 		DefaultTableModel model = (DefaultTableModel) table.getModel();
 		model.setRowCount(0);
-		
+
 		for (Viatura viatura : viaturas) {
-			model.addRow(new Object[] {
-				viatura.getVeiculo(),
-				viatura.getPlaca(),
-				viatura.getStatus()
-			});
+			model.addRow(new Object[] { viatura.getVeiculo(), viatura.getPlaca(), viatura.getStatus() });
 		}
 	}
-	
+
 	public void addSalvarListener(ActionListener listener) {
-        btnSalvar.addActionListener(listener);
-    }
+		btnSalvar.addActionListener(listener);
+	}
 
-    public void addCancelarListener(ActionListener listener) {
-        btnCancelar.addActionListener(listener);
-    }
-    
-    private void carregarTabela() {
-        DefaultTableModel model = (DefaultTableModel) table.getModel();
-        model.setRowCount(0);
+	public void addCancelarListener(ActionListener listener) {
+		btnCancelar.addActionListener(listener);
+	}
 
-        listaViaturas = controller.listarViaturas();
-        for (Viatura viaturas : listaViaturas) {
-            model.addRow(new Object[] {
-                viaturas.getVeiculo(),
-                viaturas.getPlaca(),
-                viaturas.getStatus()
-            });
-        }
-    }
-    
-    private boolean placaValida (String placa) {
-    	if (placa == null) {
-    		return false;
-    	}
-    	String placaLimpa = placa.trim().toUpperCase();
-    	return placaLimpa.matches("^([A-Z]{3}-?[0-9]{4}|[A-Z]{3}[0-9][A-Z][0-9]{2})$");
-    }
+	public void carregarTabela() {
+		DefaultTableModel model = (DefaultTableModel) table.getModel();
+		model.setRowCount(0);
+
+		listaViaturas = controller.listarViaturas();
+		for (Viatura viaturas : listaViaturas) {
+			model.addRow(new Object[] { viaturas.getVeiculo(), viaturas.getPlaca(), viaturas.getStatus() });
+		}
+	}
+
+	private boolean placaValida(String placa) {
+		if (placa == null) {
+			return false;
+		}
+		String placaLimpa = placa.trim().toUpperCase();
+		return placaLimpa.matches("^([A-Z]{3}-?[0-9]{4}|[A-Z]{3}[0-9][A-Z][0-9]{2})$");
+	}
 }
